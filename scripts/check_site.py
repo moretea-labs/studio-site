@@ -216,6 +216,38 @@ def run():
                 check("noopener" in a.get("rel", ""), "noopener: " + str(a))
         print("PASS", url, "SEO, bilingual content, links")
 
+    forge_specs = [
+        ("forge/index.html", "https://moretea-lab.tech/forge/", "zh-CN", "assets/forge-og-zh.png"),
+        ("en/forge/index.html", "https://moretea-lab.tech/en/forge/", "en", "assets/forge-og-en.png"),
+    ]
+    for source, url, lang, social_asset in forge_specs:
+        html = (ROOT / source).read_text(encoding="utf8")
+        parsed = SitePage()
+        parsed.feed(html)
+        description = parsed.meta.get("description", "")
+        check(f'lang="{lang}"' in html, "Forge page language: " + source)
+        check(parsed.h1 == 1 and parsed.titles == 1, "Forge page heading/title: " + source)
+        check(parsed.canonical == [url], "Forge canonical: " + source)
+        check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "Forge hreflang: " + source)
+        check(90 <= len(description) <= 160, "Forge description length: " + source)
+        check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "Forge Open Graph metadata: " + source)
+        check(parsed.meta.get("og:image") == "https://moretea-lab.tech/" + social_asset, "Forge social image: " + source)
+        check(parsed.meta.get("twitter:image") == parsed.meta.get("og:image"), "Forge Twitter image: " + source)
+        check(len(parsed.schemas) >= 4, "Forge structured data: " + source)
+        check(any(schema.get("@type") == "SoftwareApplication" and schema.get("softwareVersion") == "1.9.0" for schema in parsed.schemas), "Forge SoftwareApplication schema: " + source)
+        check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "Forge FAQ schema: " + source)
+        check("npm install -g @moretea-labs/forge@latest" in html, "Forge installation command: " + source)
+        check("github.com/moretea-labs/forge" in html and "moretea-labs.github.io/forge" in html, "Forge official links: " + source)
+        for a in parsed.links:
+            href = a.get("href", "")
+            check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe Forge href: " + str(a))
+            if href.startswith("#"):
+                check(href[1:] in parsed.ids, "broken Forge in-page navigation: " + href + " in " + source)
+            if a.get("target") == "_blank":
+                check("noopener" in a.get("rel", ""), "Forge noopener: " + str(a))
+        check((ROOT / social_asset).is_file(), "Forge social image asset: " + social_asset)
+        print("PASS", url, "localized SEO, structured data, installation and official links")
+
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
     check(sitemap.tag.endswith("urlset"), "sitemap root")
     check(all(node.tag.endswith("url") for node in sitemap), "sitemap URL entries")
@@ -225,6 +257,8 @@ def run():
     required_urls = {
         "https://moretea-lab.tech/",
         "https://moretea-lab.tech/en/",
+        "https://moretea-lab.tech/forge/",
+        "https://moretea-lab.tech/en/forge/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }
