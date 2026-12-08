@@ -140,7 +140,9 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "TempoVela Open Graph: " + source)
     image_url = "https://moretea-lab.tech/" + social_asset
     check(parsed.meta.get("og:image") == image_url and parsed.meta.get("twitter:image") == image_url, "TempoVela social image: " + source)
-    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
+    check(len(parsed.schemas) == 3 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
+    check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "TempoVela FAQ schema: " + source)
+    check('id="faq"' in html, "TempoVela visible FAQ: " + source)
     check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
     check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check("iOS 17" in html, "TempoVela compatibility: " + source)
