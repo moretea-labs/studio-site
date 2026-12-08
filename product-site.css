@@ -254,7 +254,7 @@
   .tempo-feature { gap: 28px; }
 }
 @media (max-width: 760px) {
-  .product-hub .site-nav a[href="#about"], .tempo-product-page .site-nav a[href="#features"] { display: none; }
+  .product-hub .site-nav a[href="#updates"], .product-hub .site-nav a[href="#about"], .tempo-product-page .site-nav a[href="#features"], .tempo-product-page .site-nav a[href^="/en/#products"] { display: none; }
   .product-hub .site-nav, .tempo-product-page .site-nav { gap: 10px; min-width: 0; }
   .product-hub .site-header, .tempo-product-page .site-header { min-width: 0; }
   .product-hub .site-header, .tempo-product-page .site-header { min-height: 72px; }
