@@ -67,97 +67,111 @@ def check(value, label):
 
 
 def check_home(path, lang):
-    html = (ROOT / path / "index.html").read_text(encoding="utf8")
+    source = "index.html" if not path else path + "index.html"
+    html = (ROOT / source).read_text(encoding="utf8")
     parsed = SitePage()
     parsed.feed(html)
-    check('href="/styles.css?v=20261118-portfolio"' in html, "versioned shared stylesheet: " + path)
+    check('href="/product-site.css?v=20261208-product-hub"' in html, "versioned product hub stylesheet: " + source)
     url = "https://moretea-lab.tech/" + path
-    check('lang="' + lang + '"' in html, "html lang: " + path)
-    check(parsed.h1 == 1 and parsed.titles == 1, "headings: " + path)
-    check(parsed.canonical == [url], "canonical: " + path)
-    check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "hreflang: " + path)
-    check(len(parsed.meta.get("description", "")) >= 40, "description: " + path)
-    check(parsed.meta.get("og:url") == url, "Open Graph canonical: " + path)
-    social_image = "https://moretea-lab.tech/assets/og-products-zh.png" if lang == "zh-CN" else "https://moretea-lab.tech/assets/og-products-en.png"
-    check(parsed.meta.get("og:image") == social_image, "localized product social image: " + path)
-    social_alt = "两款已上架应用 Avela 一服药与 TempoVela 的界面展示" if lang == "zh-CN" else "Showcase of Moretea Lab’s two released apps: Avela Meds and TempoVela"
-    check(parsed.meta.get("og:image:alt") == social_alt, "Open Graph image describes the two released apps: " + path)
-    check(parsed.meta.get("twitter:image:alt") == social_alt, "Twitter image alt matches the released-app showcase: " + path)
-    check(parsed.meta.get("og:image:width") == "1200" and parsed.meta.get("og:image:height") == "630", "social image dimensions metadata: " + path)
-    check(parsed.meta.get("twitter:image") == social_image, "Twitter social image: " + path)
-    check(len(parsed.schemas) == 2 and all(s.get("@context") == "https://schema.org" for s in parsed.schemas), "JSON-LD: " + path)
-    organization = next((s for s in parsed.schemas if s.get("@type") == "Organization"), None)
-    item_list = next((s for s in parsed.schemas if s.get("@type") == "ItemList"), None)
-    check(organization and organization.get("url") == "https://moretea-lab.tech/", "Organization schema: " + path)
-    check(item_list and len(item_list.get("itemListElement", [])) == 2, "released App Store product schema: " + path)
-    check('class="product-stage product-avela"' in html, "Avela featured stage: " + path)
-    check('class="product-stage product-tempo"' in html, "TempoVela featured stage: " + path)
-    check('class="product-stage product-forge"' in html, "Forge open-source stage: " + path)
-    check('id="forge" data-state="open-source"' in html, "Forge status: " + path)
+    check('lang="' + lang + '"' in html, "html lang: " + source)
+    check(parsed.h1 == 1 and parsed.titles == 1, "headings: " + source)
+    check(parsed.canonical == [url], "canonical: " + source)
+    check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "hreflang: " + source)
+    description = parsed.meta.get("description", "")
+    check(60 <= len(description) <= 170, "description length: " + source)
+    check(parsed.meta.get("og:url") == url, "Open Graph canonical: " + source)
+    social = "https://moretea-lab.tech/assets/og-home-zh.png" if lang == "zh-CN" else "https://moretea-lab.tech/assets/og-home-en.png"
+    check(parsed.meta.get("og:image") == social and parsed.meta.get("twitter:image") == social, "localized product hub social image: " + source)
+    check(parsed.meta.get("og:image:width") == "1200" and parsed.meta.get("og:image:height") == "630", "social image dimensions metadata: " + source)
+    check(len(parsed.schemas) == 2 and all(schema.get("@context") == "https://schema.org" for schema in parsed.schemas), "homepage JSON-LD: " + source)
+    organization = next((schema for schema in parsed.schemas if schema.get("@type") == "Organization"), None)
+    item_list = next((schema for schema in parsed.schemas if schema.get("@type") == "ItemList"), None)
+    check(organization and organization.get("url") == "https://moretea-lab.tech/", "Organization schema: " + source)
+    items = item_list.get("itemListElement", []) if item_list else []
+    check(len(items) == 3 and {item.get("name") for item in items} == {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela"}, "public product ItemList schema: " + source)
+    check('class="hub-hero wrap"' in html and 'class="hub-flagship"' in html, "product-first hero and flagship placement: " + source)
+    check('href="/forge/"' in html if lang == "zh-CN" else 'href="/en/forge/"' in html, "Forge flagship path: " + source)
+    check('class="available-grid"' in html and 'id="avela" data-state="released"' in html and 'id="tempovela" data-state="released"' in html, "available product catalogue: " + source)
+    check('id="updates"' in html and 'Forge 1.9.0' in html and 'Avela 1.0.5' in html, "verified public product updates: " + source)
+    check('id="about"' in html, "studio introduction: " + source)
+    check('class="lab-grid"' in html, "separate in-development catalogue: " + source)
     for project_id in ("leafspan", "veilspace", "translatedesk", "agentmail", "tinymoments", "shenbaobao"):
-        check(f'id="{project_id}" data-state="in-development"' in html, "in-development portfolio project: " + project_id + " in " + path)
-    check('id="avela" data-state="released"' in html and 'id="tempo" data-state="released"' in html, "released product statuses: " + path)
-    check('class="work-grid"' in html, "additional products index: " + path)
-    public_project_urls = {
-        "https://github.com/moretea-labs/personal-knowledge-assistant/issues/37",
-        "https://github.com/moretea-labs/FluentTranslate",
-    }
-    work_links = {a.get("href") for a in parsed.links if "work-link" in a.get("class", "").split()}
-    check(work_links == public_project_urls, "only anonymously accessible development references are linked: " + path)
-    for project_id in ("veilspace", "agentmail", "tinymoments", "shenbaobao"):
-        card_start = html.index(f'id="{project_id}"')
-        card_end = html.index("</article>", card_start)
-        card = html[card_start:card_end]
-        check('class="work-link"' not in card and 'class="work-art-corner"' not in card, "private project cards have no dead external action: " + project_id + " in " + path)
-    tempo_store_url = "https://apps.apple.com/cn/app/id6831952477" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6831952477"
-    check(any(a.get("href") == tempo_store_url for a in parsed.links), "TempoVela regional App Store URL: " + path)
-    check(any(i.get("url") == tempo_store_url for i in item_list.get("itemListElement", [])), "TempoVela canonical App Store URL: " + path)
-    check(any("id6775778505" in a.get("href", "") for a in parsed.links), "Avela App Store: " + path)
-    check(any("avela.moretea-lab.tech" in a.get("href", "") for a in parsed.links), "Avela site: " + path)
-    check(any(a.get("href") == "/veilspace/privacy/" for a in parsed.links), "privacy link: " + path)
-    check(any(a.get("href") == "/veilspace/support/" for a in parsed.links), "support link: " + path)
+        check(f'id="{project_id}" data-state="in-development"' in html, "in-development project: " + project_id + " in " + source)
+    tempo_store = "https://apps.apple.com/cn/app/id6831952477" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6831952477"
+    avela_store = "https://apps.apple.com/cn/app/id6775778505" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6775778505"
+    check(any(a.get("href") == tempo_store for a in parsed.links), "TempoVela regional App Store CTA: " + source)
+    check(any(a.get("href") == avela_store for a in parsed.links), "Avela regional App Store CTA: " + source)
+    check(any("avela.moretea-lab.tech" in a.get("href", "") for a in parsed.links), "Avela official site: " + source)
+    check(any(a.get("href") == ("/tempovela/" if lang == "zh-CN" else "/en/tempovela/") for a in parsed.links), "TempoVela product detail link: " + source)
+    check(any(a.get("href") == "/veilspace/privacy/" for a in parsed.links), "privacy link: " + source)
+    check(any(a.get("href") == "/veilspace/support/" for a in parsed.links), "support link: " + source)
     required_images = {
-        "/assets/avela-icon.jpg",
-        "/assets/avela-reminder.webp",
-        "/assets/avela-today.webp",
-        "/assets/tempovela-icon.jpg",
-        "/assets/tempovela-courses.jpg",
-        "/assets/tempovela-metronome.jpg",
+        "/assets/avela-icon.jpg", "/assets/avela-reminder.webp", "/assets/avela-today.webp",
+        "/assets/tempovela-icon.jpg", "/assets/tempovela-explore.jpg", "/assets/tempovela-metronome.jpg",
     }
-    actual_images = {i.get("src") for i in parsed.images}
-    check(required_images <= actual_images, "first-party product imagery: " + path)
-    for i in parsed.images:
-        check(i.get("alt") and i.get("width") and i.get("height"), "image alt/dimensions: " + path)
-        check((ROOT / i.get("src", "").lstrip("/")).is_file(), "image file: " + str(i))
-    check(any(i.get("src") == "/assets/avela-today.webp" and i.get("fetchpriority") == "high" and i.get("loading") == "eager" for i in parsed.images), "priority image loading: " + path)
-    for image_path in ("/assets/tempovela-courses.jpg", "/assets/tempovela-metronome.jpg"):
-        check(any(i.get("src") == image_path and i.get("loading") == "lazy" for i in parsed.images), "deferred TempoVela image loading: " + image_path + " in " + path)
-    check('class="featured wrap" id="products"' in html, "featured product stages: " + path)
-    check(len(parsed.ids) == len(set(parsed.ids)), "duplicate anchor id: " + path)
-    check(any(a.get("href") == ("/en/" if lang == "zh-CN" else "/") for a in parsed.links), "language switch: " + path)
-    more_link = next((a for a in parsed.links if a.get("href") == "#more"), None)
-    check(more_link is not None and "nav-secondary" not in more_link.get("class", "").split(), "more-products navigation remains visible on mobile: " + path)
-    check(any("nav-secondary" in a.get("class", "").split() and a.get("href", "").startswith("https://github.com/") for a in parsed.links), "GitHub navigation remains desktop-only: " + path)
+    actual_images = {image.get("src") for image in parsed.images}
+    check(required_images <= actual_images, "authentic first-party product imagery: " + source)
+    check("/assets/tempovela-courses.jpg" not in actual_images, "unfinished course screen not promoted: " + source)
+    for image in parsed.images:
+        check(image.get("alt") and image.get("width") and image.get("height"), "image alt/dimensions: " + source)
+        check((ROOT / image.get("src", "").lstrip("/")).is_file(), "image file: " + str(image))
+    check(len(parsed.ids) == len(set(parsed.ids)), "duplicate anchor id: " + source)
+    check(any(a.get("href") == ("/en/" if lang == "zh-CN" else "/") for a in parsed.links), "language switch: " + source)
     for a in parsed.links:
         href = a.get("href", "")
         check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe href: " + str(a))
         if href.startswith("#"):
-            check(href[1:] in parsed.ids, "broken in-page navigation: " + href + " in " + path)
+            check(href[1:] in parsed.ids, "broken in-page navigation: " + href + " in " + source)
         if a.get("target") == "_blank":
             check("noopener" in a.get("rel", ""), "noopener: " + str(a))
-    print("PASS", url, "nine-product portfolio, released/open-source/development states, bilingual SEO and first-party imagery")
+    print("PASS", url, "product hub hierarchy, real release states, updates, first-party screenshots and bilingual SEO")
+
+
+def check_tempovela(source, url, lang, store_url, social_asset):
+    html = (ROOT / source).read_text(encoding="utf8")
+    parsed = SitePage()
+    parsed.feed(html)
+    description = parsed.meta.get("description", "")
+    check('lang="' + lang + '"' in html, "TempoVela language: " + source)
+    check(parsed.h1 == 1 and parsed.titles == 1, "TempoVela title/headings: " + source)
+    check(parsed.canonical == [url], "TempoVela canonical: " + source)
+    check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "TempoVela hreflang: " + source)
+    check(60 <= len(description) <= 170, "TempoVela description length: " + source)
+    check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "TempoVela Open Graph: " + source)
+    image_url = "https://moretea-lab.tech/" + social_asset
+    check(parsed.meta.get("og:image") == image_url and parsed.meta.get("twitter:image") == image_url, "TempoVela social image: " + source)
+    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
+    check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
+    check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
+    check("iOS 17" in html, "TempoVela compatibility: " + source)
+    check('id="features"' in html and 'id="download"' in html, "TempoVela product detail sections: " + source)
+    check("/assets/tempovela-metronome.jpg" in html and "/assets/tempovela-explore.jpg" in html, "TempoVela real screenshots: " + source)
+    check("/assets/tempovela-courses.jpg" not in html, "TempoVela unfinished course screen not promoted: " + source)
+    check("score-following" not in html and "谱面跟拍" not in html, "unfinished score-following not promoted: " + source)
+    for image in parsed.images:
+        check(image.get("alt") and image.get("width") and image.get("height"), "TempoVela image alt/dimensions: " + source)
+        check((ROOT / image.get("src", "").lstrip("/")).is_file(), "TempoVela image file: " + str(image))
+    for a in parsed.links:
+        href = a.get("href", "")
+        check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe TempoVela href: " + str(a))
+        if href.startswith("#"):
+            check(href[1:] in parsed.ids, "broken TempoVela in-page navigation: " + href + " in " + source)
+        if a.get("target") == "_blank":
+            check("noopener" in a.get("rel", ""), "noopener: " + str(a))
+    print("PASS", url, "product details, real feature scope, regional store CTA and SEO")
 
 
 def run():
     check_home("", "zh-CN")
     check_home("en/", "en")
     css = (ROOT / "styles.css").read_text(encoding="utf8")
-    check("prefers-reduced-motion: reduce" in css, "reduced motion support")
+    product_css = (ROOT / "product-site.css").read_text(encoding="utf8")
+    check("prefers-reduced-motion: reduce" in css and "prefers-reduced-motion: reduce" in product_css, "reduced motion support")
     check(":focus-visible" in css, "visible keyboard focus")
-    check("@media (max-width: 760px)" in css and "grid-template-columns: 1fr" in css, "single-column mobile product stages")
-    check(".product-tempo" in css and ".product-avela" in css, "distinct product art direction")
+    check("@media (max-width: 760px)" in product_css and ".available-grid" in product_css, "responsive product hub")
+    check(".hub-flagship" in product_css and ".available-card" in product_css and ".lab-grid" in product_css, "product-first catalogue hierarchy")
+    check(".tempo-hero" in product_css and ".tempo-features" in product_css, "TempoVela product-detail layout")
     check(".eyebrow {" in css, "shared legal page eyebrow style")
-    check(".product-stage" in css and ".work-grid" in css and ".product-link" in css, "featured stages, project directory and direct product links")
     def css_rule(selector):
         start = css.index(selector + " {")
         return css[start:css.index("}", start) + 1]
@@ -248,6 +262,14 @@ def run():
         check((ROOT / social_asset).is_file(), "Forge social image asset: " + social_asset)
         print("PASS", url, "localized SEO, structured data, installation and official links")
 
+    tempo_specs = [
+        ("tempovela/index.html", "https://moretea-lab.tech/tempovela/", "zh-CN", "https://apps.apple.com/cn/app/id6831952477", "assets/og-tempovela-zh.png"),
+        ("en/tempovela/index.html", "https://moretea-lab.tech/en/tempovela/", "en", "https://apps.apple.com/us/app/id6831952477", "assets/og-tempovela-en.png"),
+    ]
+    for source, url, lang, store_url, social_asset in tempo_specs:
+        check_tempovela(source, url, lang, store_url, social_asset)
+        check((ROOT / social_asset).is_file(), "TempoVela social asset: " + social_asset)
+
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
     check(sitemap.tag.endswith("urlset"), "sitemap root")
     check(all(node.tag.endswith("url") for node in sitemap), "sitemap URL entries")
@@ -259,6 +281,8 @@ def run():
         "https://moretea-lab.tech/en/",
         "https://moretea-lab.tech/forge/",
         "https://moretea-lab.tech/en/forge/",
+        "https://moretea-lab.tech/tempovela/",
+        "https://moretea-lab.tech/en/tempovela/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }
@@ -266,10 +290,9 @@ def run():
     robots = (ROOT / "robots.txt").read_text(encoding="utf8").splitlines()
     check("User-agent: *" in robots and "Allow: /" in robots and "Sitemap: https://moretea-lab.tech/sitemap.xml" in robots, "robots")
     check((ROOT / "favicon.svg").is_file() and (ROOT / "assets/og-studio.png").is_file(), "legal social assets")
-    for lang in ("zh", "en"):
-        social_path = ROOT / f"assets/og-products-{lang}.png"
-        social_data = social_path.read_bytes()
-        check(len(social_data) >= 24 and social_data[:8] == bytes.fromhex("89504e470d0a1a0a") and struct.unpack(">II", social_data[16:24]) == (1200, 630), "product social image dimensions: " + lang)
+    for asset in ("og-home-zh.png", "og-home-en.png", "og-tempovela-zh.png", "og-tempovela-en.png"):
+        social_data = (ROOT / "assets" / asset).read_bytes()
+        check(len(social_data) >= 24 and social_data[:8] == bytes.fromhex("89504e470d0a1a0a") and struct.unpack(">II", social_data[16:24]) == (1200, 630), "product social image dimensions: " + asset)
     vercel = json.loads((ROOT / "vercel.json").read_text(encoding="utf8"))
     expected_asset_cache = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400"
     expected_css_cache = "public, max-age=0, must-revalidate"
@@ -286,6 +309,7 @@ def run():
     for source in ["/assets/(.*)", "/favicon.svg"]:
         check(has_cache_rule(source, expected_asset_cache), "static asset cache policy: " + source)
     check(has_cache_rule("/styles.css", expected_css_cache), "stylesheet revalidation cache policy")
+    check(has_cache_rule("/product-site.css", expected_css_cache), "product stylesheet revalidation cache policy")
     print("PASS sitemap, robots, static asset cache headers, social image")
     return 0
 
