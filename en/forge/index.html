@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f3">
+<title>Forge — Local-first MCP Execution Runtime for AI Assistants | Moretea Lab</title>
+<meta name="description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/en/forge/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/forge/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/forge/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/forge/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261118-portfolio">
+<link rel="stylesheet" href="/forge.css?v=20261208-launch">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Forge — Local-first MCP Execution Runtime for AI Assistants">
+<meta property="og:description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
+<meta property="og:url" content="https://moretea-lab.tech/en/forge/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
+<meta property="og:image:alt" content="Forge: Your AI decides. Forge executes. A local-first MCP execution runtime.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forge — Local-first MCP Execution Runtime for AI Assistants">
+<meta name="twitter:description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
+<meta name="twitter:image:alt" content="Forge: Your AI decides. Forge executes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/","sameAs":["https://github.com/moretea-labs"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Forge","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows via WSL2 (native Windows preview)","softwareVersion":"1.9.0","description":"Local-first, model-agnostic MCP execution runtime for AI assistants. Permission-scoped computer use, code, browser automation, durable execution and recovery.","url":"https://moretea-lab.tech/en/forge/","downloadUrl":"https://www.npmjs.com/package/@moretea-labs/forge","license":"https://opensource.org/license/mit/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"featureList":["Local-first execution runtime","MCP integration for ChatGPT, Codex, Claude and compatible AI assistants","Permission-scoped computer and file operations","Repository and software development workflows","Browser automation","Persistent process execution and recovery","Reviewable execution evidence"],"sameAs":["https://github.com/moretea-labs/forge"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Forge","item":"https://moretea-lab.tech/en/forge/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Forge include an AI model?","acceptedAnswer":{"@type":"Answer","text":"No. Forge is an execution runtime. A selected external AI controller handles reasoning and task decisions. You can use ChatGPT, Codex, Claude or another compatible MCP client."}},{"@type":"Question","name":"Do I need a separate OpenAI API key for ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"When ChatGPT is the controller, a separate OpenAI API key is not required. Your ChatGPT plan, session limits and connection capabilities still apply."}},{"@type":"Question","name":"Which operating systems does Forge support?","acceptedAnswer":{"@type":"Answer","text":"macOS and modern Linux have supported paths. WSL2 is the recommended Windows path. Native Windows is currently preview support with a limited capability scope."}},{"@type":"Question","name":"Is Forge open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Forge is released under the MIT License. You can install it from npm and inspect the source on GitHub."}}]}</script>
+</head>
+<body class="forge-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+ <a class="brand" href="/en/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
+ <nav class="site-nav" aria-label="Main navigation"><a href="/en/#products">Work</a><a href="/en/forge/" aria-current="page">Forge</a><a class="nav-secondary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a><a class="language-link" href="/forge/" lang="zh-CN">中文</a></nav>
+</header>
+<main id="main">
+ <section class="forge-hero wrap" aria-labelledby="forge-title">
+  <div class="forge-hero-grid">
+   <div class="forge-hero-copy">
+    <p class="forge-kicker">MORETEA LAB <span>·</span> OPEN SOURCE <span>·</span> V1.9.0</p>
+    <h1 id="forge-title">Your AI can think.<span>Forge gives it a way to act.</span></h1>
+    <p class="forge-lead">Forge is a local-first, model-agnostic MCP execution runtime. It connects AI assistants to your computer, code repositories, browser and authorized services—with explicit permissions, durable execution and verifiable outcomes.</p>
+    <div class="forge-actions"><a class="forge-cta forge-cta-primary" href="#install">Get started <span aria-hidden="true">↓</span></a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">Explore on GitHub <span aria-hidden="true">↗</span></a></div>
+    <p class="forge-proof">MIT licensed <span>·</span> npm 1.9.0 <span>·</span> macOS / Linux / Windows WSL2</p>
+   </div>
+   <div class="forge-visual" aria-label="AI controllers connect through Forge to local execution capabilities">
+    <div class="forge-visual-head"><span>EXECUTION FLOW</span><span>LOCAL-FIRST / V1.9.0</span></div>
+    <div class="forge-controller">
+     <span class="forge-visual-label">AI CONTROLLER</span>
+     <div class="forge-controller-chips"><span>ChatGPT</span><span>Codex</span><span>Claude</span><span>Other MCP clients</span></div>
+    </div>
+    <div class="forge-flow"><span></span><span></span><span></span></div>
+    <div class="forge-runtime"><div><small>EXECUTION RUNTIME</small><strong>Forge</strong></div><p>Permissions <span>·</span> Process <span>·</span> Recovery <span>·</span> Evidence</p></div>
+    <div class="forge-capabilities"><div><small>01</small><strong>Local files</strong></div><div><small>02</small><strong>Code &amp; Git</strong></div><div><small>03</small><strong>Browser &amp; desktop</strong></div><div><small>04</small><strong>Authorized services</strong></div></div>
+    <div class="forge-visual-foot"><span>YOUR MACHINE</span><span>CONTROLLED EXECUTION</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="forge-intro-band">
+  <div class="wrap forge-intro-inner"><p>NOT ANOTHER AI MODEL</p><h2>Your AI makes the decisions.<br><span>Forge carries out the work.</span></h2><p>Keep execution capabilities, permission boundaries and task state in an environment you control—not hidden inside a single chat or a black-box agent.</p></div>
+ </section>
+
+ <section class="forge-section wrap" id="capabilities">
+  <div class="forge-section-heading"><div><p class="forge-section-label">01 / CAPABILITIES</p><h2>Connect AI to where<br>the work actually happens.</h2></div><p>One controlled local execution entry point for software development, browser and desktop work, and authorized services. Your external AI controller decides what to do; Forge executes and verifies it.</p></div>
+  <div class="forge-feature-grid">
+   <article class="forge-feature"><span>01</span><h3>Use your computer</h3><p>Read, organize and edit files within authorized scope, run commands, inspect processes and open local content.</p></article>
+   <article class="forge-feature"><span>02</span><h3>Complete software work</h3><p>Work with repositories, edit files, run checks, use Git and worktrees, and verify the actual result.</p></article>
+   <article class="forge-feature"><span>03</span><h3>Use browser and desktop</h3><p>Navigate pages, inspect content, click and fill forms, and handle workflows that require a real interface.</p></article>
+   <article class="forge-feature"><span>04</span><h3>Continue and recover</h3><p>Keep long-running work, execution state and receipts outside the chat. Reconcile state before safely resuming after interruption.</p></article>
+  </div>
+ </section>
+
+ <section class="forge-usecases">
+  <div class="wrap">
+   <div class="forge-section-heading"><div><p class="forge-section-label">02 / USE CASES</p><h2>From development tasks<br>to everyday workflows.</h2></div><p>Forge does not replace your AI assistant. It gives different assistants a consistent, controlled foundation for local execution.</p></div>
+   <div class="forge-usecase-grid">
+    <article><span>SOFTWARE WORK</span><h3>Take development tasks to delivery</h3><p>Move from understanding a repository and fixing a bug to running checks, reviewing changes and verifying the result—not just accepting a model's claim of completion.</p></article>
+    <article><span>COMPUTER &amp; BROWSER</span><h3>Let AI use real tools</h3><p>Connect local files, browsers and desktop actions so actual application state can inform the task.</p></article>
+    <article><span>OPERATIONS</span><h3>Make multi-step work recoverable</h3><p>Use durable execution, scoped permissions and result receipts to reduce lost context and duplicate side effects when a session is interrupted.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="forge-install-section wrap" id="install">
+  <div class="forge-install">
+   <div class="forge-install-copy"><p class="forge-section-label">03 / GET STARTED</p><h2>Start locally.<br>Connect your AI in steps.</h2><p>Requires Node.js 20.10+, npm (or Bun) and a writable home directory. Git is only needed for repository development features.</p><a class="forge-text-link" href="https://moretea-labs.github.io/forge/Installation.html" target="_blank" rel="noopener">Read the installation guide <span>↗</span></a></div>
+   <div class="forge-code-panel"><div class="forge-code-head"><span>TERMINAL</span><span>INSTALL / NPM</span></div><pre><code>npm install -g @moretea-labs/forge@latest
+forge --version
+forge setup</code></pre><p>For ChatGPT as your controller, continue with the Secure MCP Tunnel setup:</p><pre><code>forge setup configure --controller chatgpt --tunnel auto
+forge setup next</code></pre><div class="forge-code-foot"><a href="https://www.npmjs.com/package/@moretea-labs/forge" target="_blank" rel="noopener">npm package ↗</a><a href="https://github.com/moretea-labs/forge/releases" target="_blank" rel="noopener">Releases ↗</a></div></div>
+  </div>
+ </section>
+
+ <section class="forge-section wrap" id="compatibility">
+  <div class="forge-section-heading"><div><p class="forge-section-label">04 / COMPATIBILITY</p><h2>Choose your controller.<br>Keep execution local.</h2></div><p>Forge does not include a model or require you to move to one AI provider. Available capabilities depend on the controller's MCP support, operating system and account authorization.</p></div>
+  <div class="forge-compat-grid">
+   <div><h3>AI controllers</h3><ul><li>ChatGPT</li><li>Codex</li><li>Claude</li><li>Other compatible MCP clients</li></ul></div>
+   <div><h3>Runtime platforms</h3><ul><li>macOS — supported</li><li>Modern Linux — supported</li><li>Windows — WSL2 recommended</li><li>Native Windows — preview, limited scope</li></ul></div>
+  </div>
+ </section>
+
+ <section class="forge-security">
+  <div class="wrap forge-security-inner"><div><p class="forge-section-label">05 / LOCAL-FIRST BY DESIGN</p><h2>Powerful execution<br>needs clear boundaries.</h2></div><div><p>Forge runs on a machine controlled by its operator and distinguishes ordinary local work from remote writes, destructive operations and secret access. Each has its own permission boundary. Local Full Access does not remove these hard limits.</p><a class="forge-text-link" href="https://github.com/moretea-labs/forge/blob/main/SECURITY.md" target="_blank" rel="noopener">Read the security policy <span>↗</span></a></div></div>
+ </section>
+
+ <section class="forge-section wrap forge-faq" id="faq">
+  <div class="forge-section-heading"><div><p class="forge-section-label">06 / FAQ</p><h2>Frequently asked questions.</h2></div><p>Understand Forge's role before deciding whether it fits your workflow.</p></div>
+  <details><summary>Does Forge include an AI model?</summary><p>No. Forge is an execution runtime. A selected external AI controller handles reasoning and task decisions. You can use ChatGPT, Codex, Claude or another compatible MCP client.</p></details>
+  <details><summary>Do I need a separate OpenAI API key for ChatGPT?</summary><p>When ChatGPT is the controller, a separate OpenAI API key is not required. Your ChatGPT plan, session limits and connection capabilities still apply.</p></details>
+  <details><summary>Which operating systems does Forge support?</summary><p>macOS and modern Linux have supported paths. WSL2 is the recommended Windows path. Native Windows is currently preview support with a limited capability scope.</p></details>
+  <details><summary>Is Forge open source?</summary><p>Yes. Forge is released under the MIT License. You can install it from npm and inspect the source on GitHub.</p></details>
+ </section>
+
+ <section class="forge-final-cta wrap"><p>MORETEA LAB / FORGE</p><h2>Give your AI a way to act.</h2><div class="forge-actions"><a class="forge-cta forge-cta-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">Star on GitHub <span>↗</span></a><a class="forge-cta forge-cta-secondary" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Read the docs <span>↗</span></a></div></section>
+</main>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/en/">moretea<span>.</span>lab</a><p>Independent software, thoughtfully built.</p><nav aria-label="Links"><a href="/en/forge/">Forge</a><a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/@moretea-labs/forge" target="_blank" rel="noopener">npm</a><a href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Docs</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+</body>
+</html>
