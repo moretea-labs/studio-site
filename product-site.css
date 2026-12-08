@@ -69,6 +69,8 @@
 .hub-proof span { color: #6c776e; font-size: 11px; }
 .hub-proof strong { margin-right: 5px; color: #293a2d; font-size: 18px; font-weight: 680; letter-spacing: -.04em; }
 .hub-flagship {
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   min-height: 435px;
@@ -214,7 +216,7 @@
 .tempo-feature-instrument .tempo-kicker { color: #8bc5b5; }
 .tempo-feature-instrument .tempo-feature-copy li::before { background: #8bc5b5; }
 .tempo-instrument-visual { flex-direction: column; color: #bce0d5; }
-.instrument-note { font-size: clamp(90px, 12vw, 150px); line-height: .95; font-weight: 660; letter-spacing: -.1em; }
+.instrument-note { font-size: clamp(58px, 8vw, 104px); line-height: .95; font-weight: 660; letter-spacing: -.08em; }
 .instrument-note span { margin-left: 5px; color: #7cb9aa; font-size: .42em; }
 .instrument-wave { display: flex; align-items: center; justify-content: center; gap: 7px; height: 80px; margin-top: 20px; }
 .instrument-wave i { width: 4px; border-radius: 99px; background: #81bdae; }
@@ -259,7 +261,9 @@
   .hub-proof { gap: 15px 20px; margin-top: 32px; }
   .hub-proof span { font-size: 10px; }
   .hub-proof strong { font-size: 16px; }
-  .hub-flagship { min-height: 390px; padding: 25px; }
+  .hub-flagship { min-height: 390px; width: 100%; min-width: 0; padding: 25px; }
+  .hub-hero-copy { min-width: 0; }
+  .flagship-bottom { flex-wrap: wrap; gap: 8px 14px; }
   .flagship-brand { margin-top: 29px; }
   .flagship-mark { font-size: 58px; }
   .hub-section-heading { display: block; margin-bottom: 24px; }
@@ -304,7 +308,10 @@
   .hub-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .hub-proof span { line-height: 1.6; }
   .hub-proof strong { display: block; margin: 0; font-size: 17px; }
-  .hub-flagship { min-height: 370px; border-radius: 19px; }
+  .hub-flagship { min-height: 370px; width: 100%; min-width: 0; border-radius: 19px; padding: 22px; }
+  .product-hub .site-nav a[href="#about"] { display: none; }
+  .tempo-product-page .site-nav a[href="#features"] { display: none; }
+  .product-hub .site-nav, .tempo-product-page .site-nav { gap: 10px; }
   .flagship-top { font-size: 8px; }
   .flagship-mark { font-size: 54px; }
   .hub-flagship h2 { font-size: 31px; }
