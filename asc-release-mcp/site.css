@@ -1,0 +1,10 @@
+.asc-page .asc-hook{font-size:clamp(1.3rem,3vw,2.15rem);font-weight:680;line-height:1.23;margin:.8rem 0 1rem}
+.asc-page .asc-proof{align-self:center;min-width:0}
+.asc-page .asc-proof h2{font-size:clamp(1.25rem,3vw,1.65rem);margin:.8rem 0}
+.asc-page .asc-proof ul{margin:0;padding-inline-start:1.25rem;line-height:1.65}
+.asc-page .asc-proof li+li{margin-top:.3rem}
+.asc-page .asc-section{padding-block:clamp(1.75rem,5vw,3.5rem)}
+.asc-page .asc-section p{max-width:70ch;line-height:1.65}
+.asc-page pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem 1.15rem;background:#17261f;color:#edf4ef;border-radius:.75rem;line-height:1.65}
+.asc-page .asc-section a:focus-visible,.asc-page pre:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:420px){.asc-page .forge-hero-copy h1{font-size:clamp(2rem,10vw,3rem)}.asc-page .forge-visual{padding:1rem}}
