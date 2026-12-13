@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f3">
+<title>ASC Release MCP — App Store Connect CLI for Claude Code &amp; Codex | Moretea Lab</title>
+<meta name="description" content="Check the exact App Store Connect build attached to a release, detect changes and pick up where you left off. Read-only, open source, one command to try.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://moretea-lab.tech/en/asc-release-mcp/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/asc-release-mcp/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/asc-release-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/asc-release-mcp/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261118-portfolio">
+<link rel="stylesheet" href="/forge.css?v=20261208-launch">
+<link rel="stylesheet" href="/asc-release-mcp/site.css?v=20261213">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:title" content="ASC Release MCP — App Store Connect CLI for Claude Code &amp; Codex">
+<meta property="og:description" content="Check the exact App Store Connect build attached to a release, detect changes and pick up where you left off. Read-only, open source, one command to try.">
+<meta property="og:url" content="https://moretea-lab.tech/en/asc-release-mcp/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ASC Release MCP — App Store Connect CLI for Claude Code &amp; Codex">
+<meta name="twitter:description" content="Check the exact App Store Connect build attached to a release, detect changes and pick up where you left off. Read-only, open source, one command to try.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ASC Release MCP", "applicationCategory": "DeveloperApplication", "softwareVersion": "0.1.1", "description": "Check the exact App Store Connect build attached to a release, detect changes and pick up where you left off. Read-only, open source, one command to try.", "url": "https://moretea-lab.tech/en/asc-release-mcp/", "downloadUrl": "https://github.com/moretea-labs/asc-release-mcp/releases/tag/v0.1.1", "softwareRequirements": "Node.js 22 or later", "license": "https://opensource.org/license/mit/", "isAccessibleForFree": true, "sameAs": ["https://github.com/moretea-labs/asc-release-mcp"]}</script>
+</head>
+<body class="forge-page asc-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="brand" href="/en/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
+<nav class="site-nav" aria-label="Products"><a href="/en/#products">Products</a><a href="/en/forge/">Forge</a><a class="language-link" href="/asc-release-mcp/" lang="zh-CN">中文</a></nav>
+</header>
+<main id="main">
+<section class="forge-hero wrap" aria-labelledby="asc-name">
+<div class="forge-hero-grid">
+<div class="forge-hero-copy">
+<p class="forge-kicker">OPEN SOURCE · READ-ONLY PREVIEW · V0.1.1</p>
+<h1 id="asc-name">ASC Release MCP</h1>
+<p class="asc-hook">Pick up an App Store release where you left off.</p>
+<p class="forge-lead">Which build is actually attached? What changed since the last check? ASC Release MCP reads the current version and build, compares them with your saved receipt, and shows the next check without changing App Store Connect.</p>
+<div class="forge-actions"><a class="forge-cta forge-cta-primary" href="#try">Try the demo</a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/asc-release-mcp">View on GitHub</a></div>
+</div>
+<aside class="forge-visual asc-proof" aria-labelledby="asc-proof-title">
+<p class="forge-visual-label">Demo data · no Apple account</p>
+<h2 id="asc-proof-title">Example: stopped before review</h2>
+<ul><li>Expected build: 45</li><li>Attached build: 46</li><li>Changed since last check: review before continuing</li></ul>
+</aside>
+</div>
+</section>
+<section id="try" class="wrap asc-section" aria-labelledby="try-title">
+<h2 id="try-title">Try it without an Apple key</h2><p>Requires Node.js 22 or newer. This runs a bundled example immediately, with no Forge installation or Apple login. The pinned package comes from GitHub Releases.</p>
+<pre tabindex="0"><code>npx -y --package=https://github.com/moretea-labs/asc-release-mcp/releases/download/v0.1.1/moretea-asc-0.1.1.tgz moretea-asc demo</code></pre>
+<div class="forge-actions"><a class="forge-cta forge-cta-primary" href="https://github.com/moretea-labs/asc-release-mcp#add-to-claude-code-or-codex">Add to Claude Code or Codex</a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/asc-release-mcp/releases/tag/v0.1.1">Release notes and download</a></div>
+</section>
+<section class="wrap asc-section" aria-labelledby="scope-title">
+<h2 id="scope-title">What it does today</h2><p>Query release status, save a read-only plan receipt, and resume against the exact version and attached build. For a real account, run local setup once in your terminal with your own App Store Connect API key. The current preview does not upload builds, edit store metadata, submit for review, or release an app.</p>
+<p><a href="https://github.com/moretea-labs/asc-release-mcp#app-store-connect-credentials">Local setup and permissions</a></p>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/en/">moretea<span>.</span>lab</a><nav aria-label="Products"><a href="/en/forge/">Forge</a><a href="https://github.com/moretea-labs/asc-release-mcp">GitHub</a></nav></div></footer>
+</body>
+</html>

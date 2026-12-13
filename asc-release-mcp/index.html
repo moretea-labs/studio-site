@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f3">
+<title>ASC Release MCP：App Store Connect 发布检查工具 | Moretea Lab</title>
+<meta name="description" content="给 Claude Code 和 Codex 用的开源 App Store Connect CLI / MCP：核对当前版本绑定的构建、发现变更，并从上次检查继续。只读，一条命令可试。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://moretea-lab.tech/asc-release-mcp/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/asc-release-mcp/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/asc-release-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/asc-release-mcp/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261118-portfolio">
+<link rel="stylesheet" href="/forge.css?v=20261208-launch">
+<link rel="stylesheet" href="/asc-release-mcp/site.css?v=20261213">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:title" content="ASC Release MCP：App Store Connect 发布检查工具">
+<meta property="og:description" content="给 Claude Code 和 Codex 用的开源 App Store Connect CLI / MCP：核对当前版本绑定的构建、发现变更，并从上次检查继续。只读，一条命令可试。">
+<meta property="og:url" content="https://moretea-lab.tech/asc-release-mcp/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ASC Release MCP：App Store Connect 发布检查工具">
+<meta name="twitter:description" content="给 Claude Code 和 Codex 用的开源 App Store Connect CLI / MCP：核对当前版本绑定的构建、发现变更，并从上次检查继续。只读，一条命令可试。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ASC Release MCP", "applicationCategory": "DeveloperApplication", "softwareVersion": "0.1.1", "description": "给 Claude Code 和 Codex 用的开源 App Store Connect CLI / MCP：核对当前版本绑定的构建、发现变更，并从上次检查继续。只读，一条命令可试。", "url": "https://moretea-lab.tech/asc-release-mcp/", "downloadUrl": "https://github.com/moretea-labs/asc-release-mcp/releases/tag/v0.1.1", "softwareRequirements": "Node.js 22 or later", "license": "https://opensource.org/license/mit/", "isAccessibleForFree": true, "sameAs": ["https://github.com/moretea-labs/asc-release-mcp"]}</script>
+</head>
+<body class="forge-page asc-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header wrap">
+<a class="brand" href="/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
+<nav class="site-nav" aria-label="产品"><a href="/#products">产品</a><a href="/forge/">Forge</a><a class="language-link" href="/en/asc-release-mcp/" lang="en">English</a></nav>
+</header>
+<main id="main">
+<section class="forge-hero wrap" aria-labelledby="asc-name">
+<div class="forge-hero-grid">
+<div class="forge-hero-copy">
+<p class="forge-kicker">开源 · 只读预览 · V0.1.1</p>
+<h1 id="asc-name">ASC Release MCP</h1>
+<p class="asc-hook">App Store 发布中断了？从上次检查接着做。</p>
+<p class="forge-lead">当前版本到底绑了哪个构建？从上次检查到现在改了什么？ASC Release MCP 读取当前版本和构建，与保存的回执对照，告诉你下一步查什么，不修改 App Store Connect。</p>
+<div class="forge-actions"><a class="forge-cta forge-cta-primary" href="#try">运行演示</a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/asc-release-mcp">查看 GitHub</a></div>
+</div>
+<aside class="forge-visual asc-proof" aria-labelledby="asc-proof-title">
+<p class="forge-visual-label">合成演示数据，无需 Apple 账号</p>
+<h2 id="asc-proof-title">示例：提审前中断</h2>
+<ul><li>预期构建：45</li><li>实际绑定构建：46</li><li>较上次有变化：请先核对再继续</li></ul>
+</aside>
+</div>
+</section>
+<section id="try" class="wrap asc-section" aria-labelledby="try-title">
+<h2 id="try-title">不用 Apple 密钥，先试一下</h2><p>需要 Node.js 22 或更高版本。一条命令启动内置演示，不用安装 Forge，也不用登录 Apple；安装包来自固定版本的 GitHub Releases。</p>
+<pre tabindex="0"><code>npx -y --package=https://github.com/moretea-labs/asc-release-mcp/releases/download/v0.1.1/moretea-asc-0.1.1.tgz moretea-asc demo</code></pre>
+<div class="forge-actions"><a class="forge-cta forge-cta-primary" href="https://github.com/moretea-labs/asc-release-mcp#add-to-claude-code-or-codex">配置 Claude Code 或 Codex</a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/asc-release-mcp/releases/tag/v0.1.1">版本说明与下载</a></div>
+</section>
+<section class="wrap asc-section" aria-labelledby="scope-title">
+<h2 id="scope-title">当前版本能做什么</h2><p>查看发布状态、保存只读预检回执，并按精确版本和构建续查。连接真实账号时，用自己的 App Store Connect API 密钥在本地终端配置一次。当前预览版不上传构建、不编辑商店资料、不提审、不发布。</p>
+<p><a href="https://github.com/moretea-labs/asc-release-mcp#app-store-connect-credentials">本地配置与权限说明</a></p>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><nav aria-label="产品"><a href="/forge/">Forge</a><a href="https://github.com/moretea-labs/asc-release-mcp">GitHub</a></nav></div></footer>
+</body>
+</html>
