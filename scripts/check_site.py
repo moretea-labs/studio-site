@@ -71,7 +71,7 @@ def check_home(path, lang):
     html = (ROOT / source).read_text(encoding="utf8")
     parsed = SitePage()
     parsed.feed(html)
-    check('href="/product-site.css?v=20261208-product-hub"' in html, "versioned product hub stylesheet: " + source)
+    check('href="/product-site.css?v=20261209-amie-craft"' in html, "versioned product hub stylesheet: " + source)
     url = "https://moretea-lab.tech/" + path
     check('lang="' + lang + '"' in html, "html lang: " + source)
     check(parsed.h1 == 1 and parsed.titles == 1, "headings: " + source)
@@ -88,23 +88,25 @@ def check_home(path, lang):
     item_list = next((schema for schema in parsed.schemas if schema.get("@type") == "ItemList"), None)
     check(organization and organization.get("url") == "https://moretea-lab.tech/", "Organization schema: " + source)
     items = item_list.get("itemListElement", []) if item_list else []
-    check(len(items) == 3 and {item.get("name") for item in items} == {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela"}, "public product ItemList schema: " + source)
-    check('class="hub-hero wrap"' in html and 'class="hub-flagship"' in html, "product-first hero and flagship placement: " + source)
-    check('href="/forge/"' in html if lang == "zh-CN" else 'href="/en/forge/"' in html, "Forge flagship path: " + source)
-    check('class="available-grid"' in html and 'id="avela" data-state="released"' in html and 'id="tempovela" data-state="released"' in html, "available product catalogue: " + source)
-    check('id="updates"' in html and 'Forge 1.9.0' in html and 'Avela 1.0.5' in html, "verified public product updates: " + source)
-    check('id="about"' in html, "studio introduction: " + source)
-    check('class="lab-grid"' in html, "separate in-development catalogue: " + source)
-    for project_id in ("leafspan", "veilspace", "translatedesk", "agentmail", "tinymoments", "shenbaobao"):
-        check(f'id="{project_id}" data-state="in-development"' in html, "in-development project: " + project_id + " in " + source)
-    tempo_store = "https://apps.apple.com/cn/app/id6831952477" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6831952477"
+    expected_names = {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela", "小小纪念日" if lang == "zh-CN" else "Tiny Moments", "肾宝保" if lang == "zh-CN" else "Shenbaobao"}
+    check(len(items) == 5 and {item.get("name") for item in items} == expected_names, "public product ItemList schema: " + source)
+    check('class="hub-hero wrap"' in html and 'class="hero-stage"' in html, "Amie + Craft hero and stage preview: " + source)
+    check('href="/forge/"' in html if lang == "zh-CN" else 'href="/en/forge/"' in html, "Forge product path: " + source)
+    check('class="available-grid"' in html and all(f'id="{product_id}"' in html for product_id in ("forge", "avela", "shenbaobao", "tempovela", "tinymoments", "leafspan")), "six products in catalogue: " + source)
+    check(all(f'id="{excluded_id}"' not in html for excluded_id in ("veilspace", "translatedesk", "agentmail")), "excluded plugins omitted from homepage: " + source)
+    check(all(f'id="{filter_id}"' in html for filter_id in ("filter-all", "filter-ai", "filter-health", "filter-life")), "category filters present: " + source)
+    check('v1.9.0' in html and 'v1.0.5' in html, "verified product versions: " + source)
+    check('id="product-palette"' in html and 'src="/hub.js"' in html, "quick product palette switcher: " + source)
+    tempo_store = "https://apps.apple.com/app/id6831952477"
     avela_store = "https://apps.apple.com/cn/app/id6775778505" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6775778505"
     check(any(a.get("href") == tempo_store for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check(any(a.get("href") == avela_store for a in parsed.links), "Avela regional App Store CTA: " + source)
     check(any("avela.moretea-lab.tech" in a.get("href", "") for a in parsed.links), "Avela official site: " + source)
     check(any(a.get("href") == ("/tempovela/" if lang == "zh-CN" else "/en/tempovela/") for a in parsed.links), "TempoVela product detail link: " + source)
-    check(any(a.get("href") == "/veilspace/privacy/" for a in parsed.links), "privacy link: " + source)
-    check(any(a.get("href") == "/veilspace/support/" for a in parsed.links), "support link: " + source)
+    check(any(a.get("href") == "https://apps.apple.com/app/id6796884084" for a in parsed.links), "Tiny Moments App Store CTA: " + source)
+    check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
+    check(any(a.get("href") == "https://tiny-moments-site.vercel.app/" for a in parsed.links), "Tiny Moments official website: " + source)
+    check(any(a.get("href") == ("/shenbaobao/" if lang == "zh-CN" else "/en/shenbaobao/") for a in parsed.links), "Shenbaobao product detail link: " + source)
     required_images = {
         "/assets/avela-icon.jpg", "/assets/avela-reminder.webp", "/assets/avela-today.webp",
         "/assets/tempovela-icon.jpg", "/assets/tempovela-explore.jpg", "/assets/tempovela-metronome.jpg",
@@ -163,6 +165,37 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     print("PASS", url, "product details, real feature scope, regional store CTA and SEO")
 
 
+def check_shenbaobao(source, url, lang):
+    html = (ROOT / source).read_text(encoding="utf8")
+    parsed = SitePage()
+    parsed.feed(html)
+    description = parsed.meta.get("description", "")
+    check('lang="' + lang + '"' in html, "Shenbaobao language: " + source)
+    check(parsed.h1 == 1 and parsed.titles == 1, "Shenbaobao title/headings: " + source)
+    check(parsed.canonical == [url], "Shenbaobao canonical: " + source)
+    check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "Shenbaobao hreflang: " + source)
+    check(60 <= len(description) <= 170, "Shenbaobao description length: " + source)
+    check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "Shenbaobao Open Graph: " + source)
+    check(len(parsed.schemas) == 3 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") in ("肾宝保", "Shenbaobao") for schema in parsed.schemas), "Shenbaobao SoftwareApplication schema: " + source)
+    check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "Shenbaobao FAQ schema: " + source)
+    check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
+    check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/" for a in parsed.links), "Shenbaobao support center: " + source)
+    check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/privacy" for a in parsed.links), "Shenbaobao privacy policy: " + source)
+    boundary = ("iOS 26" in html and "云备份" in html) if lang == "zh-CN" else ("iOS 26" in html and "cloud backup" in html)
+    check(boundary, "Shenbaobao compatibility and local-first boundary: " + source)
+    check('id="features"' in html and 'id="faq"' in html and 'id="download"' in html, "Shenbaobao product sections: " + source)
+    expected_language_link = "/en/shenbaobao/" if lang == "zh-CN" else "/shenbaobao/"
+    check(any(a.get("href") == expected_language_link for a in parsed.links), "Shenbaobao language switch: " + source)
+    for a in parsed.links:
+        href = a.get("href", "")
+        check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe Shenbaobao href: " + str(a))
+        if href.startswith("#"):
+            check(href[1:] in parsed.ids, "broken Shenbaobao in-page navigation: " + href + " in " + source)
+        if a.get("target") == "_blank":
+            check("noopener" in a.get("rel", ""), "Shenbaobao noopener: " + str(a))
+    print("PASS", url, "public product scope, local-first privacy, App Store CTA and bilingual SEO")
+
+
 def run():
     check_home("", "zh-CN")
     check_home("en/", "en")
@@ -171,8 +204,9 @@ def run():
     check("prefers-reduced-motion: reduce" in css and "prefers-reduced-motion: reduce" in product_css, "reduced motion support")
     check(":focus-visible" in css, "visible keyboard focus")
     check("@media (max-width: 760px)" in product_css and ".available-grid" in product_css, "responsive product hub")
-    check(".hub-flagship" in product_css and ".available-card" in product_css and ".lab-grid" in product_css, "product-first catalogue hierarchy")
+    check(".hero-stage" in product_css and ".available-card" in product_css and ".guides-grid" in product_css, "Amie + Craft hub layout")
     check(".tempo-hero" in product_css and ".tempo-features" in product_css, "TempoVela product-detail layout")
+    check(".mockup-mac" in product_css and ".mockup-phone" in product_css and ".shenbao-hero" in product_css, "UI placeholder mockups and Shenbaobao detail layout")
     check(".eyebrow {" in css, "shared legal page eyebrow style")
     def css_rule(selector):
         start = css.index(selector + " {")
@@ -265,12 +299,53 @@ def run():
         print("PASS", url, "localized SEO, structured data, installation and official links")
 
     tempo_specs = [
-        ("tempovela/index.html", "https://moretea-lab.tech/tempovela/", "zh-CN", "https://apps.apple.com/cn/app/id6831952477", "assets/og-tempovela-zh.png"),
-        ("en/tempovela/index.html", "https://moretea-lab.tech/en/tempovela/", "en", "https://apps.apple.com/us/app/id6831952477", "assets/og-tempovela-en.png"),
+        ("tempovela/index.html", "https://moretea-lab.tech/tempovela/", "zh-CN", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-zh.png"),
+        ("en/tempovela/index.html", "https://moretea-lab.tech/en/tempovela/", "en", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-en.png"),
     ]
     for source, url, lang, store_url, social_asset in tempo_specs:
         check_tempovela(source, url, lang, store_url, social_asset)
         check((ROOT / social_asset).is_file(), "TempoVela social asset: " + social_asset)
+
+    shenbao_specs = [
+        ("shenbaobao/index.html", "https://moretea-lab.tech/shenbaobao/", "zh-CN"),
+        ("en/shenbaobao/index.html", "https://moretea-lab.tech/en/shenbaobao/", "en"),
+    ]
+    for source, url, lang in shenbao_specs:
+        check_shenbaobao(source, url, lang)
+
+    subpage_specs = [
+        ("avela/index.html", "https://moretea-lab.tech/avela/", "zh-CN", "/en/avela/"),
+        ("en/avela/index.html", "https://moretea-lab.tech/en/avela/", "en", "/avela/"),
+        ("leafspan/index.html", "https://moretea-lab.tech/leafspan/", "zh-CN", "/en/leafspan/"),
+        ("en/leafspan/index.html", "https://moretea-lab.tech/en/leafspan/", "en", "/leafspan/"),
+        ("tinymoments/index.html", "https://moretea-lab.tech/tinymoments/", "zh-CN", "/en/tinymoments/"),
+        ("en/tinymoments/index.html", "https://moretea-lab.tech/en/tinymoments/", "en", "/tinymoments/"),
+    ]
+    for source, url, lang, lang_switch in subpage_specs:
+        html = (ROOT / source).read_text(encoding="utf8")
+        parsed = SitePage()
+        parsed.feed(html)
+        description = parsed.meta.get("description", "")
+        check(f'lang="{lang}"' in html, "subpage language: " + source)
+        check(parsed.h1 == 1 and parsed.titles == 1, "subpage heading/title: " + source)
+        check(parsed.canonical == [url], "subpage canonical: " + source)
+        check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "subpage hreflang: " + source)
+        check(60 <= len(description) <= 170, "subpage description length: " + source)
+        expected_og_img = "https://moretea-lab.tech/assets/og-home-zh.png" if lang == "zh-CN" else "https://moretea-lab.tech/assets/og-home-en.png"
+        check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "subpage Open Graph: " + source)
+        check(parsed.meta.get("og:image") == expected_og_img and parsed.meta.get("twitter:image") == expected_og_img, "subpage social image: " + source)
+        check(any(a.get("href") == lang_switch for a in parsed.links), "subpage language switch: " + source)
+        for image in parsed.images:
+            check(image.get("alt") and image.get("width") and image.get("height"), "subpage image alt/dimensions: " + source)
+            check((ROOT / image.get("src", "").lstrip("/")).is_file(), "subpage image file: " + str(image))
+        for a in parsed.links:
+            href = a.get("href", "")
+            check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe subpage href: " + str(a))
+            if href.startswith("#"):
+                check(href[1:] in parsed.ids, "broken subpage in-page navigation: " + href + " in " + source)
+            if a.get("target") == "_blank":
+                check("noopener" in a.get("rel", ""), "subpage noopener: " + str(a))
+        print("PASS", url, "bilingual product detail SEO, Open Graph, images and links")
 
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
     check(sitemap.tag.endswith("urlset"), "sitemap root")
@@ -285,6 +360,14 @@ def run():
         "https://moretea-lab.tech/en/forge/",
         "https://moretea-lab.tech/tempovela/",
         "https://moretea-lab.tech/en/tempovela/",
+        "https://moretea-lab.tech/shenbaobao/",
+        "https://moretea-lab.tech/en/shenbaobao/",
+        "https://moretea-lab.tech/avela/",
+        "https://moretea-lab.tech/en/avela/",
+        "https://moretea-lab.tech/leafspan/",
+        "https://moretea-lab.tech/en/leafspan/",
+        "https://moretea-lab.tech/tinymoments/",
+        "https://moretea-lab.tech/en/tinymoments/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }
