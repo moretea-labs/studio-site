@@ -383,12 +383,20 @@ def run():
     expected_css_cache = "public, max-age=0, must-revalidate"
 
     def has_cache_rule(source, expected_cache):
-        return any(
+        if any(
             rule.get("source") == source and any(
                 header.get("key", "").lower() == "cache-control" and header.get("value") == expected_cache
                 for header in rule.get("headers", [])
             )
             for rule in vercel.get("headers", [])
+        ):
+            return True
+        return any(
+            rule.get("src") == source and any(
+                k.lower() == "cache-control" and v == expected_cache
+                for k, v in (rule.get("headers") or {}).items()
+            )
+            for rule in vercel.get("routes", [])
         )
 
     for source in ["/assets/(.*)", "/favicon.svg"]:
