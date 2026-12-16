@@ -88,8 +88,8 @@ def check_home(path, lang):
     item_list = next((schema for schema in parsed.schemas if schema.get("@type") == "ItemList"), None)
     check(organization and organization.get("url") == "https://moretea-lab.tech/", "Organization schema: " + source)
     items = item_list.get("itemListElement", []) if item_list else []
-    expected_names = {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela", "小小纪念日" if lang == "zh-CN" else "Tiny Moments", "肾宝保" if lang == "zh-CN" else "Shenbaobao"}
-    check(len(items) == 5 and {item.get("name") for item in items} == expected_names, "public product ItemList schema: " + source)
+    expected_names = {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela", "小小纪念日" if lang == "zh-CN" else "Tiny Moments", "肾宝保" if lang == "zh-CN" else "Shenbaobao", "Leafspan"}
+    check(len(items) == 6 and {item.get("name") for item in items} == expected_names, "public product ItemList schema: " + source)
     check('class="hub-hero wrap"' in html and 'class="hero-stage"' in html, "Amie + Craft hero and stage preview: " + source)
     check('href="/forge/"' in html if lang == "zh-CN" else 'href="/en/forge/"' in html, "Forge product path: " + source)
     check('class="available-grid"' in html and all(f'id="{product_id}"' in html for product_id in ("forge", "avela", "shenbaobao", "tempovela", "tinymoments", "leafspan")), "six products in catalogue: " + source)
