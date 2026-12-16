@@ -175,6 +175,7 @@ button { font: inherit; }
 }
 
 /* Header */
+.p-header.is-scrolled { box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); }
 .p-header {
   position: sticky;
   top: 0;
@@ -716,4 +717,39 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .p-hero-center > *, .p-hero-visual, .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
   .p-btn, .p-phone-shot, .p-desktop-frame, .p-showcase-media, .p-switcher-stage img { transition: none !important; }
+}
+
+/* Mobile Sticky CTA Dock */
+.p-mobile-dock { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 78px; }
+  .p-mobile-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 16px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+  }
+  .p-mobile-dock-info strong { display: block; font-size: 14px; line-height: 1.2; color: var(--ink); }
+  .p-mobile-dock-info span { display: block; font-size: 12px; color: var(--ink-muted); }
+  .p-mobile-dock-btn {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
 }

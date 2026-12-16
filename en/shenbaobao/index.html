@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://shenbaobao.moretea-lab.tech/en/">
 <link rel="alternate" hreflang="x-default" href="https://shenbaobao.moretea-lab.tech/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20261217-motion-tabs">
+<link rel="stylesheet" href="/standalone-product.css?v=20261217-polish">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shenbaobao · Moretea Lab">
 <meta property="og:locale" content="en_US">
@@ -107,6 +107,10 @@
   </div>
  </div>
 </footer>
+<aside class="p-mobile-dock" aria-label="Shenbaobao">
+ <div class="p-mobile-dock-info"><strong>Shenbaobao</strong><span>iPhone · Dialysis &amp; Kidney Care</span></div>
+ <a class="p-mobile-dock-btn" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">App Store ↗</a>
+</aside>
 <dialog class="p-lightbox" id="p-lightbox" aria-label="Enlarged screenshot">
  <button class="p-lightbox-close" type="button" data-lb-close aria-label="Close">×</button>
  <div class="p-lightbox-inner">
@@ -116,6 +120,12 @@
 </dialog>
 <script>
 (function () {
+  var hdr = document.querySelector('.p-header');
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -152,6 +162,14 @@
           stage.classList.toggle('is-desktop', isDesktop);
           stageImg.classList.remove('is-switching');
         }, 160);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        var arr = Array.prototype.slice.call(tabBtns);
+        var i = arr.indexOf(btn);
+        var next = -1;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
+        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
       });
     });
   }

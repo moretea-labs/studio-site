@@ -5,7 +5,7 @@ import html
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VER = "20261217-motion-tabs"
+CSS_VER = "20261217-polish"
 
 
 def esc(s: str) -> str:
@@ -278,6 +278,10 @@ def render_page(cfg: dict, lang: str) -> str:
   </div>
  </div>
 </footer>
+<aside class="p-mobile-dock" aria-label="{esc(c['name'])}">
+ <div class="p-mobile-dock-info"><strong>{esc(c['name'])}</strong><span>{esc(c['kicker'])}</span></div>
+ <a class="p-mobile-dock-btn" href="{esc(c['primary_cta']['href'])}" target="_blank" rel="noopener">{esc(c['primary_cta']['short'])} ↗</a>
+</aside>
 <dialog class="p-lightbox" id="p-lightbox" aria-label="{'放大预览' if is_zh else 'Enlarged screenshot'}">
  <button class="p-lightbox-close" type="button" data-lb-close aria-label="{'关闭' if is_zh else 'Close'}">×</button>
  <div class="p-lightbox-inner">
@@ -287,6 +291,12 @@ def render_page(cfg: dict, lang: str) -> str:
 </dialog>
 <script>
 (function () {{
+  var hdr = document.querySelector('.p-header');
+  if (hdr) {{
+    var onScroll = function () {{ hdr.classList.toggle('is-scrolled', window.scrollY > 12); }};
+    onScroll();
+    window.addEventListener('scroll', onScroll, {{ passive: true }});
+  }}
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {{
     var io = new IntersectionObserver(function (entries) {{
@@ -323,6 +333,14 @@ def render_page(cfg: dict, lang: str) -> str:
           stage.classList.toggle('is-desktop', isDesktop);
           stageImg.classList.remove('is-switching');
         }}, 160);
+      }});
+      btn.addEventListener('keydown', function (ev) {{
+        var arr = Array.prototype.slice.call(tabBtns);
+        var i = arr.indexOf(btn);
+        var next = -1;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
+        if (next >= 0) {{ ev.preventDefault(); arr[next].focus(); arr[next].click(); }}
       }});
     }});
   }}
