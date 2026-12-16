@@ -146,7 +146,7 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
     check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check("iOS" in html, "TempoVela compatibility: " + source)
-    check('class="p-showcases wrap"' in html and 'class="p-stage-band"' in html, "TempoVela visual-first sections: " + source)
+    check('class="p-showcases wrap"' in html and 'p-stage-band' in html and 'p-switcher-band' in html, "TempoVela visual-first sections: " + source)
     check("/assets/products/tempovela/" in html, "TempoVela real screenshots: " + source)
     check("/assets/tempovela-courses.jpg" not in html, "TempoVela unfinished course screen not promoted: " + source)
     check("score-following" not in html and "谱面跟拍" not in html, "unfinished score-following not promoted: " + source)
@@ -180,7 +180,7 @@ def check_shenbaobao(source, url, lang):
     check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/privacy" for a in parsed.links), "Shenbaobao privacy policy: " + source)
     boundary = ("iOS" in html and "本地" in html) if lang == "zh-CN" else ("iOS" in html and "local" in html.lower())
     check(boundary, "Shenbaobao compatibility and local-first boundary: " + source)
-    check('class="p-showcases wrap"' in html and 'class="p-stage-band"' in html, "Shenbaobao visual-first sections: " + source)
+    check('class="p-showcases wrap"' in html and 'p-stage-band' in html and 'p-switcher-band' in html, "Shenbaobao visual-first sections: " + source)
     expected_language_link = "/en/" if lang == "zh-CN" else "/"
     check(any(a.get("href") == expected_language_link for a in parsed.links), "Shenbaobao language switch: " + source)
     for a in parsed.links:

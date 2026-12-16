@@ -5,7 +5,7 @@ import html
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VER = "20261217-visual-first"
+CSS_VER = "20261217-motion-tabs"
 
 
 def esc(s: str) -> str:
@@ -64,13 +64,13 @@ def render_page(cfg: dict, lang: str) -> str:
     if cfg["hero_kind"] == "desktop":
         hs = c["hero_shots"][0]
         hero_visual = (
-            f'<div class="p-desktop-frame">'
+            f'<div class="p-desktop-frame" data-zoom-src="{hs["src"]}" data-zoom-alt="{esc(hs["alt"])}">'
             f'<img src="{hs["src"]}" width="{hs["w"]}" height="{hs["h"]}" alt="{esc(hs["alt"])}" fetchpriority="high">'
             f"</div>"
         )
     else:
         shots_html = "".join(
-            f'<div class="p-phone-shot{" is-lead" if idx == 0 else ""}">'
+            f'<div class="p-phone-shot{" is-lead" if idx == 0 else ""}" data-zoom-src="{s["src"]}" data-zoom-alt="{esc(s["alt"])}">'
             f'<img src="{s["src"]}" width="{s["w"]}" height="{s["h"]}" alt="{esc(s["alt"])}"'
             + (' fetchpriority="high">' if idx == 0 else '>')
             + "</div>"
@@ -95,16 +95,72 @@ def render_page(cfg: dict, lang: str) -> str:
         ext = ' target="_blank" rel="noopener"' if sc["href"].startswith("https://") else ""
         secondary_btn = f'<a class="p-btn p-btn-secondary" href="{esc(sc["href"])}"{ext}>{esc(sc["label"])}</a>'
 
+    # Build deduplicated interactive switcher tabs from hero_shots + showcases
+    seen_srcs = set()
+    tabs = []
+    for hs in c["hero_shots"]:
+        if hs["src"] not in seen_srcs:
+            seen_srcs.add(hs["src"])
+            tabs.append({
+                "title": hs["alt"],
+                "desc": c["subtitle"],
+                "src": hs["src"],
+                "w": hs["w"],
+                "h": hs["h"],
+                "alt": hs["alt"],
+                "desktop": cfg["hero_kind"] == "desktop",
+            })
+    for item in c["showcases"]:
+        if item["src"] not in seen_srcs:
+            seen_srcs.add(item["src"])
+            tabs.append({
+                "title": item["title"],
+                "desc": item["body"],
+                "src": item["src"],
+                "w": item["w"],
+                "h": item["h"],
+                "alt": item["alt"],
+                "desktop": bool(item.get("desktop")),
+            })
+    # Add extra TinyMoments 'all' screen if present
+    if sub == "tinymoments":
+        extra_src = "/assets/products/tinymoments/zh-all.webp" if is_zh else "/assets/products/tinymoments/en-all.webp"
+        if extra_src not in seen_srcs:
+            tabs.append({
+                "title": "全部事件与分类总览" if is_zh else "All countdowns at a glance",
+                "desc": "正数日、倒数日与纪念日分区清晰排列。" if is_zh else "Browse upcoming birthdays, milestones, and past days.",
+                "src": extra_src,
+                "w": 600,
+                "h": 1300,
+                "alt": "Tiny Moments all events" if not is_zh else "小小纪念日全部事件",
+                "desktop": False,
+            })
+
+    tabs = tabs[:4]
+    first_tab = tabs[0]
+    tabs_html = "".join(
+        f'<button class="p-tab-btn" type="button" role="tab" aria-selected="{"true" if idx == 0 else "false"}" '
+        f'data-tab-src="{t["src"]}" data-tab-alt="{esc(t["alt"])}" data-tab-desktop="{"1" if t["desktop"] else "0"}">'
+        f'<strong>{esc(t["title"])}</strong><span>{esc(t["desc"])}</span></button>'
+        for idx, t in enumerate(tabs)
+    )
+    switcher_title = "点开看看真实界面" if is_zh else "Explore real screens"
+    switcher_sub = "点击左侧场景切换真机画面，点击图片可放大。" if is_zh else "Switch views on the left or tap any screen to zoom."
+    zoom_hint = "点击放大 ↗" if is_zh else "Tap to zoom ↗"
+
     showcases_html = "".join(
-        f'<article class="p-showcase{" is-flip" if idx % 2 == 1 else ""}">'
+        f'<article class="p-showcase reveal{" is-flip" if idx % 2 == 1 else ""}">'
         f'<div class="p-showcase-copy"><h2>{esc(item["title"])}</h2><p>{esc(item["body"])}</p></div>'
-        f'<div class="p-showcase-media{" is-desktop" if item.get("desktop") else ""}">'
+        f'<div class="p-showcase-media{" is-desktop" if item.get("desktop") else ""}" data-zoom-src="{item["src"]}" data-zoom-alt="{esc(item["alt"])}">'
         f'<img src="{item["src"]}" width="{item["w"]}" height="{item["h"]}" alt="{esc(item["alt"])}" loading="lazy" decoding="async">'
         f'</div></article>'
         for idx, item in enumerate(c["showcases"])
     )
 
-    pills_html = "".join(f"<li>{esc(p)}</li>" for p in c["pills"])
+    pills_html = "".join(
+        f'<li><i class="p-bento-dot" aria-hidden="true"></i><strong>{esc(p)}</strong></li>'
+        for p in c["pills"]
+    )
 
     extra_footer_links = "".join(
         f'<a href="{esc(lk["href"])}" target="_blank" rel="noopener">{esc(lk["label"])}</a>'
@@ -177,15 +233,31 @@ def render_page(cfg: dict, lang: str) -> str:
   </div>
  </section>
 
+ <section class="p-switcher-band wrap reveal" aria-label="{switcher_title}">
+  <div class="p-switcher-head">
+   <h2>{switcher_title}</h2>
+   <p>{switcher_sub}</p>
+  </div>
+  <div class="p-switcher-grid">
+   <div class="p-tab-list" role="tablist" aria-label="{switcher_title}">
+    {tabs_html}
+   </div>
+   <div class="p-switcher-stage{" is-desktop" if first_tab["desktop"] else ""}" data-switcher-stage>
+    <img src="{first_tab["src"]}" width="{first_tab["w"]}" height="{first_tab["h"]}" alt="{esc(first_tab["alt"])}" data-switcher-img data-zoom-src="{first_tab["src"]}" data-zoom-alt="{esc(first_tab["alt"])}">
+    <span class="p-zoom-chip">{zoom_hint}</span>
+   </div>
+  </div>
+ </section>
+
  <section class="p-showcases wrap" aria-label="{'产品界面展示' if is_zh else 'Product showcase'}">
   {showcases_html}
  </section>
 
- <section class="p-pills-wrap wrap" aria-label="{'更多特性' if is_zh else 'Highlights'}">
-  <ul class="p-pills">{pills_html}</ul>
+ <section class="p-bento-wrap wrap reveal" aria-label="{'更多特性' if is_zh else 'Highlights'}">
+  <ul class="p-bento">{pills_html}</ul>
  </section>
 
- <section class="p-stage-band">
+ <section class="p-stage-band reveal">
   <div class="wrap">
    <h2>{esc(c['closing_title'])}</h2>
    <p>{esc(c['closing_body'])}</p>
@@ -206,7 +278,77 @@ def render_page(cfg: dict, lang: str) -> str:
   </div>
  </div>
 </footer>
+<dialog class="p-lightbox" id="p-lightbox" aria-label="{'放大预览' if is_zh else 'Enlarged screenshot'}">
+ <button class="p-lightbox-close" type="button" data-lb-close aria-label="{'关闭' if is_zh else 'Close'}">×</button>
+ <div class="p-lightbox-inner">
+  <img src="{first_tab["src"]}" width="{first_tab["w"]}" height="{first_tab["h"]}" alt="{esc(first_tab["alt"])}" data-lb-img>
+  <p class="p-lightbox-cap" data-lb-cap></p>
+ </div>
+</dialog>
 <script>
+(function () {{
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {{
+    var io = new IntersectionObserver(function (entries) {{
+      entries.forEach(function (e) {{
+        if (e.isIntersecting) {{
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }}
+      }});
+    }}, {{ threshold: 0.12, rootMargin: '0px 0px -30px 0px' }});
+    reveals.forEach(function (el) {{ io.observe(el); }});
+  }} else {{
+    reveals.forEach(function (el) {{ el.classList.add('is-visible'); }});
+  }}
+
+  var stage = document.querySelector('[data-switcher-stage]');
+  var stageImg = document.querySelector('[data-switcher-img]');
+  var tabBtns = document.querySelectorAll('.p-tab-btn');
+  if (stage && stageImg && tabBtns.length) {{
+    tabBtns.forEach(function (btn) {{
+      btn.addEventListener('click', function () {{
+        if (btn.getAttribute('aria-selected') === 'true') return;
+        tabBtns.forEach(function (b) {{ b.setAttribute('aria-selected', 'false'); }});
+        btn.setAttribute('aria-selected', 'true');
+        var nextSrc = btn.getAttribute('data-tab-src');
+        var nextAlt = btn.getAttribute('data-tab-alt') || '';
+        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
+        stageImg.classList.add('is-switching');
+        setTimeout(function () {{
+          stageImg.src = nextSrc;
+          stageImg.alt = nextAlt;
+          stageImg.setAttribute('data-zoom-src', nextSrc);
+          stageImg.setAttribute('data-zoom-alt', nextAlt);
+          stage.classList.toggle('is-desktop', isDesktop);
+          stageImg.classList.remove('is-switching');
+        }}, 160);
+      }});
+    }});
+  }}
+
+  var lb = document.getElementById('p-lightbox');
+  var lbImg = document.querySelector('[data-lb-img]');
+  var lbCap = document.querySelector('[data-lb-cap]');
+  if (lb && lbImg) {{
+    document.addEventListener('click', function (e) {{
+      var trigger = e.target.closest('[data-zoom-src]');
+      if (!trigger) return;
+      var src = trigger.getAttribute('data-zoom-src');
+      var alt = trigger.getAttribute('data-zoom-alt') || '';
+      if (!src) return;
+      lbImg.src = src;
+      lbImg.alt = alt;
+      if (lbCap) lbCap.textContent = alt;
+      if (lb.showModal) lb.showModal();
+    }});
+    var closeBtn = document.querySelector('[data-lb-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () {{ lb.close(); }});
+    lb.addEventListener('click', function (e) {{
+      if (e.target === lb) lb.close();
+    }});
+  }}
+}})();
 document.querySelectorAll('[data-copy]').forEach(function (btn) {{
   btn.addEventListener('click', function () {{
     var val = btn.getAttribute('data-copy');
@@ -513,17 +655,17 @@ PRODUCTS = [
             ],
             "showcases": [
                 {
-                    "title": "Log exchanges and vitals in seconds",
-                    "body": "Track PD/HD fluid balance, weight, and blood pressure ready for clinic visits.",
-                    "src": "/assets/products/shenbaobao/home.webp",
+                    "title": "Medications and daily logs in one place",
+                    "body": "Keep prescriptions, PD/HD fluid balance, and vitals ready for clinic visits.",
+                    "src": "/assets/products/shenbaobao/medication.webp",
                     "w": 600,
                     "h": 1300,
                     "alt": "Shenbaobao home screen",
                 },
                 {
-                    "title": "See lab trends over months",
-                    "body": "Spot changes in creatinine, potassium, and phosphorus at a glance.",
-                    "src": "/assets/products/shenbaobao/trends.webp",
+                    "title": "Stay on top of dialysis & lab reminders",
+                    "body": "Set calm, recurring schedules for exchanges, meds, and follow-up labs.",
+                    "src": "/assets/products/shenbaobao/reminders.webp",
                     "w": 600,
                     "h": 1300,
                     "alt": "Shenbaobao trends chart",
@@ -707,9 +849,9 @@ PRODUCTS = [
             },
             "download_url": "https://apps.apple.com/app/id6796884084",
             "hero_shots": [
-                {"src": "/assets/products/tinymoments/zh-days.webp", "w": 600, "h": 1300, "alt": "Tiny Moments days view"},
-                {"src": "/assets/products/tinymoments/zh-lunar.webp", "w": 600, "h": 1300, "alt": "Tiny Moments lunar calendar"},
-                {"src": "/assets/products/tinymoments/zh-reminders.webp", "w": 600, "h": 1300, "alt": "Tiny Moments reminders"},
+                {"src": "/assets/products/tinymoments/en-days.webp", "w": 600, "h": 1300, "alt": "Tiny Moments days view"},
+                {"src": "/assets/products/tinymoments/en-lunar.webp", "w": 600, "h": 1300, "alt": "Tiny Moments lunar calendar"},
+                {"src": "/assets/products/tinymoments/en-reminders.webp", "w": 600, "h": 1300, "alt": "Tiny Moments reminders"},
             ],
             "showcases": [
                 {
