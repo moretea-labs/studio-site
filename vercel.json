@@ -1,6 +1,424 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/leafspan",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://leafspan.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/leafspan/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://leafspan.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/leafspan",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://leafspan.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/leafspan/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://leafspan.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/tempovela",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tempovela.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/tempovela/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tempovela.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tempovela",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tempovela.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tempovela/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tempovela.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/shenbaobao",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://shenbaobao.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/shenbaobao/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://shenbaobao.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/shenbaobao",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://shenbaobao.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/shenbaobao/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://shenbaobao.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/forge",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://forge.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/forge/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://forge.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/forge",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://forge.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/forge/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://forge.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/tinymoments",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tinymoments.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/tinymoments/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tinymoments.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tinymoments",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tinymoments.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tinymoments/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://tinymoments.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/avela",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://avela.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/avela/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://avela.moretea-lab.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/en/avela",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://avela.moretea-lab.tech/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/avela/",
+      "has": [
+        {
+          "type": "host",
+          "value": "moretea-lab.tech"
+        }
+      ],
+      "destination": "https://avela.moretea-lab.tech/en/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "leafspan.moretea-lab.tech"
+        }
+      ],
+      "destination": "/leafspan/index.html"
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "leafspan.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/leafspan/index.html"
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "leafspan.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/leafspan/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tempovela.moretea-lab.tech"
+        }
+      ],
+      "destination": "/tempovela/index.html"
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "tempovela.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/tempovela/index.html"
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tempovela.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/tempovela/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "shenbaobao.moretea-lab.tech"
+        }
+      ],
+      "destination": "/shenbaobao/index.html"
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "shenbaobao.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/shenbaobao/index.html"
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "shenbaobao.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/shenbaobao/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "forge.moretea-lab.tech"
+        }
+      ],
+      "destination": "/forge/index.html"
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "forge.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/forge/index.html"
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "forge.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/forge/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tinymoments.moretea-lab.tech"
+        }
+      ],
+      "destination": "/tinymoments/index.html"
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "tinymoments.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/tinymoments/index.html"
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tinymoments.moretea-lab.tech"
+        }
+      ],
+      "destination": "/en/tinymoments/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -22,6 +440,15 @@
     },
     {
       "source": "/product-site.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/standalone-product.css",
       "headers": [
         {
           "key": "Cache-Control",

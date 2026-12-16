@@ -3,96 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7f3">
-<title>Forge — Local-first MCP Execution Runtime for AI Assistants | Moretea Lab</title>
-<meta name="description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
+<meta name="theme-color" content="#F7F7F8">
+<title>Forge — Local-First MCP Execution Runtime &amp; Native Desktop Workbench</title>
+<meta name="description" content="Forge is a local-first MCP execution runtime for Claude, Codex, Gemini, and ChatGPT with explicit workspace boundaries, durable processes, and a native macOS workbench.">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://moretea-lab.tech/en/forge/">
-<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/forge/">
-<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/forge/">
-<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/forge/">
+<link rel="canonical" href="https://forge.moretea-lab.tech/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://forge.moretea-lab.tech/">
+<link rel="alternate" hreflang="en" href="https://forge.moretea-lab.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://forge.moretea-lab.tech/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=20261118-portfolio">
-<link rel="stylesheet" href="/forge.css?v=20261208-launch">
+<link rel="stylesheet" href="/standalone-product.css?v=20261217-app-native">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:site_name" content="Forge · Moretea Lab">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="Forge — Local-first MCP Execution Runtime for AI Assistants">
-<meta property="og:description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
-<meta property="og:url" content="https://moretea-lab.tech/en/forge/">
-<meta property="og:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
-<meta property="og:image:alt" content="Forge: Your AI decides. Forge executes. A local-first MCP execution runtime.">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:title" content="Forge — Local-First MCP Execution Runtime &amp; Native Desktop Workbench">
+<meta property="og:description" content="Forge is a local-first MCP execution runtime for Claude, Codex, Gemini, and ChatGPT with explicit workspace boundaries, durable processes, and a native macOS workbench.">
+<meta property="og:url" content="https://forge.moretea-lab.tech/en/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/products/forge/workbench-en.webp">
+<meta property="og:image:alt" content="Forge local-first MCP execution runtime workflow and workbench">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forge — Local-first MCP Execution Runtime for AI Assistants">
-<meta name="twitter:description" content="Local-first MCP execution for ChatGPT, Codex, Claude and other AI assistants. Forge enables permission-scoped computer, code and browser workflows.">
-<meta name="twitter:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
-<meta name="twitter:image:alt" content="Forge: Your AI decides. Forge executes.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/","sameAs":["https://github.com/moretea-labs"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Forge","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows via WSL2 (native Windows preview)","softwareVersion":"1.9.0","description":"Local-first, model-agnostic MCP execution runtime for AI assistants. Permission-scoped computer use, code, browser automation, durable execution and recovery.","url":"https://moretea-lab.tech/en/forge/","downloadUrl":"https://www.npmjs.com/package/@moretea-labs/forge","license":"https://opensource.org/license/mit/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"featureList":["Local-first execution runtime","MCP integration for ChatGPT, Codex, Claude and compatible AI assistants","Permission-scoped computer and file operations","Repository and software development workflows","Browser automation","Persistent process execution and recovery","Reviewable execution evidence"],"sameAs":["https://github.com/moretea-labs/forge"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Forge","item":"https://moretea-lab.tech/en/forge/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Forge include an AI model?","acceptedAnswer":{"@type":"Answer","text":"No. Forge is an execution runtime. A selected external AI controller handles reasoning and task decisions. You can use ChatGPT, Codex, Claude or another compatible MCP client."}},{"@type":"Question","name":"Do I need a separate OpenAI API key for ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"When ChatGPT is the controller, a separate OpenAI API key is not required. Your ChatGPT plan, session limits and connection capabilities still apply."}},{"@type":"Question","name":"Which operating systems does Forge support?","acceptedAnswer":{"@type":"Answer","text":"macOS and modern Linux have supported paths. WSL2 is the recommended Windows path. Native Windows is currently preview support with a limited capability scope."}},{"@type":"Question","name":"Is Forge open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Forge is released under the MIT License. You can install it from npm and inspect the source on GitHub."}}]}</script>
+<meta name="twitter:title" content="Forge — Local-First MCP Execution Runtime &amp; Native Desktop Workbench">
+<meta name="twitter:description" content="Forge is a local-first MCP execution runtime for Claude, Codex, Gemini, and ChatGPT with explicit workspace boundaries, durable processes, and a native macOS workbench.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/products/forge/workbench-en.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, WSL2", "url": "https://forge.moretea-lab.tech/en/", "description": "Forge is a local-first MCP execution runtime for Claude, Codex, Gemini, and ChatGPT with explicit workspace boundaries, durable processes, and a native macOS workbench.", "featureList": ["Unified MCP runtime for local repositories, builds, iOS devices, and desktop browser control", "Explicit workspace authorization boundaries and auditable confirmation gates", "Durable Process Runtime surviving client reconnects and long builds", "Flat native macOS desktop workbench in Precision Porcelain & Graphite", "Resource-leased multi-repository parallel orchestration"], "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://github.com/moretea-labs/forge", "softwareVersion": "1.9.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/en/"}, {"@type": "ListItem", "position": 2, "name": "Forge", "item": "https://forge.moretea-lab.tech/en/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which AI models and clients work with Forge?", "acceptedAnswer": {"@type": "Answer", "text": "Forge speaks standard MCP (Model Context Protocol), working with Gemini, Claude, Codex, ChatGPT, and any MCP-compatible client."}}, {"@type": "Question", "name": "Does Forge send my source code to a third-party cloud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Forge runs local-first on your own Mac or Linux machine—your repositories and execution state remain under your control."}}, {"@type": "Question", "name": "How do I install Forge?", "acceptedAnswer": {"@type": "Answer", "text": "Run `npm install -g @moretea-labs/forge@latest` or follow the setup guide in the GitHub repository."}}, {"@type": "Question", "name": "Who is Forge built for?", "acceptedAnswer": {"@type": "Answer", "text": "Solo makers and engineering teams who want auditable, repeatable AI-assisted development across real codebases and Apple devices."}}]}</script>
 </head>
-<body class="forge-page">
+<body class="theme-forge">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
- <a class="brand" href="/en/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
- <nav class="site-nav" aria-label="Main navigation"><a href="/en/#products">All products</a><a href="#capabilities">Features</a><a href="#install">Install</a><a class="nav-secondary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a><a class="language-link" href="/forge/" lang="zh-CN">中文</a></nav>
+<header class="p-header">
+ <div class="p-header-inner wrap">
+  <a class="p-brand" href="/en/" aria-label="Forge">
+   <span class="p-brand-mark" aria-hidden="true">F</span>
+   <span>Forge<small class="p-brand-sub">MACOS · LINUX · MCP RUNTIME</small></span>
+  </a>
+  <nav class="p-nav" aria-label="Primary navigation">
+   <a class="hide-sm" href="#screenshots">Screenshots</a>
+   <a class="hide-sm" href="#features">Features</a>
+   <a class="hide-sm" href="#faq">FAQ</a>
+   <a class="hide-sm" href="https://moretea-lab.tech/en/">Moretea Lab ↗</a>
+   <a class="p-lang" href="/" lang="zh-CN">中文</a>
+   <a class="p-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+ </div>
 </header>
+
 <main id="main">
- <section class="forge-hero wrap" aria-labelledby="forge-title">
-  <div class="forge-hero-grid">
-   <div class="forge-hero-copy">
-    <p class="forge-kicker">MORETEA LAB <span>·</span> MIT <span>·</span> V1.9.0</p>
-    <h1 id="forge-title">Local-first <span>MCP execution runtime.</span></h1>
-    <div class="forge-actions"><a class="forge-cta forge-cta-primary" href="#install">Install <span aria-hidden="true">↓</span></a><a class="forge-cta forge-cta-secondary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    <p class="forge-proof">ChatGPT / Codex / Claude <span>·</span> macOS / Linux / WSL2</p>
-   </div>
-   <div class="forge-visual" aria-label="AI controllers connect through Forge to local execution capabilities">
-    <div class="forge-visual-head"><span>EXECUTION FLOW</span><span>LOCAL-FIRST / V1.9.0</span></div>
-    <div class="forge-controller">
-     <span class="forge-visual-label">AI CONTROLLER</span>
-     <div class="forge-controller-chips"><span>ChatGPT</span><span>Codex</span><span>Claude</span><span>MCP Clients</span></div>
+ <section class="p-hero-band" aria-labelledby="hero-title">
+  <div class="wrap p-hero-grid">
+   <div class="p-hero">
+    <p class="p-eyebrow">V1.9.0 · OPEN SOURCE · LOCAL-FIRST MCP RUNTIME</p>
+    <h1 id="hero-title">A <em>controlled local runtime</em> for your AI coding agents.</h1>
+    <p class="p-lead">Connect Claude, Gemini, Codex, or ChatGPT to your real Git repositories, terminal checks, iOS devices, and browser via standard MCP—backed by explicit workspace policies and durable process recovery.</p>
+    <ul class="p-chips"><li>Standard MCP</li><li>Workspace Boundaries</li><li>Native macOS Workbench</li><li>Durable Processes</li><li>Multi-Repo Orchestration</li></ul>
+    <div class="p-actions" id="download">
+     <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">View on GitHub ↗</a>
+     <a class="p-btn p-btn-secondary" href="#screenshots">See Workbench</a>
     </div>
-    <div class="forge-flow"><span></span><span></span><span></span></div>
-    <div class="forge-runtime"><div><small>EXECUTION RUNTIME</small><strong>Forge</strong></div><p>Permissions <span>·</span> Process <span>·</span> Recovery <span>·</span> Evidence</p></div>
-    <div class="forge-capabilities"><div><small>01</small><strong>Local files</strong></div><div><small>02</small><strong>Code &amp; Git</strong></div><div><small>03</small><strong>Browser &amp; desktop</strong></div><div><small>04</small><strong>Authorized services</strong></div></div>
-    <div class="forge-visual-foot"><span>YOUR MACHINE</span><span>CONTROLLED EXECUTION</span></div>
+    <div class="p-cli-box"><code>npm install -g @moretea-labs/forge@latest</code><button class="p-copy-btn" type="button" data-copy="npm install -g @moretea-labs/forge@latest" data-copied-label="Copied ✓">Copy</button></div>
+    <p class="p-meta-note">Open source for macOS, Linux &amp; WSL2 · Works with Gemini, Claude, Codex &amp; any MCP client</p>
    </div>
+   <div class="p-desktop-frame"><img src="/assets/products/forge/workbench-en.webp" width="1536" height="1024" alt="Forge local MCP execution runtime architecture" fetchpriority="high"></div>
   </div>
  </section>
 
- <section class="forge-section wrap" id="capabilities">
-  <div class="forge-feature-grid">
-   <article class="forge-feature"><span>01</span><h3>Local machine</h3><p>Scoped file edits, shell commands and process inspection.</p></article>
-   <article class="forge-feature"><span>02</span><h3>Code &amp; Git</h3><p>Repository edits, test checks, Git workflows and worktrees.</p></article>
-   <article class="forge-feature"><span>03</span><h3>Browser &amp; desktop</h3><p>Page navigation, form input, clicks and UI inspection.</p></article>
-   <article class="forge-feature"><span>04</span><h3>Recovery &amp; receipts</h3><p>Durable local state and receipts for safe resume after interruption.</p></article>
+ <section class="p-section wrap" id="screenshots">
+  <div class="p-stage-band">
+   <div class="p-section-head">
+    <p class="p-kicker">WORKBENCH &amp; ARCHITECTURE</p>
+    <h2>From CLI runtime to native macOS workbench</h2>
+    <p>Built in Precision Porcelain and Precision Graphite with flat, zero-clutter surfaces that keep process state, approvals, and verification evidence front and center.</p>
+   </div>
+   <div class="p-gallery-grid is-two"><figure class="p-shot-card"><img src="/assets/products/forge/workbench-en.webp" width="1536" height="1024" alt="Forge MCP multi-model execution runtime" loading="lazy" decoding="async"><figcaption><strong>Unified MCP Execution Hub</strong><span>Exposes repository edits, focused checks, GitHub workflows, iOS device installs, and desktop automation through strongly typed capabilities.</span></figcaption></figure><figure class="p-shot-card"><img src="/assets/products/forge/gui-final.webp" width="1600" height="1024" alt="Forge native desktop workbench screenshot" loading="lazy" decoding="async"><figcaption><strong>Native Desktop Workbench</strong><span>Flat, high-clarity workspace for active sessions, repository status, and live streaming build/test logs.</span></figcaption></figure></div>
   </div>
  </section>
 
- <section class="forge-install-section wrap" id="install">
-  <div class="forge-install">
-   <div class="forge-install-copy">
-    <p class="forge-section-label">INSTALL</p>
-    <h2>Start in three lines.</h2>
-    <p>Node.js 20.10+ · macOS / Linux / WSL2</p>
-    <a class="forge-text-link" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Documentation <span>↗</span></a>
-   </div>
-   <div class="forge-code-panel">
-    <div class="forge-code-head"><span>TERMINAL</span><button type="button" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;" data-copy="npm install -g @moretea-labs/forge@latest" data-copied-label="Copied ✓">Copy install</button></div>
-    <pre><code>npm install -g @moretea-labs/forge@latest
-forge --version
-forge setup</code></pre>
-    <div class="forge-code-foot"><a href="https://www.npmjs.com/package/@moretea-labs/forge" target="_blank" rel="noopener">npm ↗</a><a href="https://github.com/moretea-labs/forge/releases" target="_blank" rel="noopener">Releases ↗</a><a href="https://github.com/moretea-labs/forge/blob/main/SECURITY.md" target="_blank" rel="noopener">Security ↗</a></div>
-   </div>
+ <section class="p-section wrap" id="features">
+  <div class="p-section-head">
+   <p class="p-kicker">HIGHLIGHTS</p>
+   <h2>Engineered for verifiable delivery, not blind shell scripts</h2>
+   <p>Solves the real operational gaps of agentic software engineering: runaway permissions, dropped builds, and multi-repo collisions.</p>
   </div>
+  <div class="p-bento"><article class="p-card"><span class="p-card-num">01 / WORKSPACE POLICY</span><h3>Explicit Authorization Boundaries</h3><p>Scoped repository permissions and confirmation gates ensure agents never touch unintended paths or destructive commands.</p></article><article class="p-card"><span class="p-card-num">02 / DURABLE RUNTIME</span><h3>Resumable Long-Running Jobs</h3><p>Builds, test suites, and deploys run in a managed Process Runtime that survives reconnects without duplicating side effects.</p></article><article class="p-card"><span class="p-card-num">03 / TYPED PLUGINS</span><h3>iOS, GitHub &amp; Computer GUI</h3><p>First-party typed plugins cover Xcode/Simulator/device builds, App Store Connect, GitHub Issues, and macOS/Chrome automation.</p></article><article class="p-card"><span class="p-card-num">04 / CONCURRENCY</span><h3>Resource-Safe Multi-Repo</h3><p>Leases isolate real conflicts like Git refs, build caches, and physical iPhones while independent repos run in parallel.</p></article></div>
+ </section>
+ 
+
+ <section class="p-section wrap" id="faq">
+  <div class="p-section-head">
+   <p class="p-kicker">FAQ</p>
+   <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="p-faq-grid"><article class="p-faq-item"><h3>Which AI models and clients work with Forge?</h3><p>Forge speaks standard MCP (Model Context Protocol), working with Gemini, Claude, Codex, ChatGPT, and any MCP-compatible client.</p></article><article class="p-faq-item"><h3>Does Forge send my source code to a third-party cloud?</h3><p>No. Forge runs local-first on your own Mac or Linux machine—your repositories and execution state remain under your control.</p></article><article class="p-faq-item"><h3>How do I install Forge?</h3><p>Run `npm install -g @moretea-labs/forge@latest` or follow the setup guide in the GitHub repository.</p></article><article class="p-faq-item"><h3>Who is Forge built for?</h3><p>Solo makers and engineering teams who want auditable, repeatable AI-assisted development across real codebases and Apple devices.</p></article></div>
  </section>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/en/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="Links"><a href="/en/">Home</a><a href="/en/avela/">Avela</a><a href="/en/tempovela/">TempoVela</a><a href="/en/shenbaobao/">Shenbaobao</a><a href="/en/tinymoments/">Tiny Moments</a><a href="/en/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+
+<footer class="p-footer">
+ <div class="p-footer-inner wrap">
+  <span>© 2026 Forge · Moretea Lab</span>
+  <div class="p-footer-links">
+   <a href="https://moretea-lab.tech/en/">Moretea Lab Studio</a>
+   <a href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Docs</a>
+   <a href="https://github.com/moretea-labs" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+</footer>
 <script src="/hub.js" defer></script>
 </body>
 </html>
