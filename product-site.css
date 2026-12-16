@@ -1,16 +1,16 @@
 /* Moretea Lab — Amie + Craft light-mode design system, interactive widgets & product subpages. */
 :root {
-  --hub-paper: #fafaf9;
+  --hub-paper: #faf9f6;
   --hub-surface: #ffffff;
-  --hub-warm: #f4f3ef;
-  --hub-ink: #111111;
+  --hub-warm: #f3f2ee;
+  --hub-ink: #111113;
   --hub-muted: #575754;
   --hub-subtle: #868580;
   --hub-line: rgba(17, 17, 17, 0.08);
   --hub-line-strong: rgba(17, 17, 17, 0.14);
-  --hub-accent: #1198ff;
-  --hub-accent-hover: #0082e6;
-  --hub-highlight: #fef08a;
+  --hub-accent: #2563eb;
+  --hub-accent-hover: #1d4ed8;
+  --hub-highlight: rgba(37, 99, 235, 0.09);
   --hub-radius: 24px;
   --hub-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 14px 36px -14px rgba(15, 23, 42, 0.08);
   --hub-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.05), 0 28px 56px -16px rgba(15, 23, 42, 0.13);
@@ -883,7 +883,7 @@
   box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.2);
 }
 .beat-dot:first-child.is-lit {
-  background: #1198ff;
+  background: var(--hub-accent);
   box-shadow: 0 0 0 5px rgba(17, 152, 255, 0.22);
 }
 .bpm-widget-dark .beat-dot.is-lit {

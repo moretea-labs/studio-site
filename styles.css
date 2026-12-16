@@ -1,10 +1,10 @@
 @charset "UTF-8";
 :root {
-  --paper: #f6f7f3;
-  --ink: #202620;
-  --muted: #656f67;
-  --line: #dfe6de;
-  --avela-ground: #f1f4ef;
+  --paper: #faf9f6;
+  --ink: #111113;
+  --muted: #57575c;
+  --line: #e5e5e7;
+  --avela-ground: #f3f2ee;
   --tempo-ground: #14151b;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
 }
@@ -20,12 +20,12 @@ body {
 a { color: inherit; text-decoration: none; }
 .eyebrow {
   margin: 0 0 1.4rem;
-  color: #647066;
+  color: #57575c;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
 }
-a:focus-visible { outline: 2px solid #52745a; outline-offset: 5px; }
+a:focus-visible { outline: 2px solid #2563eb; outline-offset: 5px; }
 .wrap {
   width: 100%;
   max-width: 1440px;
