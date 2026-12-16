@@ -1,0 +1,19 @@
+{
+  "name": "support-mobile-390",
+  "url": "https://moretea-lab.tech/veilspace/support/?visual=20261118-cdp",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+  },
+  "metrics": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollWidth": 390,
+    "scrollHeight": 1535,
+    "bodyWidth": 390,
+    "overflow": []
+  },
+  "path": ".forge/review-artifacts/20261118-support-mobile-390-viewport.png",
+  "bytes": 60400
+}

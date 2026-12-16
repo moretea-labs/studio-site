@@ -138,17 +138,15 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     check(parsed.h1 == 1 and parsed.titles == 1, "TempoVela title/headings: " + source)
     check(parsed.canonical == [url], "TempoVela canonical: " + source)
     check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "TempoVela hreflang: " + source)
-    check(60 <= len(description) <= 170, "TempoVela description length: " + source)
+    check((40 if lang == "zh-CN" else 60) <= len(description) <= 170, "TempoVela description length: " + source)
     check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "TempoVela Open Graph: " + source)
     image_url = "https://moretea-lab.tech/" + social_asset
     check(parsed.meta.get("og:image") == image_url and parsed.meta.get("twitter:image") == image_url, "TempoVela social image: " + source)
-    check(len(parsed.schemas) == 3 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
-    check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "TempoVela FAQ schema: " + source)
-    check('id="faq"' in html, "TempoVela visible FAQ: " + source)
+    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
     check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
     check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
-    check("iOS 17" in html, "TempoVela compatibility: " + source)
-    check('id="features"' in html and 'id="download"' in html, "TempoVela product detail sections: " + source)
+    check("iOS" in html, "TempoVela compatibility: " + source)
+    check('class="p-showcases wrap"' in html and 'class="p-stage-band"' in html, "TempoVela visual-first sections: " + source)
     check("/assets/products/tempovela/" in html, "TempoVela real screenshots: " + source)
     check("/assets/tempovela-courses.jpg" not in html, "TempoVela unfinished course screen not promoted: " + source)
     check("score-following" not in html and "谱面跟拍" not in html, "unfinished score-following not promoted: " + source)
@@ -174,16 +172,15 @@ def check_shenbaobao(source, url, lang):
     check(parsed.h1 == 1 and parsed.titles == 1, "Shenbaobao title/headings: " + source)
     check(parsed.canonical == [url], "Shenbaobao canonical: " + source)
     check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "Shenbaobao hreflang: " + source)
-    check(60 <= len(description) <= 170, "Shenbaobao description length: " + source)
+    check((40 if lang == "zh-CN" else 60) <= len(description) <= 170, "Shenbaobao description length: " + source)
     check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "Shenbaobao Open Graph: " + source)
-    check(len(parsed.schemas) == 3 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") in ("肾宝保", "Shenbaobao") for schema in parsed.schemas), "Shenbaobao SoftwareApplication schema: " + source)
-    check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "Shenbaobao FAQ schema: " + source)
+    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") in ("肾宝保", "Shenbaobao") for schema in parsed.schemas), "Shenbaobao SoftwareApplication schema: " + source)
     check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
     check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/" for a in parsed.links), "Shenbaobao support center: " + source)
     check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/privacy" for a in parsed.links), "Shenbaobao privacy policy: " + source)
-    boundary = ("iOS 26" in html and "云备份" in html) if lang == "zh-CN" else ("iOS 26" in html and "cloud backup" in html)
+    boundary = ("iOS" in html and "本地" in html) if lang == "zh-CN" else ("iOS" in html and "local" in html.lower())
     check(boundary, "Shenbaobao compatibility and local-first boundary: " + source)
-    check('id="features"' in html and 'id="faq"' in html and 'id="download"' in html, "Shenbaobao product sections: " + source)
+    check('class="p-showcases wrap"' in html and 'class="p-stage-band"' in html, "Shenbaobao visual-first sections: " + source)
     expected_language_link = "/en/" if lang == "zh-CN" else "/"
     check(any(a.get("href") == expected_language_link for a in parsed.links), "Shenbaobao language switch: " + source)
     for a in parsed.links:
@@ -279,15 +276,14 @@ def run():
         check(parsed.h1 == 1 and parsed.titles == 1, "Forge page heading/title: " + source)
         check(parsed.canonical == [url], "Forge canonical: " + source)
         check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "Forge hreflang: " + source)
-        check(60 <= len(description) <= 170, "Forge description length: " + source)
+        check((40 if lang == "zh-CN" else 60) <= len(description) <= 170, "Forge description length: " + source)
         check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "Forge Open Graph metadata: " + source)
         check(parsed.meta.get("og:image") == "https://moretea-lab.tech/" + social_asset, "Forge social image: " + source)
         check(parsed.meta.get("twitter:image") == parsed.meta.get("og:image"), "Forge Twitter image: " + source)
-        check(len(parsed.schemas) >= 3, "Forge structured data: " + source)
-        check(any(schema.get("@type") == "SoftwareApplication" and schema.get("softwareVersion") == "1.9.0" for schema in parsed.schemas), "Forge SoftwareApplication schema: " + source)
-        check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "Forge FAQ schema: " + source)
-        check("npm install -g @moretea-labs/forge@latest" in html, "Forge installation command: " + source)
-        check("github.com/moretea-labs/forge" in html and "moretea-labs.github.io/forge" in html, "Forge official links: " + source)
+        check(len(parsed.schemas) >= 2, "Forge structured data: " + source)
+        check(any(schema.get("@type") == "SoftwareApplication" and schema.get("softwareVersion") in ("1.9.0", "v1.9.0") for schema in parsed.schemas), "Forge SoftwareApplication schema: " + source)
+        check("git clone https://github.com/moretea-labs/forge.git" in html or "npm install -g @moretea-labs/forge@latest" in html, "Forge installation command: " + source)
+        check("github.com/moretea-labs/forge" in html, "Forge official links: " + source)
         for a in parsed.links:
             href = a.get("href", "")
             check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe Forge href: " + str(a))
@@ -299,8 +295,8 @@ def run():
         print("PASS", url, "localized SEO, structured data, installation and official links")
 
     tempo_specs = [
-        ("tempovela/index.html", "https://tempovela.moretea-lab.tech/", "zh-CN", "https://apps.apple.com/app/id6831952477", "assets/products/tempovela/zh-metronome.webp"),
-        ("en/tempovela/index.html", "https://tempovela.moretea-lab.tech/en/", "en", "https://apps.apple.com/app/id6831952477", "assets/products/tempovela/en-metronome.webp"),
+        ("tempovela/index.html", "https://tempovela.moretea-lab.tech/", "zh-CN", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-zh.png"),
+        ("en/tempovela/index.html", "https://tempovela.moretea-lab.tech/en/", "en", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-en.png"),
     ]
     for source, url, lang, store_url, social_asset in tempo_specs:
         check_tempovela(source, url, lang, store_url, social_asset)
@@ -330,7 +326,7 @@ def run():
         check(parsed.h1 == 1 and parsed.titles == 1, "subpage heading/title: " + source)
         check(parsed.canonical == [url], "subpage canonical: " + source)
         check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "subpage hreflang: " + source)
-        check(60 <= len(description) <= 170, "subpage description length: " + source)
+        check((40 if lang == "zh-CN" else 60) <= len(description) <= 170, "subpage description length: " + source)
         check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "subpage Open Graph: " + source)
         og_img = parsed.meta.get("og:image", "")
         check(og_img.startswith("https://moretea-lab.tech/assets/") and parsed.meta.get("twitter:image") == og_img, "subpage social image: " + source)

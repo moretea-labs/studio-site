@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F7F7F8">
 <title>Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台</title>
-<meta name="description" content="Forge 是本地优先、支持 Claude、Codex、Gemini 与 ChatGPT 的 MCP 执行运行时，提供工作区权限边界、原生 macOS 桌面客户端 V3、长任务断点续跑与可验证交付。">
+<meta name="description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://forge.moretea-lab.tech/">
@@ -13,101 +13,98 @@
 <link rel="alternate" hreflang="en" href="https://forge.moretea-lab.tech/en/">
 <link rel="alternate" hreflang="x-default" href="https://forge.moretea-lab.tech/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20261217-app-native">
+<link rel="stylesheet" href="/standalone-product.css?v=20261217-visual-first">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Forge · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台">
-<meta property="og:description" content="Forge 是本地优先、支持 Claude、Codex、Gemini 与 ChatGPT 的 MCP 执行运行时，提供工作区权限边界、原生 macOS 桌面客户端 V3、长任务断点续跑与可验证交付。">
+<meta property="og:description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
 <meta property="og:url" content="https://forge.moretea-lab.tech/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/products/forge/workbench-cn.webp">
-<meta property="og:image:alt" content="Forge 本地优先 MCP 运行时与工作台架构界面">
+<meta property="og:image:alt" content="Forge macOS 原生工作台">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台">
-<meta name="twitter:description" content="Forge 是本地优先、支持 Claude、Codex、Gemini 与 ChatGPT 的 MCP 执行运行时，提供工作区权限边界、原生 macOS 桌面客户端 V3、长任务断点续跑与可验证交付。">
+<meta name="twitter:description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/products/forge/workbench-cn.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, WSL2", "url": "https://forge.moretea-lab.tech/", "description": "Forge 是本地优先、支持 Claude、Codex、Gemini 与 ChatGPT 的 MCP 执行运行时，提供工作区权限边界、原生 macOS 桌面客户端 V3、长任务断点续跑与可验证交付。", "featureList": ["统一 MCP 运行时连接本地终端、Git 仓库、iOS 构建与桌面浏览器", "显式工作区授权边界与高风险操作确认机制", "持久化 Process Runtime 支持长任务后台运行与断线重连", "原生 SwiftUI macOS 桌面客户端 V3，扁平高效", "支持多仓库隔离与资源租约并发编排"], "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://github.com/moretea-labs/forge", "softwareVersion": "1.9.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://forge.moretea-lab.tech/", "description": "开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。", "featureList": "本地优先 MCP 运行时, 仓库工作区隔离, Chrome 与桌面自动化, 可视化审批台", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "softwareVersion": "v1.9.0"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/"}, {"@type": "ListItem", "position": 2, "name": "Forge", "item": "https://forge.moretea-lab.tech/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Forge 支持哪些 AI 模型或客户端？", "acceptedAnswer": {"@type": "Answer", "text": "Forge 基于标准 MCP（Model Context Protocol）协议，支持接入 Gemini、Claude、Codex、ChatGPT 及任意兼容 MCP 的客户端。"}}, {"@type": "Question", "name": "代码和敏感凭证会上传到第三方服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。Forge 是本地优先运行时，代码读写、命令执行与仓库状态全部运行在你自己的 Mac 或 Linux 主机上。"}}, {"@type": "Question", "name": "如何快速安装体验？", "acceptedAnswer": {"@type": "Answer", "text": "通过 `npm install -g @moretea-labs/forge@latest` 安装，或在 GitHub 仓库查看完整部署与客户端接入文档。"}}, {"@type": "Question", "name": "适合哪些开发场景？", "acceptedAnswer": {"@type": "Answer", "text": "适合需要跨仓库协作、自动化构建测试、iOS/macOS 真机调试验证以及长链路工程交付的开发者与独立工作室。"}}]}</script>
 </head>
 <body class="theme-forge">
 <a class="skip-link" href="#main">跳转到主要内容</a>
 <header class="p-header">
  <div class="p-header-inner wrap">
   <a class="p-brand" href="/" aria-label="Forge">
-   <span class="p-brand-mark" aria-hidden="true">F</span>
-   <span>Forge<small class="p-brand-sub">MACOS · LINUX · MCP RUNTIME</small></span>
+   <span class="p-brand-mark" aria-hidden="true">⌘</span>
+   <span>Forge</span>
   </a>
   <nav class="p-nav" aria-label="主导航">
-   <a class="hide-sm" href="#screenshots">实机界面</a>
-   <a class="hide-sm" href="#features">核心亮点</a>
-   <a class="hide-sm" href="#faq">常见问题</a>
    <a class="hide-sm" href="https://moretea-lab.tech/">Moretea Lab ↗</a>
    <a class="p-lang" href="/en/" lang="en">EN</a>
-   <a class="p-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+   <a class="p-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
   </nav>
  </div>
 </header>
 
 <main id="main">
  <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap p-hero-grid">
-   <div class="p-hero">
-    <p class="p-eyebrow">V1.9.0 · OPEN SOURCE · LOCAL-FIRST MCP RUNTIME</p>
-    <h1 id="hero-title">给 AI 助手装上<em>可控的本地执行引擎</em>。</h1>
-    <p class="p-lead">让 Claude、Gemini、Codex 与 ChatGPT 通过标准 MCP 协议安全操作你的本地代码仓、终端、iOS 真机与浏览器。工作区权限边界清晰可审计，长任务支持后台持久化与断点续跑。</p>
-    <ul class="p-chips"><li>标准 MCP 协议</li><li>工作区权限边界</li><li>原生 macOS 工作台</li><li>长任务断点续跑</li><li>多仓库并发编排</li></ul>
-    <div class="p-actions" id="download">
-     <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">在 GitHub 查看源码 ↗</a>
-     <a class="p-btn p-btn-secondary" href="#screenshots">查看运行界面</a>
+  <div class="wrap">
+   <div class="p-hero-center">
+    <p class="p-kicker">macOS · 开源 MCP 运行时 · v1.9.0</p>
+    <h1 id="hero-title">给 AI 装上可控的本地执行力。</h1>
+    <p class="p-hero-sub">统一管理终端、Git 仓库、物理设备与 Chrome 自动化，全程可审计。</p>
+    <div class="p-cta-row">
+     <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 获取</a>
+     
     </div>
-    <div class="p-cli-box"><code>npm install -g @moretea-labs/forge@latest</code><button class="p-copy-btn" type="button" data-copy="npm install -g @moretea-labs/forge@latest" data-copied-label="已复制 ✓">复制命令</button></div>
-    <p class="p-meta-note">开源支持 macOS / Linux / WSL2 · 兼容 Claude Desktop、Gemini、Codex 与任意 MCP 客户端</p>
+    <div class="p-cli-box"><code>git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge</code><button class="p-copy-btn" type="button" data-copy="git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge" data-copied-label="已复制 ✓">复制</button></div>
    </div>
-   <div class="p-desktop-frame"><img src="/assets/products/forge/workbench-cn.webp" width="1448" height="1086" alt="Forge 本地 MCP 执行运行时工作流示意图" fetchpriority="high"></div>
+   <div class="p-hero-visual"><div class="p-desktop-frame"><img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" fetchpriority="high"></div></div>
   </div>
  </section>
 
- <section class="p-section wrap" id="screenshots">
-  <div class="p-stage-band">
-   <div class="p-section-head">
-    <p class="p-kicker">WORKBENCH / 运行架构与桌面端实景</p>
-    <h2>从命令行运行时到原生桌面工作台</h2>
-    <p>采用 Precision Porcelain / Precision Graphite 扁平工作台视觉，拒绝浮夸装饰，把每个进程状态、授权边界与验证结果直接摊开在眼前。</p>
+ <section class="p-showcases wrap" aria-label="产品界面展示">
+  <article class="p-showcase"><div class="p-showcase-copy"><h2>每次执行，都在清晰的边界内</h2><p>按仓库隔离工作目录、限制危险命令，所有高风险操作先经过你的确认。</p></div><div class="p-showcase-media is-desktop"><img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 工作台与任务视图" loading="lazy" decoding="async"></div></article><article class="p-showcase is-flip"><div class="p-showcase-copy"><h2>直接接管你的日常浏览器</h2><p>复用已登录的 Chrome 会话、点击表单与上传文件，不用反复登录。</p></div><div class="p-showcase-media is-desktop"><img src="/assets/products/forge/gui-final.webp" width="1600" height="1000" alt="Forge 浏览器与桌面控制界面" loading="lazy" decoding="async"></div></article>
+ </section>
+
+ <section class="p-pills-wrap wrap" aria-label="更多特性">
+  <ul class="p-pills"><li>本地 MCP 运行时</li><li>仓库工作区隔离</li><li>Chrome 原生接管</li><li>全链路日志审计</li></ul>
+ </section>
+
+ <section class="p-stage-band">
+  <div class="wrap">
+   <h2>开源免费，欢迎 Star 与贡献。</h2>
+   <p>支持 macOS 原生桌面端与标准 MCP 协议。</p>
+   <div class="p-cta-row">
+    <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 获取</a>
    </div>
-   <div class="p-gallery-grid is-two"><figure class="p-shot-card"><img src="/assets/products/forge/workbench-cn.webp" width="1448" height="1086" alt="Forge MCP 多端编排架构" loading="lazy" decoding="async"><figcaption><strong>统一 MCP 执行中枢</strong><span>把代码仓读写、构建检查、GitHub Issues、iOS 真机安装与浏览器操作收敛为受控的强类型能力。</span></figcaption></figure><figure class="p-shot-card"><img src="/assets/products/forge/gui-final.webp" width="1600" height="1024" alt="Forge 原生桌面工作台实机截图" loading="lazy" decoding="async"><figcaption><strong>原生桌面工作台界面</strong><span>扁平清晰的会话、仓库与任务视图，支持浅色/深色主题与实时执行日志追踪。</span></figcaption></figure></div>
   </div>
- </section>
-
- <section class="p-section wrap" id="features">
-  <div class="p-section-head">
-   <p class="p-kicker">HIGHLIGHTS / 工程级可靠性</p>
-   <h2>不止能执行命令，更能为结果负责</h2>
-   <p>为高频真实开发场景设计的运行时底座，解决 AI 编码时常见的权限失控、长任务超时与状态丢失问题。</p>
-  </div>
-  <div class="p-bento"><article class="p-card"><span class="p-card-num">01 / WORKSPACE POLICY</span><h3>细粒度工作区与命令边界</h3><p>所有文件写入、Git 操作与高危命令都在显式策略与授权边界内运行，拒绝盲目越权修改。</p></article><article class="p-card"><span class="p-card-num">02 / DURABLE PROCESSES</span><h3>持久化进程与断点续跑</h3><p>编译、全量回归或部署任务由独立 Process Runtime 托管，会话刷新或中断也不丢状态。</p></article><article class="p-card"><span class="p-card-num">03 / PLUGIN ECOSYSTEM</span><h3>强类型插件：iOS / GitHub / Computer</h3><p>开箱覆盖 Xcode 构建真机安装、App Store Connect、GitHub 协作与原生桌面/Chrome 自动化。</p></article><article class="p-card"><span class="p-card-num">04 / MULTI-REPO</span><h3>多仓库租约与并发隔离</h3><p>精准按仓库、分支与物理设备协调锁资源，互不冲突的任务可安全并行推进。</p></article></div>
- </section>
- 
-
- <section class="p-section wrap" id="faq">
-  <div class="p-section-head">
-   <p class="p-kicker">FAQ</p>
-   <h2>常见问题</h2>
-  </div>
-  <div class="p-faq-grid"><article class="p-faq-item"><h3>Forge 支持哪些 AI 模型或客户端？</h3><p>Forge 基于标准 MCP（Model Context Protocol）协议，支持接入 Gemini、Claude、Codex、ChatGPT 及任意兼容 MCP 的客户端。</p></article><article class="p-faq-item"><h3>代码和敏感凭证会上传到第三方服务器吗？</h3><p>不会。Forge 是本地优先运行时，代码读写、命令执行与仓库状态全部运行在你自己的 Mac 或 Linux 主机上。</p></article><article class="p-faq-item"><h3>如何快速安装体验？</h3><p>通过 `npm install -g @moretea-labs/forge@latest` 安装，或在 GitHub 仓库查看完整部署与客户端接入文档。</p></article><article class="p-faq-item"><h3>适合哪些开发场景？</h3><p>适合需要跨仓库协作、自动化构建测试、iOS/macOS 真机调试验证以及长链路工程交付的开发者与独立工作室。</p></article></div>
  </section>
 </main>
 
 <footer class="p-footer">
  <div class="p-footer-inner wrap">
-  <span>© 2026 Forge · Moretea Lab</span>
+  <span>© 2026 Moretea Lab</span>
   <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/">Moretea Lab 工作室</a>
-   <a href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">官方文档</a>
-   <a href="https://github.com/moretea-labs" target="_blank" rel="noopener">GitHub</a>
+   <a href="https://moretea-lab.tech/">Moretea Lab</a>
+   <a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
+   <a href="/en/">EN</a>
   </div>
  </div>
 </footer>
-<script src="/hub.js" defer></script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var val = btn.getAttribute('data-copy');
+    var done = btn.getAttribute('data-copied-label') || 'Copied';
+    var orig = btn.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function () {
+        btn.textContent = done;
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      });
+    }
+  });
+});
+</script>
 </body>
 </html>

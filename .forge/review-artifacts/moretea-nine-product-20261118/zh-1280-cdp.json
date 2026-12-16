@@ -1,0 +1,75 @@
+{
+  "width": 1280,
+  "scrollWidth": 1280,
+  "bodyWidth": 1280,
+  "scrollHeight": 3533,
+  "images": [
+    [
+      "/assets/avela-icon.jpg",
+      true,
+      512
+    ],
+    [
+      "/assets/avela-reminder.webp",
+      true,
+      560
+    ],
+    [
+      "/assets/avela-today.webp",
+      true,
+      560
+    ],
+    [
+      "/assets/tempovela-icon.jpg",
+      true,
+      512
+    ],
+    [
+      "/assets/tempovela-courses.jpg",
+      true,
+      621
+    ],
+    [
+      "/assets/tempovela-metronome.jpg",
+      true,
+      575
+    ]
+  ],
+  "nav": [
+    [
+      "精选",
+      "flex",
+      970
+    ],
+    [
+      "更多产品",
+      "flex",
+      1054
+    ],
+    [
+      "GitHub",
+      "flex",
+      1134
+    ],
+    [
+      "EN",
+      "flex",
+      1213
+    ]
+  ],
+  "stages": [
+    [
+      "avela",
+      1147
+    ],
+    [
+      "tempo",
+      1147
+    ],
+    [
+      "forge",
+      1147
+    ]
+  ],
+  "projects": 6
+}
