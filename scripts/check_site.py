@@ -107,10 +107,16 @@ def check_home(path, lang):
     check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
     check(any(a.get("href") == ("https://tinymoments.moretea-lab.tech/" if lang == "zh-CN" else "https://tinymoments.moretea-lab.tech/en/") for a in parsed.links), "Tiny Moments standalone subdomain link: " + source)
     check(any(a.get("href") == ("https://shenbaobao.moretea-lab.tech/" if lang == "zh-CN" else "https://shenbaobao.moretea-lab.tech/en/") for a in parsed.links), "Shenbaobao standalone subdomain link: " + source)
-    required_images = {
-        "/assets/avela-icon.jpg", "/assets/avela-reminder.webp", "/assets/avela-today.webp",
-        "/assets/tempovela-icon.jpg", "/assets/tempovela-explore.jpg", "/assets/tempovela-metronome.jpg",
-    }
+    if lang == "en":
+        required_images = {
+            "/assets/avela-icon.jpg", "/assets/avela-reminder-en.webp", "/assets/avela-today-en.webp",
+            "/assets/tempovela-icon.jpg", "/assets/products/tempovela/en-tuner.webp", "/assets/products/tempovela/en-metronome.webp",
+        }
+    else:
+        required_images = {
+            "/assets/avela-icon.jpg", "/assets/avela-reminder.webp", "/assets/avela-today.webp",
+            "/assets/tempovela-icon.jpg", "/assets/tempovela-explore.jpg", "/assets/tempovela-metronome.jpg",
+        }
     actual_images = {image.get("src") for image in parsed.images}
     check(required_images <= actual_images, "authentic first-party product imagery: " + source)
     check("/assets/tempovela-courses.jpg" not in actual_images, "unfinished course screen not promoted: " + source)
