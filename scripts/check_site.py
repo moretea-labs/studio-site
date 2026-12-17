@@ -358,18 +358,18 @@ def run():
     required_urls = {
         "https://moretea-lab.tech/",
         "https://moretea-lab.tech/en/",
-        "https://moretea-lab.tech/forge/",
-        "https://moretea-lab.tech/en/forge/",
-        "https://moretea-lab.tech/tempovela/",
-        "https://moretea-lab.tech/en/tempovela/",
-        "https://moretea-lab.tech/shenbaobao/",
-        "https://moretea-lab.tech/en/shenbaobao/",
-        "https://moretea-lab.tech/avela/",
-        "https://moretea-lab.tech/en/avela/",
-        "https://moretea-lab.tech/leafspan/",
-        "https://moretea-lab.tech/en/leafspan/",
-        "https://moretea-lab.tech/tinymoments/",
-        "https://moretea-lab.tech/en/tinymoments/",
+        "https://forge.moretea-lab.tech/",
+        "https://forge.moretea-lab.tech/en/",
+        "https://tempovela.moretea-lab.tech/",
+        "https://tempovela.moretea-lab.tech/en/",
+        "https://shenbaobao.moretea-lab.tech/",
+        "https://shenbaobao.moretea-lab.tech/en/",
+        "https://avela.moretea-lab.tech/",
+        "https://avela.moretea-lab.tech/en/",
+        "https://leafspan.moretea-lab.tech/",
+        "https://leafspan.moretea-lab.tech/en/",
+        "https://tinymoments.moretea-lab.tech/",
+        "https://tinymoments.moretea-lab.tech/en/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }
@@ -377,7 +377,7 @@ def run():
     robots = (ROOT / "robots.txt").read_text(encoding="utf8").splitlines()
     check("User-agent: *" in robots and "Allow: /" in robots and "Sitemap: https://moretea-lab.tech/sitemap.xml" in robots, "robots")
     check((ROOT / "favicon.svg").is_file() and (ROOT / "assets/og-studio.png").is_file(), "legal social assets")
-    for asset in ("og-home-zh.png", "og-home-en.png", "og-tempovela-zh.png", "og-tempovela-en.png"):
+    for asset in ("og-home-zh.png", "og-home-en.png", "og-tempovela-zh.png", "og-tempovela-en.png", "og-shenbaobao-zh.png", "og-shenbaobao-en.png", "og-tinymoments-zh.png", "og-tinymoments-en.png"):
         social_data = (ROOT / "assets" / asset).read_bytes()
         check(len(social_data) >= 24 and social_data[:8] == bytes.fromhex("89504e470d0a1a0a") and struct.unpack(">II", social_data[16:24]) == (1200, 630), "product social image dimensions: " + asset)
     vercel = json.loads((ROOT / "vercel.json").read_text(encoding="utf8"))
