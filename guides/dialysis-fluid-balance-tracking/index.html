@@ -18,11 +18,23 @@
 <meta property="og:title" content="腹膜透析与慢性肾病日常：水入出、超滤与复查化验单怎么记？">
 <meta property="og:description" content="整理慢性肾病、腹膜透析与血液透析日常记录要点：每日饮水与尿量、腹透灌入引流净超滤计算，以及肌酐、血钾、血磷复查归档。">
 <meta property="og:url" content="https://moretea-lab.tech/guides/dialysis-fluid-balance-tracking/">
-<meta property="og:image" content="https://moretea-lab.tech/assets/og-home-zh.png">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"腹膜透析与慢性肾病日常：水入出、超滤与复查化验单怎么记？","description":"整理慢性肾病、腹膜透析与血液透析日常记录要点：每日饮水与尿量、腹透灌入引流净超滤计算，以及肌酐、血钾、血磷复查归档。","url":"https://moretea-lab.tech/guides/dialysis-fluid-balance-tracking/","author":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://moretea-lab.tech/#guides"},{"@type":"ListItem","position":3,"name":"腹膜透析与慢性肾病日常：水入出、超滤与复查化验单怎么记？","item":"https://moretea-lab.tech/guides/dialysis-fluid-balance-tracking/"}]}</script>
+<style>
+.fluid-tool{margin:28px 0 36px;padding:24px;border:1px solid rgba(20,20,20,.1);border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.04)}
+.fluid-tool h2{margin:0 0 6px;font-size:1.25rem}
+.fluid-tool p.fluid-sub{margin:0 0 16px;font-size:.93rem;opacity:.76}
+.fluid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.fluid-field{display:flex;flex-direction:column;gap:6px}
+.fluid-field label{font-size:.84rem;opacity:.78}
+.fluid-field input{padding:9px 12px;border-radius:10px;border:1px solid rgba(20,20,20,.18);font-size:.96rem;background:#fff}
+.fluid-btn{margin-top:14px;padding:10px 18px;border-radius:10px;border:0;background:#1e6f78;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer}
+.fluid-out{margin-top:16px;padding:14px 16px;border-radius:12px;background:#f4f9fa;border:1px solid rgba(30,111,120,.2);font-size:.95rem;line-height:1.7}
+.fluid-note{margin-top:10px;font-size:.84rem;opacity:.72}
+</style>
 </head>
 <body class="sub-page">
 <a class="skip-link" href="#main">跳转到内容</a>
@@ -36,6 +48,20 @@
   <h1>腹膜透析与慢性肾病日常：水入出、超滤与复查化验单怎么记？</h1>
   <p class="guide-lead">对于慢性肾病（CKD）、腹膜透析或血液透析人群来说，每天的饮水量、尿量、体重变化、血压以及每次透析的灌入引流数据，都是医生调整方案的重要依据。用微信备忘录或纸笔零散记录，复诊时往往很难整理出清晰趋势。</p>
   
+  <section class="fluid-tool" aria-label="每日水入出与腹透净超滤计算器">
+   <h2>免费在线计算：每日水入出平衡与腹透净超滤</h2>
+   <p class="fluid-sub">纯浏览器本地算术换算，不保存或上传任何健康数值。腹透患者可填入全天累计灌入量与引流量，普通 CKD 患者可将两项留为 0。</p>
+   <div class="fluid-grid">
+    <div class="fluid-field"><label for="f-intake">饮水/汤粥摄入 (ml)</label><input type="number" id="f-intake" min="0" step="10" value="1200"></div>
+    <div class="fluid-field"><label for="f-urine">尿量排出 (ml)</label><input type="number" id="f-urine" min="0" step="10" value="600"></div>
+    <div class="fluid-field"><label for="f-in">腹透灌入量合计 (ml)</label><input type="number" id="f-in" min="0" step="50" value="6000"></div>
+    <div class="fluid-field"><label for="f-out">腹透引流量合计 (ml)</label><input type="number" id="f-out" min="0" step="50" value="6700"></div>
+   </div>
+   <button type="button" class="fluid-btn" id="fluid-calc-btn">计算当日差值</button>
+   <div class="fluid-out" id="fluid-result"></div>
+   <p class="fluid-note">计算结果仅供日常记录整理与复诊沟通参考，具体限水目标与治疗方案请以主治医生医嘱为准。</p>
+  </section>
+
 <h2>一、日常最需要坚持记录的 4 项核心数据</h2>
 <ul>
  <li><strong>水入出平衡：</strong>记录每天的饮水、汤粥摄入量与尿量，自动算出净出入量，辅助观察水肿和干体重变化。</li>
@@ -58,6 +84,25 @@
   </div>
  </article>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://avela.moretea-lab.tech/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/shenbaobao/">肾宝保</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://moretea-lab.tech/avela/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/shenbaobao/">肾宝保</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<script>
+(function(){
+ function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+ function calc(){
+  var intake = num('f-intake'), urine = num('f-urine'), pdIn = num('f-in'), pdOut = num('f-out');
+  var uf = pdOut - pdIn;
+  var net = intake - (urine + uf);
+  var ufTxt = (pdIn === 0 && pdOut === 0) ? '未填写（0 ml）' : (uf >= 0 ? '+' + uf + ' ml（净超滤排出）' : uf + ' ml（净留存，建议留意医嘱与体重）');
+  var netTxt = net > 0 ? '正平衡 +' + net + ' ml（总摄入高于总排出）' : (net < 0 ? '负平衡 ' + net + ' ml（总排出高于总摄入）' : '0 ml（入出持平）');
+  document.getElementById('fluid-result').innerHTML =
+   '<div><strong>腹透净超滤量（引流 − 灌入）：</strong>' + ufTxt + '</div>' +
+   '<div><strong>总排出量（尿量 + 净超滤）：</strong>' + (urine + uf) + ' ml</div>' +
+   '<div><strong>每日水入出净差值：</strong>' + netTxt + '</div>';
+ }
+ document.getElementById('fluid-calc-btn').addEventListener('click', calc);
+ ['f-intake','f-urine','f-in','f-out'].forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+ calc();
+})();
+</script>
 </body>
 </html>
