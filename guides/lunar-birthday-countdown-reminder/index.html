@@ -23,6 +23,22 @@
 <meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"农历生日与闰月倒数怎么自动换算提醒？","description":"整理 iPhone 上农历生日、结婚纪念日与闰月日期的每年自动换算方法，附桌面与锁屏小组件倒数设置及本地备份建议。","url":"https://moretea-lab.tech/guides/lunar-birthday-countdown-reminder/","author":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://moretea-lab.tech/#guides"},{"@type":"ListItem","position":3,"name":"农历生日与闰月倒数怎么自动换算提醒？","item":"https://moretea-lab.tech/guides/lunar-birthday-countdown-reminder/"}]}</script>
+<style>
+.lunar-tool{margin:28px 0 36px;padding:24px;border:1px solid rgba(20,20,20,.1);border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.04)}
+.lunar-tool h2{margin:0 0 6px;font-size:1.25rem}
+.lunar-tool p.lunar-sub{margin:0 0 18px;font-size:.94rem;opacity:.76}
+.lunar-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.lunar-tab{padding:8px 14px;border-radius:999px;border:1px solid rgba(20,20,20,.14);background:#fafafa;font-size:.9rem;cursor:pointer}
+.lunar-tab.active{background:#18181b;color:#fff;border-color:#18181b}
+.lunar-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.lunar-field{display:flex;flex-direction:column;gap:6px;min-width:130px}
+.lunar-field label{font-size:.84rem;opacity:.78}
+.lunar-field input,.lunar-field select{padding:9px 12px;border-radius:10px;border:1px solid rgba(20,20,20,.18);font-size:.96rem;background:#fff}
+.lunar-btn{padding:10px 18px;border-radius:10px;border:0;background:#d96b43;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer}
+.lunar-out{margin-top:16px;padding:14px 16px;border-radius:12px;background:#faf8f6;border:1px solid rgba(217,107,67,.18);font-size:.95rem;line-height:1.65}
+.lunar-out ul{margin:8px 0 0;padding-left:18px}
+.lunar-cta{margin-top:10px;font-size:.88rem;opacity:.82}
+</style>
 </head>
 <body class="sub-page">
 <a class="skip-link" href="#main">跳转到内容</a>
@@ -35,6 +51,27 @@
   <div class="sub-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>小小纪念日</span></div>
   <h1>农历生日与闰月倒数怎么自动换算提醒？</h1>
   <p class="guide-lead">家人长辈过农历生日、家里记结婚周年或宝宝百天，每年的公历日期都会跟着阴历前后漂移。遇到闰月年份时，手动翻日历换算很容易忘掉准备礼物的时间。</p>
+
+  <section class="lunar-tool" aria-label="公历农历生日换算与倒数计算器">
+   <h2>免费在线工具：公历 ↔ 农历生日与倒数换算</h2>
+   <p class="lunar-sub">纯浏览器本地计算，不上传任何日期；支持查询公历对应的农历日期、以及农历生日未来 3 年的公历日期与倒数天数。</p>
+   <div class="lunar-tabs" role="tablist">
+    <button type="button" class="lunar-tab active" data-mode="lunar-to-solar" aria-selected="true">农历生日 → 查公历倒数</button>
+    <button type="button" class="lunar-tab" data-mode="solar-to-lunar" aria-selected="false">公历日期 → 查农历</button>
+   </div>
+   <div id="lunar-panel-l2s" class="lunar-row">
+    <div class="lunar-field"><label for="l-month">农历月份</label><select id="l-month"></select></div>
+    <div class="lunar-field"><label for="l-day">农历日期</label><select id="l-day"></select></div>
+    <div class="lunar-field"><label for="l-leap">闰月选项</label><select id="l-leap"><option value="0">按正常月（推荐）</option><option value="1">优先匹配闰月</option></select></div>
+    <button type="button" class="lunar-btn" id="l2s-btn">换算未来 3 年</button>
+   </div>
+   <div id="lunar-panel-s2l" class="lunar-row" style="display:none">
+    <div class="lunar-field"><label for="s-date">选择公历日期</label><input type="date" id="s-date"></div>
+    <button type="button" class="lunar-btn" id="s2l-btn">查看农历与倒数</button>
+   </div>
+   <div class="lunar-out" id="lunar-out">请选择农历或公历日期开始换算。</div>
+   <p class="lunar-cta">想把重要日子固定在 iPhone 桌面与锁屏？<a href="https://moretea-lab.tech/tinymoments/">了解小小纪念日 →</a></p>
+  </section>
 
   <h2>一、农历与闰月日期常见哪 3 个痛点？</h2>
   <ul>
@@ -56,6 +93,91 @@
   <p><a class="btn-primary" href="https://apps.apple.com/app/id6796884084">在 App Store 下载小小纪念日 ↗</a></p>
  </article>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://avela.moretea-lab.tech/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://moretea-lab.tech/avela/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/shenbaobao/">肾宝保</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<script>
+(function(){
+ var fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{year:'numeric',month:'numeric',day:'numeric'});
+ var mNames = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+ var dNames = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+ var wNames = ['周日','周一','周二','周三','周四','周五','周六'];
+ function parseLunar(dt){
+  var parts = fmt.formatToParts(dt);
+  var mRaw = (parts.find(function(x){return x.type==='month';})||{}).value || '';
+  var dRaw = (parts.find(function(x){return x.type==='day';})||{}).value || '';
+  var isLeap = mRaw.indexOf('闰') !== -1 || mRaw.indexOf('bis') !== -1;
+  var mNum = parseInt(mRaw.replace(/[^0-9]/g,''),10);
+  if (isNaN(mNum)) { mNum = mNames.indexOf(mRaw.replace('闰','')) + 1; }
+  var dNum = parseInt(dRaw.replace(/[^0-9]/g,''),10);
+  return { month: mNum, day: dNum, isLeap: isLeap, text: (isLeap?'闰':'') + (mNames[mNum-1]||mRaw) + (dNames[dNum-1]||dRaw) };
+ }
+ function fmtSolar(dt){
+  return dt.getFullYear() + '年' + (dt.getMonth()+1) + '月' + dt.getDate() + '日（' + wNames[dt.getDay()] + '）';
+ }
+ function daysFromToday(dt){
+  var now = new Date();
+  var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  var t1 = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+  return Math.round((t1 - t0) / 86400000);
+ }
+ var lm = document.getElementById('l-month'), ld = document.getElementById('l-day'), ll = document.getElementById('l-leap'), out = document.getElementById('lunar-out');
+ mNames.forEach(function(n,i){ var o=document.createElement('option'); o.value=i+1; o.textContent=n+'（'+(i+1)+'月）'; lm.appendChild(o); });
+ dNames.forEach(function(n,i){ var o=document.createElement('option'); o.value=i+1; o.textContent=n; ld.appendChild(o); });
+ lm.value = '8'; ld.value = '15';
+ var sd = document.getElementById('s-date');
+ var today = new Date();
+ sd.value = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+ function calcL2S(){
+  var targetM = parseInt(lm.value,10), targetD = parseInt(ld.value,10), preferLeap = ll.value === '1';
+  var matches = [], cur = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  for (var i=0; i<1200 && matches.length<3; i++){
+   var info = parseLunar(cur);
+   if (info.month === targetM && info.day === targetD && (!preferLeap || info.isLeap)){
+    matches.push({ dt: new Date(cur.getTime()), info: info, diff: daysFromToday(cur) });
+   }
+   cur.setDate(cur.getDate()+1);
+  }
+  if (!matches.length){
+   cur = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+   for (var j=0; j<1200 && matches.length<3; j++){
+    var info2 = parseLunar(cur);
+    if (info2.month === targetM && info2.day === targetD){
+     matches.push({ dt: new Date(cur.getTime()), info: info2, diff: daysFromToday(cur) });
+    }
+    cur.setDate(cur.getDate()+1);
+   }
+  }
+  if (!matches.length){ out.textContent = '未来 3 年内未匹配到该农历日期（小月可能没有三十，可尝试选择廿九）。'; return; }
+  var html = '<strong>' + mNames[targetM-1] + dNames[targetD-1] + '</strong> 对应公历与倒数：<ul>';
+  matches.forEach(function(m){
+   var tag = m.diff === 0 ? '<strong>就是今天</strong>' : '还有 <strong>' + m.diff + '</strong> 天';
+   html += '<li>' + fmtSolar(m.dt) + ' — ' + m.info.text + '（' + tag + '）</li>';
+  });
+  html += '</ul>';
+  out.innerHTML = html;
+ }
+ function calcS2L(){
+  if (!sd.value) return;
+  var p = sd.value.split('-');
+  var dt = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+  var info = parseLunar(dt);
+  var diff = daysFromToday(dt);
+  var diffTxt = diff === 0 ? '就是今天' : (diff > 0 ? '距离今天还有 <strong>' + diff + '</strong> 天' : '距今已经过去 <strong>' + (-diff) + '</strong> 天');
+  out.innerHTML = fmtSolar(dt) + '<br>对应农历：<strong>' + info.text + '</strong><br>' + diffTxt;
+ }
+ document.querySelectorAll('.lunar-tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+   document.querySelectorAll('.lunar-tab').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+   btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+   var isL2S = btn.dataset.mode === 'lunar-to-solar';
+   document.getElementById('lunar-panel-l2s').style.display = isL2S ? 'flex' : 'none';
+   document.getElementById('lunar-panel-s2l').style.display = isL2S ? 'none' : 'flex';
+   if (isL2S) calcL2S(); else calcS2L();
+  });
+ });
+ document.getElementById('l2s-btn').addEventListener('click', calcL2S);
+ document.getElementById('s2l-btn').addEventListener('click', calcS2L);
+ calcL2S();
+})();
+</script>
 </body>
 </html>
