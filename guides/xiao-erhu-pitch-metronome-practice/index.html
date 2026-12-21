@@ -18,24 +18,79 @@
 <meta property="og:title" content="洞箫、二胡与吉他练琴：如何同时练好节奏与音准？">
 <meta property="og:description" content="针对洞箫、二胡音准不稳以及吉他看谱跟拍困难的常见问题，分享分阶段练习方法，以及如何把节拍器、调音器与乐谱整合在同一块屏幕里。">
 <meta property="og:url" content="https://moretea-lab.tech/guides/xiao-erhu-pitch-metronome-practice/">
-<meta property="og:image" content="https://moretea-lab.tech/assets/og-home-zh.png">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-tempovela-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"洞箫、二胡与吉他练琴：如何同时练好节奏与音准？","description":"针对洞箫、二胡音准不稳以及吉他看谱跟拍困难的常见问题，分享分阶段练习方法，以及如何把节拍器、调音器与乐谱整合在同一块屏幕里。","url":"https://moretea-lab.tech/guides/xiao-erhu-pitch-metronome-practice/","author":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://moretea-lab.tech/#guides"},{"@type":"ListItem","position":3,"name":"洞箫、二胡与吉他练琴：如何同时练好节奏与音准？","item":"https://moretea-lab.tech/guides/xiao-erhu-pitch-metronome-practice/"}]}</script>
+<style>
+.tv-tool{margin:24px 0 32px;padding:22px;border-radius:16px;background:#f4f4f6;border:1px solid #e5e7eb}
+.tv-tool h2{margin:0 0 8px;font-size:1.15rem}
+.tv-sub{margin:0 0 16px;color:#52525b;font-size:.92rem;line-height:1.55}
+.tv-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}
+.tv-field{display:flex;flex-direction:column;gap:5px;min-width:110px}
+.tv-field label{font-size:.82rem;color:#3f3f46;font-weight:600}
+.tv-field input,.tv-field select{padding:8px 10px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;font-size:.95rem;color:#18181b}
+.tv-btn{padding:9px 18px;border:none;border-radius:8px;background:#18181b;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer}
+.tv-btn.active{background:#b91c1c}
+.tv-btn-ghost{padding:9px 14px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#18181b;font-size:.92rem;font-weight:600;cursor:pointer}
+.tv-dots{display:flex;gap:8px;margin:12px 0 6px}
+.tv-dot{width:14px;height:14px;border-radius:50%;background:#d4d4d8;transition:transform .08s,background .08s}
+.tv-dot.on{background:#18181b;transform:scale(1.2)}
+.tv-dot.accent.on{background:#b91c1c}
+.tv-chart{margin-top:20px;border-top:1px solid #e5e7eb;padding-top:16px}
+.tv-chart h3{margin:0 0 10px;font-size:1rem}
+.tv-table-wrap{overflow-x:auto}
+.tv-table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff;border-radius:10px;overflow:hidden}
+.tv-table th,.tv-table td{padding:8px 10px;border-bottom:1px solid #f0f0f2;text-align:left;white-space:nowrap}
+.tv-table th{background:#fafafa;color:#3f3f46;font-weight:600}
+.tv-table tr:last-child td{border-bottom:none}
+.tv-note{margin:10px 0 0;font-size:.8rem;color:#71717a}
+</style>
 </head>
 <body class="sub-page">
 <a class="skip-link" href="#main">跳转到内容</a>
 <header class="site-header wrap">
  <a class="brand" href="/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
- <nav class="site-nav" aria-label="主导航"><a href="/#products">全部产品</a><a href="https://moretea-lab.tech/tempovela/">TempoVela 1.3</a><a href="/en/">EN</a></nav>
+ <nav class="site-nav" aria-label="主导航"><a href="/#products">全部产品</a><a href="https://moretea-lab.tech/tempovela/">TempoVela 1.4</a><a href="/en/">EN</a></nav>
 </header>
 <main id="main">
  <article class="guide-article">
-  <div class="sub-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>TempoVela 1.3</span></div>
+  <div class="sub-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>TempoVela 1.4</span></div>
   <h1>洞箫、二胡与吉他练琴：如何同时练好节奏与音准？</h1>
-  <p class="guide-lead">很多初学者练琴时最大的困扰不是不肯花时间，而是手机里同时开着调音器、节拍器和 PDF 看谱软件，来回切屏加上全屏广告，练不到十分钟专注力就被打断了。</p>
+  <p class="guide-lead">初学者练琴时常常需要同时打开调音器、节拍器和 PDF 看谱软件，来回切屏加上全屏广告，练不到十分钟专注力就被打断。下面先用纯浏览器小工具练起，再按步骤建立稳拍与音准习惯。</p>
   
+<section class="tv-tool" aria-label="免费在线节拍器与洞箫指法速查">
+   <h2>免费在线工具：极简节拍器 + 洞箫指法速查（八孔 G 调）</h2>
+   <p class="tv-sub">纯浏览器本地 Web Audio 合成，零广告、无需安装或联网加载音频文件。先设定慢速（如 72 BPM）稳拍练习，再参考下方八孔 G 调洞箫常用音位指法。</p>
+   <div class="tv-controls">
+    <div class="tv-field"><label for="tv-bpm">速度 (BPM)</label><input type="number" id="tv-bpm" min="30" max="240" value="72"></div>
+    <div class="tv-field"><label for="tv-meter">拍号</label><select id="tv-meter"><option value="2">2/4 拍</option><option value="3">3/4 拍</option><option value="4" selected>4/4 拍</option><option value="6">6/8 拍</option></select></div>
+    <button type="button" class="tv-btn" id="tv-toggle">开始节拍</button>
+    <button type="button" class="tv-btn-ghost" id="tv-tap">点按测速</button>
+   </div>
+   <div class="tv-dots" id="tv-dots" aria-live="polite"></div>
+   <div class="tv-chart">
+    <h3>八孔 G 调洞箫 · 筒音作 5 常用指法速查</h3>
+    <div class="tv-table-wrap">
+     <table class="tv-table">
+      <thead><tr><th>简谱音</th><th>音名 (G调)</th><th>按孔状态（从上到下，●闭 ○开）</th><th>气息提示</th></tr></thead>
+      <tbody>
+       <tr><td>5（低）</td><td>D4</td><td>后● ●●● ●●●●（全按）</td><td>缓吹稳住口风</td></tr>
+       <tr><td>6（低）</td><td>E4</td><td>后● ●●● ●●●○</td><td>气息略收稳</td></tr>
+       <tr><td>7（低）</td><td>F#4</td><td>后● ●●● ●●○○</td><td>保持音高不偏低</td></tr>
+       <tr><td>1（中）</td><td>G4</td><td>后● ●●● ●○○○</td><td>筒音作5基准主音</td></tr>
+       <tr><td>2（中）</td><td>A4</td><td>后● ●●● ○○○○</td><td>过渡顺畅勿抢气</td></tr>
+       <tr><td>3（中）</td><td>B4</td><td>后● ●●○ ○○○○</td><td>嘴角微收防偏高</td></tr>
+       <tr><td>4（中）</td><td>C5</td><td>后● ●○● ○○○○（或半孔）</td><td>留意半音音准</td></tr>
+       <tr><td>5（中）</td><td>D5</td><td>后● ●○○ ○○○○（或全按超吹）</td><td>轻提气速转中音</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="tv-note">不同制箫师开孔与口风习惯存在细微差异，实际音高建议配合实时音分反馈（保持在 ±10 音分以内）微调。</p>
+   </div>
+  </section>
+
 <h2>一、洞箫与二胡练习：音准稳定比盲目吹拉更重要</h2>
 <ul>
  <li><strong>长音稳态训练：</strong>洞箫受气息强弱和口风角度影响极易偏高或偏低，练习长音时应配合实时音高与音分偏差反馈，并计时保持在 ±10 音分以内。</li>
@@ -51,7 +106,7 @@
 
   <div class="guide-cta-box">
    <div>
-    <h3>TempoVela 1.3</h3>
+    <h3>TempoVela 1.4</h3>
     <p>了解无广告集成节拍、调音与乐谱库的 TempoVela</p>
    </div>
    <div class="sub-actions">
@@ -61,6 +116,87 @@
   </div>
  </article>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://avela.moretea-lab.tech/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/shenbaobao/">肾宝保</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="https://moretea-lab.tech/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="https://moretea-lab.tech/avela/">一服药</a><a href="https://moretea-lab.tech/tempovela/">TempoVela</a><a href="https://moretea-lab.tech/shenbaobao/">肾宝保</a><a href="https://moretea-lab.tech/tinymoments/">小小纪念日</a><a href="https://moretea-lab.tech/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
+<script>
+(function(){
+ var ctx = null, timer = null, running = false, beat = 0, taps = [];
+ var bpmEl = document.getElementById('tv-bpm');
+ var meterEl = document.getElementById('tv-meter');
+ var toggleBtn = document.getElementById('tv-toggle');
+ var tapBtn = document.getElementById('tv-tap');
+ var dotsEl = document.getElementById('tv-dots');
+
+ function getBpm(){
+  var v = parseInt(bpmEl.value, 10);
+  if (isNaN(v)) v = 72;
+  v = Math.max(30, Math.min(240, v));
+  bpmEl.value = v;
+  return v;
+ }
+ function getMeter(){ return parseInt(meterEl.value, 10) || 4; }
+ function renderDots(active){
+  var n = getMeter(), html = '';
+  for (var i = 0; i < n; i++){
+   var cls = 'tv-dot' + (i === 0 ? ' accent' : '') + (i === active ? ' on' : '');
+   html += '<span class="' + cls + '"></span>';
+  }
+  dotsEl.innerHTML = html;
+ }
+ function clickSound(isAccent){
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  var osc = ctx.createOscillator();
+  var gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = isAccent ? 1046.5 : 784;
+  gain.gain.setValueAtTime(isAccent ? 0.32 : 0.18, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.06);
+ }
+ function tick(){
+  var n = getMeter();
+  var current = beat % n;
+  clickSound(current === 0);
+  renderDots(current);
+  beat = (beat + 1) % n;
+ }
+ function stop(){
+  if (timer){ clearInterval(timer); timer = null; }
+  running = false;
+  toggleBtn.textContent = '开始节拍';
+  toggleBtn.classList.remove('active');
+  renderDots(-1);
+ }
+ function start(){
+  stop();
+  beat = 0;
+  running = true;
+  toggleBtn.textContent = '停止节拍';
+  toggleBtn.classList.add('active');
+  tick();
+  timer = setInterval(tick, Math.round(60000 / getBpm()));
+ }
+ toggleBtn.addEventListener('click', function(){ running ? stop() : start(); });
+ bpmEl.addEventListener('change', function(){ if (running) start(); });
+ meterEl.addEventListener('change', function(){ if (running) start(); else renderDots(-1); });
+ tapBtn.addEventListener('click', function(){
+  var now = Date.now();
+  if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+  taps.push(now);
+  if (taps.length > 5) taps.shift();
+  if (taps.length >= 2){
+   var sum = 0;
+   for (var i = 1; i < taps.length; i++) sum += taps[i] - taps[i - 1];
+   var avg = sum / (taps.length - 1);
+   bpmEl.value = Math.max(30, Math.min(240, Math.round(60000 / avg)));
+   if (running) start();
+  }
+ });
+ renderDots(-1);
+})();
+</script>
 </body>
 </html>
