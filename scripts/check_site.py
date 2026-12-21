@@ -270,8 +270,8 @@ def run():
         print("PASS", url, "SEO, bilingual content, links")
 
     forge_specs = [
-        ("forge/index.html", "https://moretea-lab.tech/forge/", "zh-CN", "assets/products/forge/workbench-cn.webp"),
-        ("en/forge/index.html", "https://moretea-lab.tech/en/forge/", "en", "assets/products/forge/workbench-en.webp"),
+        ("forge/index.html", "https://moretea-lab.tech/forge/", "zh-CN", "assets/forge-og-zh.png"),
+        ("en/forge/index.html", "https://moretea-lab.tech/en/forge/", "en", "assets/forge-og-en.png"),
     ]
     for source, url, lang, social_asset in forge_specs:
         html = (ROOT / source).read_text(encoding="utf8")
