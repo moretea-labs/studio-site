@@ -91,7 +91,7 @@ def check_home(path, lang):
     expected_names = {"Forge", "Avela" if lang == "zh-CN" else "Avela Meds", "TempoVela", "小小纪念日" if lang == "zh-CN" else "Tiny Moments", "肾宝保" if lang == "zh-CN" else "Shenbaobao", "Leafspan"}
     check(len(items) == 6 and {item.get("name") for item in items} == expected_names, "public product ItemList schema: " + source)
     check('class="hub-hero wrap"' in html and 'class="hero-stage"' in html, "Amie + Craft hero and stage preview: " + source)
-    check('href="https://forge.moretea-lab.tech/"' in html if lang == "zh-CN" else 'href="https://forge.moretea-lab.tech/en/"' in html, "Forge standalone subdomain: " + source)
+    check('href="https://moretea-lab.tech/forge/"' in html if lang == "zh-CN" else 'href="https://moretea-lab.tech/en/forge/"' in html, "Forge standalone subdomain: " + source)
     check('class="available-grid"' in html and all(f'id="{product_id}"' in html for product_id in ("forge", "avela", "shenbaobao", "tempovela", "tinymoments", "leafspan")), "six products in catalogue: " + source)
     check(all(f'id="{excluded_id}"' not in html for excluded_id in ("veilspace", "translatedesk", "agentmail")), "excluded plugins omitted from homepage: " + source)
     check(all(f'id="{filter_id}"' in html for filter_id in ("filter-all", "filter-ai", "filter-health", "filter-life")), "category filters present: " + source)
@@ -102,11 +102,11 @@ def check_home(path, lang):
     check(any(a.get("href") == tempo_store for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check(any(a.get("href") == avela_store for a in parsed.links), "Avela regional App Store CTA: " + source)
     check(any("avela.moretea-lab.tech" in a.get("href", "") for a in parsed.links), "Avela official site: " + source)
-    check(any(a.get("href") == ("https://tempovela.moretea-lab.tech/" if lang == "zh-CN" else "https://tempovela.moretea-lab.tech/en/") for a in parsed.links), "TempoVela standalone subdomain link: " + source)
+    check(any(a.get("href") == ("https://moretea-lab.tech/tempovela/" if lang == "zh-CN" else "https://moretea-lab.tech/en/tempovela/") for a in parsed.links), "TempoVela standalone subdomain link: " + source)
     check(any(a.get("href") == "https://apps.apple.com/app/id6796884084" for a in parsed.links), "Tiny Moments App Store CTA: " + source)
     check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
-    check(any(a.get("href") == ("https://tinymoments.moretea-lab.tech/" if lang == "zh-CN" else "https://tinymoments.moretea-lab.tech/en/") for a in parsed.links), "Tiny Moments standalone subdomain link: " + source)
-    check(any(a.get("href") == ("https://shenbaobao.moretea-lab.tech/" if lang == "zh-CN" else "https://shenbaobao.moretea-lab.tech/en/") for a in parsed.links), "Shenbaobao standalone subdomain link: " + source)
+    check(any(a.get("href") == ("https://moretea-lab.tech/tinymoments/" if lang == "zh-CN" else "https://moretea-lab.tech/en/tinymoments/") for a in parsed.links), "Tiny Moments standalone subdomain link: " + source)
+    check(any(a.get("href") == ("https://moretea-lab.tech/shenbaobao/" if lang == "zh-CN" else "https://moretea-lab.tech/en/shenbaobao/") for a in parsed.links), "Shenbaobao standalone subdomain link: " + source)
     if lang == "en":
         required_images = {
             "/assets/avela-icon.jpg", "/assets/avela-reminder-en.webp", "/assets/avela-today-en.webp",
@@ -270,8 +270,8 @@ def run():
         print("PASS", url, "SEO, bilingual content, links")
 
     forge_specs = [
-        ("forge/index.html", "https://forge.moretea-lab.tech/", "zh-CN", "assets/products/forge/workbench-cn.webp"),
-        ("en/forge/index.html", "https://forge.moretea-lab.tech/en/", "en", "assets/products/forge/workbench-en.webp"),
+        ("forge/index.html", "https://moretea-lab.tech/forge/", "zh-CN", "assets/products/forge/workbench-cn.webp"),
+        ("en/forge/index.html", "https://moretea-lab.tech/en/forge/", "en", "assets/products/forge/workbench-en.webp"),
     ]
     for source, url, lang, social_asset in forge_specs:
         html = (ROOT / source).read_text(encoding="utf8")
@@ -301,16 +301,16 @@ def run():
         print("PASS", url, "localized SEO, structured data, installation and official links")
 
     tempo_specs = [
-        ("tempovela/index.html", "https://tempovela.moretea-lab.tech/", "zh-CN", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-zh.png"),
-        ("en/tempovela/index.html", "https://tempovela.moretea-lab.tech/en/", "en", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-en.png"),
+        ("tempovela/index.html", "https://moretea-lab.tech/tempovela/", "zh-CN", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-zh.png"),
+        ("en/tempovela/index.html", "https://moretea-lab.tech/en/tempovela/", "en", "https://apps.apple.com/app/id6831952477", "assets/og-tempovela-en.png"),
     ]
     for source, url, lang, store_url, social_asset in tempo_specs:
         check_tempovela(source, url, lang, store_url, social_asset)
         check((ROOT / social_asset).is_file(), "TempoVela social asset: " + social_asset)
 
     shenbao_specs = [
-        ("shenbaobao/index.html", "https://shenbaobao.moretea-lab.tech/", "zh-CN"),
-        ("en/shenbaobao/index.html", "https://shenbaobao.moretea-lab.tech/en/", "en"),
+        ("shenbaobao/index.html", "https://moretea-lab.tech/shenbaobao/", "zh-CN"),
+        ("en/shenbaobao/index.html", "https://moretea-lab.tech/en/shenbaobao/", "en"),
     ]
     for source, url, lang in shenbao_specs:
         check_shenbaobao(source, url, lang)
@@ -318,10 +318,10 @@ def run():
     subpage_specs = [
         ("avela/index.html", "https://moretea-lab.tech/avela/", "zh-CN", "/en/avela/"),
         ("en/avela/index.html", "https://moretea-lab.tech/en/avela/", "en", "/avela/"),
-        ("leafspan/index.html", "https://leafspan.moretea-lab.tech/", "zh-CN", "/en/"),
-        ("en/leafspan/index.html", "https://leafspan.moretea-lab.tech/en/", "en", "/"),
-        ("tinymoments/index.html", "https://tinymoments.moretea-lab.tech/", "zh-CN", "/en/"),
-        ("en/tinymoments/index.html", "https://tinymoments.moretea-lab.tech/en/", "en", "/"),
+        ("leafspan/index.html", "https://moretea-lab.tech/leafspan/", "zh-CN", "/en/"),
+        ("en/leafspan/index.html", "https://moretea-lab.tech/en/leafspan/", "en", "/"),
+        ("tinymoments/index.html", "https://moretea-lab.tech/tinymoments/", "zh-CN", "/en/"),
+        ("en/tinymoments/index.html", "https://moretea-lab.tech/en/tinymoments/", "en", "/"),
     ]
     for source, url, lang, lang_switch in subpage_specs:
         html = (ROOT / source).read_text(encoding="utf8")
@@ -358,18 +358,18 @@ def run():
     required_urls = {
         "https://moretea-lab.tech/",
         "https://moretea-lab.tech/en/",
-        "https://forge.moretea-lab.tech/",
-        "https://forge.moretea-lab.tech/en/",
-        "https://tempovela.moretea-lab.tech/",
-        "https://tempovela.moretea-lab.tech/en/",
-        "https://shenbaobao.moretea-lab.tech/",
-        "https://shenbaobao.moretea-lab.tech/en/",
-        "https://avela.moretea-lab.tech/",
-        "https://avela.moretea-lab.tech/en/",
-        "https://leafspan.moretea-lab.tech/",
-        "https://leafspan.moretea-lab.tech/en/",
-        "https://tinymoments.moretea-lab.tech/",
-        "https://tinymoments.moretea-lab.tech/en/",
+        "https://moretea-lab.tech/forge/",
+        "https://moretea-lab.tech/en/forge/",
+        "https://moretea-lab.tech/tempovela/",
+        "https://moretea-lab.tech/en/tempovela/",
+        "https://moretea-lab.tech/shenbaobao/",
+        "https://moretea-lab.tech/en/shenbaobao/",
+        "https://moretea-lab.tech/avela/",
+        "https://moretea-lab.tech/en/avela/",
+        "https://moretea-lab.tech/leafspan/",
+        "https://moretea-lab.tech/en/leafspan/",
+        "https://moretea-lab.tech/tinymoments/",
+        "https://moretea-lab.tech/en/tinymoments/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }

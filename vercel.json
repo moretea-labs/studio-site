@@ -45,159 +45,29 @@
       "continue": true
     },
     {
-      "src": "^/leafspan/?$",
+      "src": "^/$",
       "has": [
         {
           "type": "host",
-          "value": "moretea-lab.tech"
+          "value": "forge.moretea-lab.tech"
         }
       ],
       "status": 308,
       "headers": {
-        "Location": "https://leafspan.moretea-lab.tech/"
+        "Location": "https://moretea-lab.tech/forge/"
       }
     },
     {
-      "src": "^/en/leafspan/?$",
+      "src": "^/en/?$",
       "has": [
         {
           "type": "host",
-          "value": "moretea-lab.tech"
+          "value": "forge.moretea-lab.tech"
         }
       ],
       "status": 308,
       "headers": {
-        "Location": "https://leafspan.moretea-lab.tech/en/"
-      }
-    },
-    {
-      "src": "^/tempovela/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://tempovela.moretea-lab.tech/"
-      }
-    },
-    {
-      "src": "^/en/tempovela/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://tempovela.moretea-lab.tech/en/"
-      }
-    },
-    {
-      "src": "^/shenbaobao/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://shenbaobao.moretea-lab.tech/"
-      }
-    },
-    {
-      "src": "^/en/shenbaobao/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://shenbaobao.moretea-lab.tech/en/"
-      }
-    },
-    {
-      "src": "^/forge/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://forge.moretea-lab.tech/"
-      }
-    },
-    {
-      "src": "^/en/forge/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://forge.moretea-lab.tech/en/"
-      }
-    },
-    {
-      "src": "^/tinymoments/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://tinymoments.moretea-lab.tech/"
-      }
-    },
-    {
-      "src": "^/en/tinymoments/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://tinymoments.moretea-lab.tech/en/"
-      }
-    },
-    {
-      "src": "^/avela/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://avela.moretea-lab.tech/"
-      }
-    },
-    {
-      "src": "^/en/avela/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "moretea-lab.tech"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "https://avela.moretea-lab.tech/en/"
+        "Location": "https://moretea-lab.tech/en/forge/"
       }
     },
     {
@@ -208,7 +78,10 @@
           "value": "leafspan.moretea-lab.tech"
         }
       ],
-      "dest": "/leafspan/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/leafspan/"
+      }
     },
     {
       "src": "^/en/?$",
@@ -218,27 +91,10 @@
           "value": "leafspan.moretea-lab.tech"
         }
       ],
-      "dest": "/en/leafspan/index.html"
-    },
-    {
-      "src": "^/$",
-      "has": [
-        {
-          "type": "host",
-          "value": "tempovela.moretea-lab.tech"
-        }
-      ],
-      "dest": "/tempovela/index.html"
-    },
-    {
-      "src": "^/en/?$",
-      "has": [
-        {
-          "type": "host",
-          "value": "tempovela.moretea-lab.tech"
-        }
-      ],
-      "dest": "/en/tempovela/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/en/leafspan/"
+      }
     },
     {
       "src": "^/$",
@@ -248,7 +104,10 @@
           "value": "shenbaobao.moretea-lab.tech"
         }
       ],
-      "dest": "/shenbaobao/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/shenbaobao/"
+      }
     },
     {
       "src": "^/en/?$",
@@ -258,27 +117,36 @@
           "value": "shenbaobao.moretea-lab.tech"
         }
       ],
-      "dest": "/en/shenbaobao/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/en/shenbaobao/"
+      }
     },
     {
       "src": "^/$",
       "has": [
         {
           "type": "host",
-          "value": "forge.moretea-lab.tech"
+          "value": "tempovela.moretea-lab.tech"
         }
       ],
-      "dest": "/forge/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/tempovela/"
+      }
     },
     {
       "src": "^/en/?$",
       "has": [
         {
           "type": "host",
-          "value": "forge.moretea-lab.tech"
+          "value": "tempovela.moretea-lab.tech"
         }
       ],
-      "dest": "/en/forge/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/en/tempovela/"
+      }
     },
     {
       "src": "^/$",
@@ -288,7 +156,10 @@
           "value": "tinymoments.moretea-lab.tech"
         }
       ],
-      "dest": "/tinymoments/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/tinymoments/"
+      }
     },
     {
       "src": "^/en/?$",
@@ -298,7 +169,10 @@
           "value": "tinymoments.moretea-lab.tech"
         }
       ],
-      "dest": "/en/tinymoments/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "https://moretea-lab.tech/en/tinymoments/"
+      }
     },
     {
       "handle": "filesystem"
