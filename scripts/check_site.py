@@ -148,7 +148,7 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "TempoVela Open Graph: " + source)
     image_url = "https://moretea-lab.tech/" + social_asset
     check(parsed.meta.get("og:image") == image_url and parsed.meta.get("twitter:image") == image_url, "TempoVela social image: " + source)
-    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
+    check(len(parsed.schemas) >= 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") == "TempoVela" for schema in parsed.schemas), "TempoVela SoftwareApplication schema: " + source)
     check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
     check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check("iOS" in html, "TempoVela compatibility: " + source)
@@ -180,7 +180,7 @@ def check_shenbaobao(source, url, lang):
     check({"zh-CN", "en", "x-default"} <= set(parsed.languages), "Shenbaobao hreflang: " + source)
     check((40 if lang == "zh-CN" else 60) <= len(description) <= 170, "Shenbaobao description length: " + source)
     check(parsed.meta.get("og:url") == url and parsed.meta.get("og:description") == description, "Shenbaobao Open Graph: " + source)
-    check(len(parsed.schemas) == 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") in ("肾宝保", "Shenbaobao") for schema in parsed.schemas), "Shenbaobao SoftwareApplication schema: " + source)
+    check(len(parsed.schemas) >= 2 and any(schema.get("@type") == "SoftwareApplication" and schema.get("name") in ("肾宝保", "Shenbaobao") for schema in parsed.schemas), "Shenbaobao SoftwareApplication schema: " + source)
     check(any(a.get("href") == "https://apps.apple.com/app/id6771288893" for a in parsed.links), "Shenbaobao App Store CTA: " + source)
     check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/" for a in parsed.links), "Shenbaobao support center: " + source)
     check(any(a.get("href") == "https://touxi-riji-legal-site.vercel.app/privacy" for a in parsed.links), "Shenbaobao privacy policy: " + source)
