@@ -708,7 +708,7 @@ PRODUCTS = [
             "pills": ["腹透 / 血透记录", "关键化验趋势", "日常用药提醒", "数据仅存本地"],
             "closing_title": "把复杂记录，留给顺手的工具。",
             "closing_body": "无需注册账号，打开即用。",
-            "extra_links": [{"label": "技术支持", "href": "https://touxi-riji-legal-site.vercel.app/"}, {"label": "隐私政策", "href": "https://touxi-riji-legal-site.vercel.app/privacy"}],
+            "extra_links": [{"label": "技术支持", "href": "/shenbaobao/support/"}, {"label": "隐私政策", "href": "/shenbaobao/privacy/"}],
         },
         "en": {
             "name": "Shenbaobao",
@@ -752,7 +752,7 @@ PRODUCTS = [
             "pills": ["PD & HD Balance", "Lab Trend Charts", "Medication Reminders", "100% On-Device"],
             "closing_title": "Calm daily tracking, zero accounts.",
             "closing_body": "Your health records stay on your iPhone.",
-            "extra_links": [{"label": "Support", "href": "https://touxi-riji-legal-site.vercel.app/"}, {"label": "Privacy", "href": "https://touxi-riji-legal-site.vercel.app/privacy"}],
+            "extra_links": [{"label": "Support", "href": "/shenbaobao/support/"}, {"label": "Privacy", "href": "/shenbaobao/privacy/"}],
         },
     },
     {
