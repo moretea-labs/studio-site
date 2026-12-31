@@ -95,7 +95,7 @@ def check_home(path, lang):
     check('class="available-grid"' in html and all(f'id="{product_id}"' in html for product_id in ("forge", "avela", "shenbaobao", "tempovela", "tinymoments", "leafspan")), "six products in catalogue: " + source)
     check(all(f'id="{excluded_id}"' not in html for excluded_id in ("veilspace", "translatedesk", "agentmail")), "excluded plugins omitted from homepage: " + source)
     check(all(f'id="{filter_id}"' in html for filter_id in ("filter-all", "filter-ai", "filter-health", "filter-life")), "category filters present: " + source)
-    check('v1.9.0' in html and 'v1.0.5' in html, "verified product versions: " + source)
+    check('v1.9.0' in html and 'v1.0.7' in html, "verified product versions: " + source)
     check('id="product-palette"' in html and 'src="/hub.js"' in html, "quick product palette switcher: " + source)
     tempo_store = "https://apps.apple.com/app/id6831952477"
     avela_store = "https://apps.apple.com/cn/app/id6775778505" if lang == "zh-CN" else "https://apps.apple.com/us/app/id6775778505"
