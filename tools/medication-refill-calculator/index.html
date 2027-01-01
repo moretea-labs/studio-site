@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>Free Medication Refill &amp; Days-Supply Calculator (Daily, QOD, Alternating) — 药量余量计算器 · Avela</title>
+<meta name="description" content="Free, no-login medication refill and days-supply calculator. Supports daily, every-other-day (QOD), alternating doses, and weekly schedules with travel pill-pack checks, refill-date .ics calendar export, CSV export, and printable pharmacist checklist. EN / 中文 / FR.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<link rel="alternate" hreflang="fr" href="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avela Meds · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Medication Refill &amp; Days-Supply Calculator — Avela">
+<meta property="og:description" content="Calculate exactly when each prescription runs out (daily, QOD, alternating, or weekly doses), check travel pill counts, export .ics refill reminders, and print a pharmacy checklist. 100% browser-local.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/medication-refill-calculator/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-avela-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Medication Refill & Days-Supply Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["en","fr","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/medication-refill-calculator/","description":"Free, no-login, browser-local calculator for prescription refill dates, days supply, every-other-day and alternating doses, travel pill counts, .ics reminders, and printable pharmacist checklists.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Avela Meds","item":"https://moretea-lab.tech/en/avela/"},{"@type":"ListItem","position":4,"name":"Medication Refill Calculator","item":"https://moretea-lab.tech/tools/medication-refill-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate days supply for an every-other-day (QOD) medication?","acceptedAnswer":{"@type":"Answer","text":"Multiply your remaining pill count by the interval in days and divide by the dose taken each time. For example, 30 tablets taken as 1 tablet every 2 days lasts 60 days."}},{"@type":"Question","name":"How do alternating doses affect refill runout dates?","acceptedAnswer":{"@type":"Answer","text":"For alternating schedules (such as 1 tablet on Day A and 0.5 tablet on Day B), average daily usage is (Day A + Day B) ÷ 2. Dividing remaining pills by this average gives an accurate days-supply estimate."}},{"@type":"Question","name":"Is my medication list uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. This calculator runs 100% client-side in your browser using localStorage. No account, login, or cloud upload is required."}}]}</script>
+<style>
+:root{--bg:#F7F3EE;--surface:#FFFFFF;--surface-2:#FAF7F2;--ink:#1D211E;--muted:#5B625D;--border:#E4DDD3;--accent:#23553D;--accent-soft:#E8F2EC;--warn:#9A5B13;--warn-soft:#FDF3E4;--danger:#A12C2A;--danger-soft:#FCECEB;--shadow:0 10px 28px rgba(29,33,30,.06)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.header{border-bottom:1px solid var(--border);background:rgba(247,243,238,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.lang-switch{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px}
+.lang-btn{border:0;background:transparent;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--accent);color:#fff}
+.hero{padding:34px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,3.8vw,38px);line-height:1.15;letter-spacing:-.025em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:15.5px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-size:12.5px;font-weight:600;color:var(--muted)}
+input,select{font:inherit;font-size:14.5px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid rgba(35,85,61,.22);border-color:var(--accent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:.93}
+.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:600px){.summary-strip{grid-template-columns:1fr}}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .label{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:-.02em}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--accent-soft);color:var(--accent)}
+.b-soon{background:var(--warn-soft);color:var(--warn)}
+.b-urgent{background:var(--danger-soft);color:var(--danger)}
+table{width:100%;border-collapse:collapse;font-size:13.8px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid #EFEAE2;vertical-align:top}
+.table-wrap{overflow-x:auto}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#1E4733,#2B674A);color:#fff;border-radius:18px;padding:22px 24px;margin:22px 0}
+.cta-box h2{margin:0 0 6px;font-size:20px}
+.cta-box p{margin:0;color:rgba(255,255,255,.88);font-size:14px;max-width:600px}
+.cta-btn{background:#fff;color:#1E4733;font-weight:800;padding:11px 18px;border-radius:12px;font-size:14px;white-space:nowrap}
+.links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 36px}
+@media(max-width:760px){.links-grid{grid-template-columns:1fr}}
+.link-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;transition:border-color .15s ease}
+.link-card:hover{border-color:var(--accent)}
+.link-card h3{margin:0 0 5px;font-size:15px}
+.link-card p{margin:0;font-size:13px;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--border);padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:14.5px}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.footer{border-top:1px solid var(--border);padding:20px 0 36px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media print{
+  .header,.no-print,.cta-box,.links-grid,.faq,.footer{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd;padding:14px}
+  .print-only{display:block!important}
+}
+.print-only{display:none;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/">moretea<span>.</span>lab</a>
+    <nav class="nav">
+      <a href="/tools/" data-i18n="navTools">Free Tools</a>
+      <a href="/tools/medication-schedule-planner/" data-i18n="navPlanner">Schedule Planner</a>
+      <a id="navAvela" href="/en/avela/">Avela</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">Avela Meds · 100% Browser-Local · Zero Signup</span>
+    <h1 data-i18n="h1">Medication Refill &amp; Days-Supply Calculator</h1>
+    <p data-i18n="lead">Track pill counts across daily, every-other-day (QOD), alternating-dose, and weekly schedules. See exact runout and refill-order dates, verify travel pill packs, export .ics calendar reminders, and print a clean pharmacist checklist.</p>
+  </section>
+
+  <section class="grid-2 no-print">
+    <div class="card">
+      <h2 style="margin:0 0 14px;font-size:18px" data-i18n="addTitle">Add Medication to Inventory</h2>
+      <form id="medForm" class="form-grid">
+        <div class="field full">
+          <label for="medName" data-i18n="lName">Medication name &amp; strength</label>
+          <input id="medName" required placeholder="e.g., Levothyroxine 50 mcg">
+        </div>
+        <div class="field">
+          <label for="medStock" data-i18n="lStock">Current stock (pills / doses)</label>
+          <input id="medStock" type="number" step="0.25" min="0" required value="30">
+        </div>
+        <div class="field">
+          <label for="medBuffer" data-i18n="lBuffer">Refill safety buffer (days)</label>
+          <input id="medBuffer" type="number" step="1" min="0" value="7">
+        </div>
+        <div class="field full">
+          <label for="medPattern" data-i18n="lPattern">Schedule pattern</label>
+          <select id="medPattern">
+            <option value="daily" data-i18n="pDaily">Daily (same dose every day)</option>
+            <option value="qod" data-i18n="pQod">Every other day (QOD) / Every N days</option>
+            <option value="alt" data-i18n="pAlt">Alternating 2-day dose (Day A / Day B)</option>
+            <option value="weekly" data-i18n="pWeekly">Weekly (doses per week)</option>
+          </select>
+        </div>
+        <div class="field" id="wrapDoseA">
+          <label for="doseA" id="lblDoseA" data-i18n="lDoseDaily">Total doses per day</label>
+          <input id="doseA" type="number" step="0.25" min="0.25" value="1">
+        </div>
+        <div class="field" id="wrapParamB" style="display:none">
+          <label for="paramB" id="lblParamB">Day B dose</label>
+          <input id="paramB" type="number" step="0.25" min="0" value="0.5">
+        </div>
+        <div class="field full">
+          <label for="medNotes" data-i18n="lNotes">Optional note (pharmacy, Rx #, parent name)</label>
+          <input id="medNotes" placeholder="Optional">
+        </div>
+        <div class="field full btn-row" style="margin-top:4px">
+          <button type="submit" class="btn btn-primary" data-i18n="btnAdd">+ Add Medication</button>
+          <button type="button" class="btn" id="btnSample" data-i18n="btnSample">Load Sample Caregiver List</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 14px;font-size:18px" data-i18n="tripTitle">Travel &amp; Buffer Check</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted)" data-i18n="tripDesc">Planning a trip? Enter trip length and extra spare days to check immediately whether your current supply covers the trip.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tripDays" data-i18n="lTripDays">Trip length (days)</label>
+          <input id="tripDays" type="number" min="0" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="tripExtra" data-i18n="lTripExtra">Extra spare days</label>
+          <input id="tripExtra" type="number" min="0" step="1" value="3">
+        </div>
+      </div>
+      <div class="summary-strip" style="margin-top:16px;margin-bottom:8px">
+        <div class="kpi"><div class="label" data-i18n="kTotal">Tracked Meds</div><div class="val" id="kTotal">0</div></div>
+        <div class="kpi"><div class="label" data-i18n="kUrgent">Refill Soon</div><div class="val" id="kUrgent">0</div></div>
+        <div class="kpi"><div class="label" data-i18n="kEarliest">Next Refill</div><div class="val" id="kEarliest" style="font-size:16px;padding-top:6px">—</div></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnIcs" data-i18n="btnIcs">Export Refill Reminders (.ics)</button>
+        <button type="button" class="btn" id="btnCsv" data-i18n="btnCsv">Export CSV</button>
+        <button type="button" class="btn" id="btnPrint" data-i18n="btnPrint">Print Checklist</button>
+      </div>
+      <p class="note" data-i18n="privacyNote">Everything stays strictly in your browser (localStorage). Nothing is sent to any server.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="print-only">
+      <h2 style="margin:0 0 4px">Medication Refill Checklist</h2>
+      <div id="printDate" style="font-size:12px;color:#555"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:18px" data-i18n="tableTitle">Refill Forecast &amp; Travel Check</h2>
+      <button type="button" class="btn btn-sm no-print" id="btnClear" data-i18n="btnClear">Clear All</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="thMed">Medication</th>
+            <th data-i18n="thSched">Schedule</th>
+            <th data-i18n="thStock">Stock</th>
+            <th data-i18n="thDays">Days Left</th>
+            <th data-i18n="thOrder">Order By</th>
+            <th data-i18n="thRunout">Runs Out</th>
+            <th data-i18n="thTrip">Travel Pack</th>
+            <th data-i18n="thStatus">Status</th>
+            <th class="no-print"></th>
+          </tr>
+        </thead>
+        <tbody id="medBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h2 data-i18n="ctaTitle">Want automatic refill countdowns &amp; critical alerts on iPhone?</h2>
+      <p data-i18n="ctaDesc">Avela Meds tracks daily, every-other-day, alternating, and cycling medications offline — with zero account, zero ads, live pill-inventory deduction, and caregiver sharing.</p>
+    </div>
+    <a id="ctaLink" class="cta-btn" href="https://apps.apple.com/app/id6775778505" target="_blank" rel="noopener" data-i18n="ctaBtn">Download Avela on App Store →</a>
+  </section>
+
+  <section class="links-grid">
+    <a class="link-card" href="/tools/medication-schedule-planner/">
+      <h3 data-i18n="rel1Title">Printable Medication Schedule Planner</h3>
+      <p data-i18n="rel1Desc">Build clean A4 daily, QOD, and alternating-dose pill sheets with .ics calendar export.</p>
+    </a>
+    <a class="link-card" href="/guides/medication-reminder-every-other-day/">
+      <h3 data-i18n="rel2Title">Every-Other-Day (QOD) Reminder Guide</h3>
+      <p data-i18n="rel2Desc">Why calendar repeats drift and how to manage alternating doses safely offline.</p>
+    </a>
+    <a class="link-card" href="/guides/medisafe-alternative-offline-iphone/">
+      <h3 data-i18n="rel3Title">Offline Medisafe Alternative (iPhone)</h3>
+      <p data-i18n="rel3Desc">No mandatory cloud account, no ads, and instant refill alerts for families.</p>
+    </a>
+  </section>
+
+  <section class="card faq">
+    <h2 style="margin:0 0 8px;font-size:18px" data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <details open>
+      <summary data-i18n="q1">How do you calculate days supply for an every-other-day (QOD) medication?</summary>
+      <p data-i18n="a1">Multiply your remaining pill count by the interval in days and divide by the dose taken each time. For example, 30 tablets taken as 1 tablet every 2 days lasts 60 days.</p>
+    </details>
+    <details>
+      <summary data-i18n="q2">How do alternating doses affect refill runout dates?</summary>
+      <p data-i18n="a2">For alternating schedules (such as 1 tablet on Day A and 0.5 tablet on Day B), average daily usage is (Day A + Day B) ÷ 2. Dividing remaining pills by this average gives an accurate days-supply estimate.</p>
+    </details>
+    <details>
+      <summary data-i18n="q3">Is my medication list uploaded anywhere?</summary>
+      <p data-i18n="a3">No. All calculations happen locally in your browser using localStorage. You can clear all data at any time.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <span>© 2027 Moretea Lab · For planning reference only; always confirm doses and refill timing with your pharmacist or physician.</span>
+    <span><a href="/tools/">All Free Tools</a> · <a href="/en/avela/">Avela (EN)</a> · <a href="/avela/">Avela (中文)</a></span>
+  </footer>
+</main>
+
+<script>
+const I18N = {
+  en: {
+    navTools:'Free Tools', navPlanner:'Schedule Planner', eyebrow:'Avela Meds · 100% Browser-Local · Zero Signup',
+    h1:'Medication Refill & Days-Supply Calculator',
+    lead:'Track pill counts across daily, every-other-day (QOD), alternating-dose, and weekly schedules. See exact runout and refill-order dates, verify travel pill packs, export .ics calendar reminders, and print a clean pharmacist checklist.',
+    addTitle:'Add Medication to Inventory', lName:'Medication name & strength', lStock:'Current stock (pills / doses)',
+    lBuffer:'Refill safety buffer (days)', lPattern:'Schedule pattern',
+    pDaily:'Daily (same dose every day)', pQod:'Every other day (QOD) / Every N days',
+    pAlt:'Alternating 2-day dose (Day A / Day B)', pWeekly:'Weekly (doses per week)',
+    lDoseDaily:'Total doses per day', lDoseEach:'Dose per intake', lInterval:'Every N days (2 = QOD)',
+    lDayA:'Day A dose', lDayB:'Day B dose', lPerWeek:'Total doses per week',
+    lNotes:'Optional note (pharmacy, Rx #, parent name)', btnAdd:'+ Add Medication',
+    btnSample:'Load Sample Caregiver List', tripTitle:'Travel & Buffer Check',
+    tripDesc:'Planning a trip? Enter trip length and extra spare days to check immediately whether your current supply covers the trip.',
+    lTripDays:'Trip length (days)', lTripExtra:'Extra spare days',
+    kTotal:'Tracked Meds', kUrgent:'Refill Soon', kEarliest:'Next Refill',
+    btnIcs:'Export Refill Reminders (.ics)', btnCsv:'Export CSV', btnPrint:'Print Checklist',
+    privacyNote:'Everything stays strictly in your browser (localStorage). Nothing is sent to any server.',
+    tableTitle:'Refill Forecast & Travel Check', btnClear:'Clear All',
+    thMed:'Medication', thSched:'Schedule', thStock:'Stock', thDays:'Days Left',
+    thOrder:'Order By', thRunout:'Runs Out', thTrip:'Travel Pack', thStatus:'Status',
+    stUrgent:'Order now', stSoon:'Soon', stOk:'OK', tripOk:'OK', tripShort:'Short',
+    needLabel:'Need', del:'Remove', empty:'No medications yet. Add one above or load the sample caregiver list.',
+    ctaTitle:'Want automatic refill countdowns & critical alerts on iPhone?',
+    ctaDesc:'Avela Meds tracks daily, every-other-day, alternating, and cycling medications offline — with zero account, zero ads, live pill-inventory deduction, and caregiver sharing.',
+    ctaBtn:'Download Avela on App Store →', appUrl:'https://apps.apple.com/app/id6775778505', avelaPage:'/en/avela/',
+    rel1Title:'Printable Medication Schedule Planner', rel1Desc:'Build clean A4 daily, QOD, and alternating-dose pill sheets with .ics calendar export.',
+    rel2Title:'Every-Other-Day (QOD) Reminder Guide', rel2Desc:'Why calendar repeats drift and how to manage alternating doses safely offline.',
+    rel3Title:'Offline Medisafe Alternative (iPhone)', rel3Desc:'No mandatory cloud account, no ads, and instant refill alerts for families.',
+    faqTitle:'Frequently Asked Questions',
+    q1:'How do you calculate days supply for an every-other-day (QOD) medication?',
+    a1:'Multiply your remaining pill count by the interval in days and divide by the dose taken each time. For example, 30 tablets taken as 1 tablet every 2 days lasts 60 days.',
+    q2:'How do alternating doses affect refill runout dates?',
+    a2:'For alternating schedules (such as 1 tablet on Day A and 0.5 tablet on Day B), average daily usage is (Day A + Day B) ÷ 2. Dividing remaining pills by this average gives an accurate days-supply estimate.',
+    q3:'Is my medication list uploaded anywhere?',
+    a3:'No. All calculations happen locally in your browser using localStorage. You can clear all data at any time.'
+  },
+  fr: {
+    navTools:'Outils gratuits', navPlanner:'Planning imprimable', eyebrow:'Avela Meds · 100% local · Sans inscription',
+    h1:'Calculateur de stock & renouvellement d’ordonnance',
+    lead:'Calculez la durée restante de vos médicaments (quotidien, un jour sur deux, dose alternée, hebdomadaire), vérifiez la quantité pour un voyage, exportez vos rappels .ics et imprimez une liste pour la pharmacie.',
+    addTitle:'Ajouter un médicament', lName:'Nom et dosage', lStock:'Stock actuel (comprimés / doses)',
+    lBuffer:'Marge de sécurité (jours)', lPattern:'Fréquence',
+    pDaily:'Quotidien (même dose chaque jour)', pQod:'1 jour sur 2 / Tous les N jours',
+    pAlt:'Dose alternée sur 2 jours (Jour A / Jour B)', pWeekly:'Hebdomadaire (doses par semaine)',
+    lDoseDaily:'Doses totales par jour', lDoseEach:'Dose par prise', lInterval:'Tous les N jours (2 = 1j/2)',
+    lDayA:'Dose Jour A', lDayB:'Dose Jour B', lPerWeek:'Doses totales par semaine',
+    lNotes:'Note optionnelle (pharmacie, ordonnance)', btnAdd:'+ Ajouter',
+    btnSample:'Charger un exemple', tripTitle:'Vérification Voyage',
+    tripDesc:'Indiquez la durée du voyage et les jours de marge pour savoir si votre stock suffit.',
+    lTripDays:'Durée du voyage (jours)', lTripExtra:'Jours de marge',
+    kTotal:'Suivis', kUrgent:'À renouveler', kEarliest:'Prochain rappel',
+    btnIcs:'Exporter rappels (.ics)', btnCsv:'Exporter CSV', btnPrint:'Imprimer la liste',
+    privacyNote:'Toutes les données restent dans votre navigateur (localStorage). Aucun envoi serveur.',
+    tableTitle:'Prévision de renouvellement', btnClear:'Tout effacer',
+    thMed:'Médicament', thSched:'Rythme', thStock:'Stock', thDays:'Jours rest.',
+    thOrder:'Commander le', thRunout:'Rupture', thTrip:'Voyage', thStatus:'Statut',
+    stUrgent:'Urgent', stSoon:'Bientôt', stOk:'OK', tripOk:'OK', tripShort:'Insuffisant',
+    needLabel:'Prévoir', del:'Suppr.', empty:'Aucun médicament. Ajoutez-en un ou chargez un exemple.',
+    ctaTitle:'Suivi de stock automatique & rappels hors ligne sur iPhone',
+    ctaDesc:'Avela Meds gère les doses quotidiennes, 1 jour sur 2 et alternées sans compte, sans pub et 100% hors ligne.',
+    ctaBtn:'Télécharger Avela sur l’App Store →', appUrl:'https://apps.apple.com/fr/app/id6775778505', avelaPage:'/en/avela/',
+    rel1Title:'Planning de prise imprimable (A4)', rel1Desc:'Créez une fiche claire avec export calendrier .ics.',
+    rel2Title:'Guide : un jour sur deux (QOD)', rel2Desc:'Évitez les décalages de calendrier sur les doses alternées.',
+    rel3Title:'Alternative hors ligne à Medisafe', rel3Desc:'Sans compte obligatoire, sans publicité, idéal pour les familles.',
+    faqTitle:'Questions fréquentes',
+    q1:'Comment calculer la durée pour un médicament un jour sur deux ?',
+    a1:'Multipliez le nombre de comprimés restants par l’intervalle (2 jours) et divisez par la dose par prise.',
+    q2:'Comment calculer une dose alternée (Jour A / Jour B) ?',
+    a2:'La consommation moyenne est (Jour A + Jour B) ÷ 2. Divisez votre stock par cette moyenne.',
+    q3:'Mes données sont-elles envoyées sur un serveur ?',
+    a3:'Non. Tout est calculé localement dans votre navigateur (localStorage).'
+  },
+  zh: {
+    navTools:'免费工具', navPlanner:'服药计划表', eyebrow:'Avela 药准时 · 100% 浏览器本地 · 免登录',
+    h1:'药量余量与续药提醒计算器',
+    lead:'支持每日、隔日（QOD）、交替剂量、每周服药等多种方案。自动算出预计断药日、建议买药日与旅行备药量，支持导出 .ics 日历提醒、CSV 清单与打印药房采购单。',
+    addTitle:'添加药品库存', lName:'药品名称与规格', lStock:'当前余量（片 / 粒 / 次）',
+    lBuffer:'提前补药缓冲（天）', lPattern:'服药规律',
+    pDaily:'每日（固定剂量）', pQod:'隔日（QOD）/ 每 N 天一次',
+    pAlt:'双日交替剂量（A日 / B日）', pWeekly:'每周（每周总剂量）',
+    lDoseDaily:'每日总用量', lDoseEach:'每次用量', lInterval:'间隔天数（2 = 隔日）',
+    lDayA:'A日用量', lDayB:'B日用量', lPerWeek:'每周总用量',
+    lNotes:'备注（药房、处方号、给哪位家人）', btnAdd:'+ 添加药品',
+    btnSample:'载入家庭常备示例', tripTitle:'出行备药核对',
+    tripDesc:'输入出行天数与额外备用天数，立即检查当前余量是否足够覆盖整个行程。',
+    lTripDays:'出行天数', lTripExtra:'额外备用天数',
+    kTotal:'已记录药品', kUrgent:'需尽快补药', kEarliest:'最近补药日',
+    btnIcs:'导出补药提醒 (.ics)', btnCsv:'导出 CSV', btnPrint:'打印补药清单',
+    privacyNote:'所有数据仅保存在当前浏览器 localStorage，不上传任何服务器。',
+    tableTitle:'余量预测与出行核对', btnClear:'清空全部',
+    thMed:'药品', thSched:'规律', thStock:'当前余量', thDays:'可用天数',
+    thOrder:'建议补药日', thRunout:'预计断药日', thTrip:'出行需备', thStatus:'状态',
+    stUrgent:'立即补药', stSoon:'即将到期', stOk:'充足', tripOk:'足够', tripShort:'差缺',
+    needLabel:'需备', del:'删除', empty:'暂无药品，请在上方添加或点击“载入家庭常备示例”。',
+    ctaTitle:'想在 iPhone 上自动扣减余量并接收强提醒？',
+    ctaDesc:'Avela（药准时）离线支持每日、隔日、交替与周期停药方案，无需注册账号、无广告，还支持家庭照护同步。',
+    ctaBtn:'前往 App Store 下载 Avela →', appUrl:'https://apps.apple.com/cn/app/id6775778505', avelaPage:'/avela/',
+    rel1Title:'可打印服药时间表工具', rel1Desc:'生成 A4 每日/隔日服药打卡表，支持导出 .ics 日历。',
+    rel2Title:'隔日服药（QOD）提醒指南', rel2Desc:'为什么普通日历容易漏记，以及更稳妥的离线方案。',
+    rel3Title:'Medisafe 离线替代方案', rel3Desc:'无需强制云端登录、无弹窗广告的家庭药盒管理方式。',
+    faqTitle:'常见问题',
+    q1:'隔日服药（QOD）怎么算能吃多少天？',
+    a1:'用“剩余片数 × 间隔天数 ÷ 每次片数”。例如剩 30 片、每 2 天吃 1 片，预计可服 60 天。',
+    q2:'双日交替剂量（比如一天 1 片、一天半片）怎么算？',
+    a2:'日均用量为（A日用量 + B日用量）÷ 2，再用当前余量除以日均用量即可得到可用天数。',
+    q3:'我的药品清单会上传到云端吗？',
+    a3:'不会。全部计算和保存都在浏览器本地 localStorage 完成，随时可一键清空。'
+  }
+};
+
+const STORAGE_KEY = 'avela_refill_calc_v1';
+let lang = 'en';
+let meds = [];
+try { meds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e){ meds = []; }
+
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+function fmtDate(d){
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), da = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${da}`;
+}
+function addDays(base, n){
+  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  d.setDate(d.getDate() + Math.floor(n));
+  return d;
+}
+function dailyRate(m){
+  if (m.pattern === 'daily') return m.doseA;
+  if (m.pattern === 'qod') return m.doseA / Math.max(1, m.paramB || 2);
+  if (m.pattern === 'alt') return (m.doseA + (m.paramB || 0)) / 2;
+  if (m.pattern === 'weekly') return m.doseA / 7;
+  return m.doseA;
+}
+function schedText(m){
+  if (m.pattern === 'daily') return `${m.doseA}/day`;
+  if (m.pattern === 'qod') return `${m.doseA} / ${m.paramB}d`;
+  if (m.pattern === 'alt') return `${m.doseA} / ${m.paramB} alt`;
+  if (m.pattern === 'weekly') return `${m.doseA}/wk`;
+  return '';
+}
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(meds)); }
+
+function updatePatternFields(){
+  const p = document.getElementById('medPattern').value;
+  const la = document.getElementById('lblDoseA');
+  const wp = document.getElementById('wrapParamB');
+  const lb = document.getElementById('lblParamB');
+  const pb = document.getElementById('paramB');
+  if (p === 'daily') { la.textContent = t('lDoseDaily'); wp.style.display = 'none'; }
+  else if (p === 'qod') { la.textContent = t('lDoseEach'); wp.style.display = 'flex'; lb.textContent = t('lInterval'); pb.min = '2'; pb.step = '1'; if (Number(pb.value) < 2) pb.value = '2'; }
+  else if (p === 'alt') { la.textContent = t('lDayA'); wp.style.display = 'flex'; lb.textContent = t('lDayB'); pb.min = '0'; pb.step = '0.25'; if (Number(pb.value) === 2) pb.value = '0.5'; }
+  else if (p === 'weekly') { la.textContent = t('lPerWeek'); wp.style.display = 'none'; }
+}
+
+function applyLang(next){
+  lang = next;
+  document.documentElement.lang = next === 'zh' ? 'zh-CN' : next;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === next));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[next][key]) el.textContent = I18N[next][key];
+  });
+  document.getElementById('ctaLink').href = t('appUrl');
+  document.getElementById('navAvela').href = t('avelaPage');
+  updatePatternFields();
+  render();
+}
+
+function render(){
+  const tbody = document.getElementById('medBody');
+  const tripDays = Math.max(0, Number(document.getElementById('tripDays').value || 0));
+  const tripExtra = Math.max(0, Number(document.getElementById('tripExtra').value || 0));
+  const totalTripDays = tripDays + tripExtra;
+  const today = new Date();
+  document.getElementById('printDate').textContent = fmtDate(today);
+
+  if (!meds.length){
+    tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);padding:18px 8px">${t('empty')}</td></tr>`;
+    document.getElementById('kTotal').textContent = '0';
+    document.getElementById('kUrgent').textContent = '0';
+    document.getElementById('kEarliest').textContent = '—';
+    return;
+  }
+
+  let urgent = 0;
+  let earliest = null;
+  const rows = meds.map((m, idx) => {
+    const rate = Math.max(0.0001, dailyRate(m));
+    const daysLeft = m.stock / rate;
+    const orderDays = daysLeft - m.buffer;
+    const orderDate = addDays(today, Math.max(0, orderDays));
+    const runoutDate = addDays(today, Math.max(0, daysLeft));
+    if (!earliest || orderDate < earliest) earliest = orderDate;
+
+    let stCls = 'b-ok', stTxt = t('stOk');
+    if (daysLeft <= m.buffer) { stCls = 'b-urgent'; stTxt = t('stUrgent'); urgent++; }
+    else if (daysLeft <= m.buffer + 7) { stCls = 'b-soon'; stTxt = t('stSoon'); urgent++; }
+
+    const tripNeed = Math.ceil(rate * totalTripDays * 4) / 4;
+    const diff = m.stock - tripNeed;
+    const tripHtml = totalTripDays > 0
+      ? (diff >= 0
+          ? `<span class="badge b-ok">${t('needLabel')} ${tripNeed} · ${t('tripOk')}</span>`
+          : `<span class="badge b-urgent">${t('needLabel')} ${tripNeed} · ${t('tripShort')} ${Math.ceil((-diff)*4)/4}</span>`)
+      : '—';
+
+    return `<tr>
+      <td><strong>${escapeHtml(m.name)}</strong>${m.notes ? `<div style="font-size:12px;color:var(--muted)">${escapeHtml(m.notes)}</div>`:''}</td>
+      <td>${escapeHtml(schedText(m))}</td>
+      <td>${m.stock}</td>
+      <td><strong>${Math.floor(daysLeft)}d</strong></td>
+      <td>${fmtDate(orderDate)}</td>
+      <td>${fmtDate(runoutDate)}</td>
+      <td>${tripHtml}</td>
+      <td><span class="badge ${stCls}">${stTxt}</span></td>
+      <td class="no-print"><button class="btn btn-sm" onclick="removeMed(${idx})">${t('del')}</button></td>
+    </tr>`;
+  });
+
+  tbody.innerHTML = rows.join('');
+  document.getElementById('kTotal').textContent = String(meds.length);
+  document.getElementById('kUrgent').textContent = String(urgent);
+  document.getElementById('kEarliest').textContent = earliest ? fmtDate(earliest) : '—';
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+window.removeMed = function(i){ meds.splice(i,1); save(); render(); };
+
+document.getElementById('medForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('medName').value.trim();
+  if (!name) return;
+  const pattern = document.getElementById('medPattern').value;
+  meds.push({
+    name,
+    stock: Math.max(0, Number(document.getElementById('medStock').value || 0)),
+    buffer: Math.max(0, Number(document.getElementById('medBuffer').value || 0)),
+    pattern,
+    doseA: Math.max(0.01, Number(document.getElementById('doseA').value || 1)),
+    paramB: Number(document.getElementById('paramB').value || 0),
+    notes: document.getElementById('medNotes').value.trim()
+  });
+  save(); render();
+  document.getElementById('medName').value = '';
+  document.getElementById('medNotes').value = '';
+});
+
+document.getElementById('medPattern').addEventListener('change', updatePatternFields);
+document.getElementById('tripDays').addEventListener('input', render);
+document.getElementById('tripExtra').addEventListener('input', render);
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+document.getElementById('btnSample').addEventListener('click', () => {
+  meds = [
+    { name:'Levothyroxine 50 mcg', stock:18, buffer:7, pattern:'alt', doseA:1, paramB:0.5, notes:'Alternating days' },
+    { name:'Amlodipine 5 mg', stock:12, buffer:7, pattern:'daily', doseA:1, paramB:0, notes:'Morning' },
+    { name:'Vitamin D3 2000 IU', stock:8, buffer:7, pattern:'qod', doseA:1, paramB:2, notes:'Every other day' },
+    { name:'Alendronate 70 mg', stock:5, buffer:10, pattern:'weekly', doseA:1, paramB:0, notes:'Sunday morning' }
+  ];
+  save(); render();
+});
+document.getElementById('btnClear').addEventListener('click', () => { meds = []; save(); render(); });
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+function downloadFile(filename, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById('btnCsv').addEventListener('click', () => {
+  if (!meds.length) return;
+  const today = new Date();
+  const lines = [['Medication','Schedule','Stock','DailyRate','DaysLeft','OrderBy','RunsOut','Notes'].join(',')];
+  meds.forEach(m => {
+    const rate = dailyRate(m);
+    const days = m.stock / Math.max(0.0001, rate);
+    lines.push([
+      `"${m.name.replace(/"/g,'""')}"`,
+      `"${schedText(m)}"`,
+      m.stock,
+      rate.toFixed(3),
+      Math.floor(days),
+      fmtDate(addDays(today, Math.max(0, days - m.buffer))),
+      fmtDate(addDays(today, Math.max(0, days))),
+      `"${(m.notes||'').replace(/"/g,'""')}"`
+    ].join(','));
+  });
+  downloadFile('medication-refill-checklist.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+});
+
+document.getElementById('btnIcs').addEventListener('click', () => {
+  if (!meds.length) return;
+  const today = new Date();
+  const events = meds.map((m, i) => {
+    const rate = dailyRate(m);
+    const days = m.stock / Math.max(0.0001, rate);
+    const d = addDays(today, Math.max(0, days - m.buffer));
+    const ymd = fmtDate(d).replace(/-/g,'');
+    return [
+      'BEGIN:VEVENT',
+      `UID:avela-refill-${Date.now()}-${i}@moretea-lab.tech`,
+      `DTSTAMP:${fmtDate(today).replace(/-/g,'')}T090000Z`,
+      `DTSTART;VALUE=DATE:${ymd}`,
+      `SUMMARY:Refill ${m.name}`,
+      `DESCRIPTION:Estimated runout ${fmtDate(addDays(today, Math.max(0, days)))} (${Math.floor(days)} days left from ${m.stock}).`,
+      'END:VEVENT'
+    ].join('\r\n');
+  });
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moretea Lab//Avela Refill Calculator//EN',...events,'END:VCALENDAR'].join('\r\n');
+  downloadFile('avela-refill-reminders.ics', ics, 'text/calendar;charset=utf-8');
+});
+
+updatePatternFields();
+render();
+</script>
+</body>
+</html>
