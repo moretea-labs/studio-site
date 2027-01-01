@@ -175,6 +175,13 @@
       }
     },
     {
+      "src": "^/tools/invoice-t-number-checker/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/tools/jp-invoice-tnumber-tax-split/"
+      }
+    },
+    {
       "handle": "filesystem"
     }
   ]
