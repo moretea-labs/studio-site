@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F8FC">
+<title>Free Dialysis Kt/V &amp; URR Calculator (Daugirdas 2nd Gen) — 透析充分性计算器 · Renavela</title>
+<meta name="description" content="Free, no-login hemodialysis Kt/V and URR calculator using the Daugirdas 2nd-generation spKt/V formula. Supports BUN (mg/dL) and Urea (mmol/L), eKt/V estimate, KDOQI adequacy bars, browser-local log, CSV export, and printable clinic summary. Bilingual English &amp; Chinese.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/ktv-urr-calculator/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/tools/ktv-urr-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/tools/ktv-urr-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/tools/ktv-urr-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renavela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Dialysis Kt/V &amp; URR Calculator (Daugirdas 2nd Gen spKt/V)">
+<meta property="og:description" content="Browser-local hemodialysis spKt/V, eKt/V, and URR calculator with BUN/Urea unit switching, KDOQI reference targets, CSV export, and printable session history.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/ktv-urr-calculator/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dialysis Kt/V & URR Calculator (Daugirdas 2nd Gen)","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["en","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/ktv-urr-calculator/","description":"Free, no-login, browser-local hemodialysis Kt/V (spKt/V & eKt/V) and Urea Reduction Ratio (URR) calculator using the Daugirdas 2nd-generation formula, with CSV export and printable clinic history.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Renavela","item":"https://moretea-lab.tech/en/shenbaobao/"},{"@type":"ListItem","position":4,"name":"Kt/V & URR Calculator","item":"https://moretea-lab.tech/tools/ktv-urr-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What formula does this Kt/V calculator use?","acceptedAnswer":{"@type":"Answer","text":"It uses the published Daugirdas (1993) second-generation single-pool equation: spKt/V = -ln(R - 0.008 × t) + (4 - 3.5 × R) × (UF / W), where R = Post-dialysis BUN / Pre-dialysis BUN, t is session length in hours, UF is ultrafiltration volume in liters (kg), and W is post-dialysis weight in kilograms."}},{"@type":"Question","name":"Does the calculation work with both BUN (mg/dL) and Urea (mmol/L)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because R is the ratio of post-dialysis to pre-dialysis concentration, URR and spKt/V are identical whether both lab values are entered in mg/dL (BUN) or mmol/L (Urea)."}},{"@type":"Question","name":"What are standard KDOQI adequacy targets for thrice-weekly hemodialysis?","acceptedAnswer":{"@type":"Answer","text":"For thrice-weekly hemodialysis, KDOQI guidelines commonly reference a delivered single-pool Kt/V (spKt/V) target of at least 1.2 (with a target prescribed dose around 1.4) and a Urea Reduction Ratio (URR) target of at least 65%."}},{"@type":"Question","name":"Is my lab data uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation and saved session stays strictly inside your browser's localStorage on this device, and you can export CSV or print a clean A4/Letter summary anytime."}}]}</script>
+<style>
+:root{--bg:#F6F8FC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#0D9488;--accent-soft:#CCFBF1;--pos:#047857;--pos-bg:#ECFDF5;--neg:#B91C1C;--neg-bg:#FEF2F2;--warn:#B45309;--warn-bg:#FEF3C7;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.nav{display:flex;gap:14px;font-size:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#F8FAFC}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#0F766E}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn-danger{color:var(--neg);border-color:#FECACA}
+.btn-danger:hover{background:#FEF2F2}
+main{padding:24px 0 48px}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+.hero p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{background:var(--accent-soft);color:#115E59;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mode-tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mode-tab{border:0;background:#fff;color:var(--muted);padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.mode-tab.active{background:var(--accent);color:#fff}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.field .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi.status-ok{background:var(--pos-bg);border-color:#A7F3D0}
+.kpi.status-ok .val{color:var(--pos)}
+.kpi.status-warn{background:var(--warn-bg);border-color:#FDE68A}
+.kpi.status-warn .val{color:var(--warn)}
+.kpi.status-low{background:var(--neg-bg);border-color:#FECACA}
+.kpi.status-low .val{color:var(--neg)}
+.bar-wrap{margin:10px 0 4px}
+.bar-track{position:relative;height:12px;border-radius:999px;background:#E2E8F0;overflow:visible}
+.bar-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .2s}
+.bar-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0F172A;opacity:.65}
+.bar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.formula-box{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#1E293B;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;font-variant-numeric:tabular-nums}
+th{background:#F8FAFC;font-size:12px;color:var(--muted);font-weight:600}
+.cta-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#F0FDFA 0%,#EFF6FF 100%);border:1px solid #99F6E4}
+.cta-card h2{margin:0 0 4px;font-size:18px}
+.cta-card p{margin:0;color:var(--muted);font-size:14px;max-width:600px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:13px}
+.error-banner{display:none;background:var(--neg-bg);border:1px solid #FECACA;color:var(--neg);padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.print-only{display:none}
+@media print{
+  header.topbar,.no-print{display:none!important}
+  body{background:#fff}
+  .card{border:1px solid #CBD5E1;break-inside:avoid}
+  .print-only{display:block;font-size:12px;color:#475569;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-inner">
+  <a class="brand" href="/en/"><span>Moretea Lab</span></a>
+  <nav class="nav">
+   <a href="/tools/" data-en="All Tools" data-zh="全部工具">All Tools</a>
+   <a href="/tools/pd-uf-log-calculator/" data-en="PD UF Calculator" data-zh="腹透超滤计算">PD UF Calculator</a>
+   <a href="/tools/egfr-creatinine-converter/" data-en="eGFR Converter" data-zh="eGFR 换算">eGFR Converter</a>
+   <a href="/en/shenbaobao/" id="appLink" data-en="Renavela App" data-zh="肾宝宝 App">Renavela App</a>
+   <div class="mode-tabs" role="group" aria-label="Language">
+    <button type="button" class="mode-tab active" data-lang="en">EN</button>
+    <button type="button" class="mode-tab" data-lang="zh">中文</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <h1 id="pageTitle">Dialysis Kt/V &amp; URR Calculator (Daugirdas 2nd Gen)</h1>
+  <p id="pageSub">Calculate single-pool <strong>spKt/V</strong>, estimated equilibrated <strong>eKt/V</strong>, and <strong>URR</strong> (Urea Reduction Ratio) in your browser using the published Daugirdas (1993) formula. Switch cleanly between BUN (mg/dL) and Urea (mmol/L), log sessions locally, export CSV, or print for clinic visits.</p>
+  <div class="badges">
+   <span class="badge" data-en="No Sign-Up Required" data-zh="免登录即用">No Sign-Up Required</span>
+   <span class="badge" data-en="100% Browser-Local" data-zh="纯本地计算零上传">100% Browser-Local</span>
+   <span class="badge" data-en="BUN mg/dL &amp; Urea mmol/L" data-zh="支持 mg/dL 与 mmol/L">BUN mg/dL &amp; Urea mmol/L</span>
+   <span class="badge" data-en="CSV &amp; Print Export" data-zh="CSV 与门诊打印">CSV &amp; Print Export</span>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="toolbar no-print">
+   <div class="toolbar-group">
+    <div class="mode-tabs" role="group" aria-label="Unit">
+     <button type="button" class="mode-tab active" data-unit="bun">BUN (mg/dL)</button>
+     <button type="button" class="mode-tab" data-unit="urea">Urea (mmol/L)</button>
+    </div>
+    <button type="button" class="btn btn-sm" id="btnSample" data-en="Load Sample" data-zh="载入示例">Load Sample</button>
+    <button type="button" class="btn btn-sm" id="btnReset" data-en="Reset" data-zh="重置">Reset</button>
+   </div>
+   <div class="toolbar-group">
+    <button type="button" class="btn btn-primary btn-sm" id="btnSave" data-en="Save to Log" data-zh="保存到记录">Save to Log</button>
+    <button type="button" class="btn btn-sm" id="btnCsv" data-en="Export CSV" data-zh="导出 CSV">Export CSV</button>
+    <button type="button" class="btn btn-sm" id="btnPrint" data-en="Print Summary" data-zh="打印记录单">Print Summary</button>
+   </div>
+  </div>
+
+  <div class="print-only" id="printHeader">Renavela · Dialysis Kt/V &amp; URR Clinic Summary</div>
+  <div class="error-banner" id="errBanner"></div>
+
+  <div class="meta-grid">
+   <div class="field">
+    <label for="sessionDate" data-en="Session Date" data-zh="透析日期">Session Date</label>
+    <input id="sessionDate" type="date">
+   </div>
+   <div class="field">
+    <label for="preBun" id="lblPre">Pre-Dialysis BUN (mg/dL)</label>
+    <input id="preBun" type="number" step="0.1" min="0.1" value="68">
+    <div class="hint" id="hintPre">≈ 24.3 mmol/L Urea</div>
+   </div>
+   <div class="field">
+    <label for="postBun" id="lblPost">Post-Dialysis BUN (mg/dL)</label>
+    <input id="postBun" type="number" step="0.1" min="0.1" value="20">
+    <div class="hint" id="hintPost">≈ 7.1 mmol/L Urea</div>
+   </div>
+   <div class="field">
+    <label for="durationH" data-en="Session Duration t (hours)" data-zh="透析时长 t (小时)">Session Duration t (hours)</label>
+    <input id="durationH" type="number" step="0.25" min="0.5" max="12" value="4.0">
+    <div class="hint" data-en="Typical HD session: 3.5–4.5 h" data-zh="常见血透时长：3.5–4.5 小时">Typical HD session: 3.5–4.5 h</div>
+   </div>
+   <div class="field">
+    <label for="ufL" data-en="Ultrafiltration UF (L or kg)" data-zh="超滤量 UF (升 / kg)">Ultrafiltration UF (L or kg)</label>
+    <input id="ufL" type="number" step="0.1" min="0" max="10" value="2.4">
+    <div class="hint" data-en="Pre-weight minus post-weight" data-zh="透前体重 − 透后体重">Pre-weight minus post-weight</div>
+   </div>
+   <div class="field">
+    <label for="postWeight" data-en="Post-Dialysis Weight W (kg)" data-zh="透后体重 W (kg)">Post-Dialysis Weight W (kg)</label>
+    <input id="postWeight" type="number" step="0.1" min="15" max="250" value="65.0">
+    <div class="hint" data-en="Dry / post-session weight" data-zh="干体重 / 透后体重">Dry / post-session weight</div>
+   </div>
+  </div>
+
+  <div class="summary-grid">
+   <div class="kpi status-ok" id="cardSp">
+    <div class="label" data-en="Single-Pool spKt/V (Daugirdas)" data-zh="单室 spKt/V (Daugirdas)">Single-Pool spKt/V (Daugirdas)</div>
+    <div class="val" id="outSp">--</div>
+    <div class="sub" id="subSp">KDOQI target: ≥ 1.2</div>
+   </div>
+   <div class="kpi" id="cardUrr">
+    <div class="label" data-en="Urea Reduction Ratio (URR)" data-zh="尿素下降率 (URR)">Urea Reduction Ratio (URR)</div>
+    <div class="val" id="outUrr">--</div>
+    <div class="sub" id="subUrr">KDOQI target: ≥ 65%</div>
+   </div>
+   <div class="kpi">
+    <div class="label" data-en="Estimated Equilibrated eKt/V" data-zh="估算平衡 eKt/V">Estimated Equilibrated eKt/V</div>
+    <div class="val" id="outEkt">--</div>
+    <div class="sub" data-en="Post-rebound estimate" data-zh="考虑尿素反弹估算值">Post-rebound estimate</div>
+   </div>
+   <div class="kpi">
+    <div class="label" data-en="Ratio R (Post / Pre) &amp; UF/W" data-zh="比值 R (透后/透前) 与 UF/W">Ratio R (Post / Pre) &amp; UF/W</div>
+    <div class="val" id="outR" style="font-size:20px">--</div>
+    <div class="sub" id="outUfw">UF / W: --</div>
+   </div>
+  </div>
+
+  <div class="bar-wrap">
+   <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600">
+    <span data-en="spKt/V vs. KDOQI 3×/week Benchmark" data-zh="spKt/V 与 KDOQI 每周3次参考标准对比">spKt/V vs. KDOQI 3×/week Benchmark</span>
+    <span id="barStatus">--</span>
+   </div>
+   <div class="bar-track" aria-hidden="true">
+    <div class="bar-fill" id="spBar" style="width:0%"></div>
+    <div class="bar-mark" style="left:60%" title="1.20 minimum target"></div>
+    <div class="bar-mark" style="left:70%" title="1.40 recommended prescription"></div>
+   </div>
+   <div class="bar-labels">
+    <span>0.0</span><span>0.8</span><span>1.2 min</span><span>1.4 target</span><span>2.0+</span>
+   </div>
+  </div>
+
+  <div class="formula-box" style="margin-top:14px">
+   R = C<sub>post</sub> / C<sub>pre</sub> &nbsp;|&nbsp;
+   URR = (1 − R) × 100% &nbsp;|&nbsp;
+   spKt/V = −ln(R − 0.008 × t) + (4 − 3.5 × R) × (UF / W) &nbsp;|&nbsp;
+   eKt/V ≈ spKt/V − 0.6 × (spKt/V / t) + 0.03
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="toolbar" style="margin-bottom:6px">
+   <h2 style="margin:0;font-size:18px" data-en="Local Session Log" data-zh="本地历史记录">Local Session Log</h2>
+   <button type="button" class="btn btn-sm btn-danger no-print" id="btnClearLog" data-en="Clear Log" data-zh="清空记录">Clear Log</button>
+  </div>
+  <p style="margin:0 0 8px;font-size:13px;color:var(--muted)" data-en="Stored only in this browser. Track monthly dialysis lab trends and print before clinic rounds." data-zh="仅保存在当前浏览器中，便于对比每月化验单并打印带去门诊。">Stored only in this browser. Track monthly dialysis lab trends and print before clinic rounds.</p>
+  <div style="overflow-x:auto">
+   <table id="logTable">
+    <thead>
+     <tr>
+      <th data-en="Date" data-zh="日期">Date</th>
+      <th data-en="Unit" data-zh="单位">Unit</th>
+      <th data-en="Pre / Post" data-zh="透前 / 透后">Pre / Post</th>
+      <th data-en="t (h)" data-zh="时长(h)">t (h)</th>
+      <th data-en="UF / W" data-zh="UF / W">UF / W</th>
+      <th>URR</th>
+      <th>spKt/V</th>
+      <th>eKt/V</th>
+      <th class="no-print"></th>
+     </tr>
+    </thead>
+    <tbody id="logBody"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="card cta-card no-print">
+  <div>
+   <h2 id="ctaTitle">Track dialysis logs, weight, labs &amp; clinic summaries effortlessly</h2>
+   <p id="ctaDesc">Renavela (肾宝宝) keeps daily ultrafiltration, fluid balance, blood pressure, and lab trends organized on iPhone — private by default, ready to share with your care team at clinic visits.</p>
+  </div>
+  <a class="btn btn-primary" id="ctaBtn" href="/en/shenbaobao/">Explore Renavela →</a>
+ </section>
+
+ <section class="card faq">
+  <h2 style="margin:0 0 8px;font-size:18px" data-en="FAQ &amp; Reference" data-zh="常见问题与公式说明">FAQ &amp; Reference</h2>
+  <h3 data-en="Why does the second-generation Daugirdas formula include UF / W?" data-zh="为什么 Daugirdas 二代公式包含 UF / W？">Why does the second-generation Daugirdas formula include UF / W?</h3>
+  <p data-en="During hemodialysis, fluid removal (ultrafiltration) reduces urea distribution volume, adding extra convective clearance beyond diffusion alone. Including (4 − 3.5R) × (UF / W) corrects for volume contraction during the session." data-zh="血透过程中的超滤脱水会缩小尿素分布容积，带来额外的对流清除效应。公式中的 (4 − 3.5R) × (UF / W) 用于修正透析期间的容积变化。">During hemodialysis, fluid removal (ultrafiltration) reduces urea distribution volume, adding extra convective clearance beyond diffusion alone. Including (4 − 3.5R) × (UF / W) corrects for volume contraction during the session.</p>
+  <h3 data-en="What is the difference between spKt/V and eKt/V?" data-zh="spKt/V 与 eKt/V 有什么区别？">What is the difference between spKt/V and eKt/V?</h3>
+  <p data-en="spKt/V (single-pool) is calculated immediately from the post-dialysis sample and slightly overestimates delivered clearance before urea equilibrates across body compartments. eKt/V adjusts for post-dialysis urea rebound using session duration t." data-zh="spKt/V 基于透析结束即刻采血计算，尚未考虑组织间隙尿素再平衡反弹。eKt/V 结合透析时长 t 对反弹进行估算修正。">spKt/V (single-pool) is calculated immediately from the post-dialysis sample and slightly overestimates delivered clearance before urea equilibrates across body compartments. eKt/V adjusts for post-dialysis urea rebound using session duration t.</p>
+  <h3 data-en="Can I use this for both BUN (mg/dL) and Urea (mmol/L)?" data-zh="国内化验单的尿素 mmol/L 和欧美 BUN mg/dL 都能用吗？">Can I use this for both BUN (mg/dL) and Urea (mmol/L)?</h3>
+  <p data-en="Yes. Switching units converts the displayed reference hints (1 mmol/L Urea ≈ 2.801 mg/dL BUN), while the ratio R = Post / Pre remains identical as long as both inputs use the same unit." data-zh="可以。切换单位会自动换算参考值（1 mmol/L 尿素 ≈ 2.801 mg/dL BUN），只要透前与透后使用相同单位，比值 R、URR 与 Kt/V 结果完全一致。">Yes. Switching units converts the displayed reference hints (1 mmol/L Urea ≈ 2.801 mg/dL BUN), while the ratio R = Post / Pre remains identical as long as both inputs use the same unit.</p>
+ </section>
+</main>
+
+<footer class="wrap">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+  <span>© 2027 Moretea Lab · <a href="/tools/">Free Tools</a> · <a href="/en/shenbaobao/">Renavela</a> · <a href="/shenbaobao/">肾宝宝</a></span>
+  <span>Reference: Daugirdas JT, JASN 1993; KDOQI HD Adequacy Guidelines</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = "renavela_ktv_log_v1";
+  const FACTOR = 2.801;
+  let lang = "en";
+  let unit = "bun";
+
+  const $ = (id) => document.getElementById(id);
+  const preEl = $("preBun"), postEl = $("postBun"), tEl = $("durationH"), ufEl = $("ufL"), wEl = $("postWeight"), dateEl = $("sessionDate");
+
+  if (!dateEl.value) {
+    const d = new Date();
+    dateEl.value = d.toISOString().slice(0, 10);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-en][data-zh]").forEach(el => {
+      el.textContent = el.getAttribute("data-" + lang);
+    });
+    if (lang === "zh") {
+      $("pageTitle").textContent = "血透 Kt/V 与 URR 透析充分性计算器（Daugirdas 二代公式）";
+      $("pageSub").innerHTML = "基于 Daugirdas (1993) 第二代单室公式实时计算 <strong>spKt/V</strong>、估算平衡 <strong>eKt/V</strong> 与尿素下降率 <strong>URR</strong>。支持国内尿素 (mmol/L) 与欧美 BUN (mg/dL) 一键切换，纯浏览器本地保存记录、导出 CSV 并打印门诊汇总单。";
+      $("ctaTitle").textContent = "把透析记录、超滤体重、化验趋势和门诊汇总放在一处";
+      $("ctaDesc").textContent = "肾宝宝（Renavela）专为肾友设计：本地隐私存储，轻松记录日常指标与化验单变化，复诊时直接展示给医护团队。";
+      $("ctaBtn").textContent = "了解肾宝宝 App →";
+      $("ctaBtn").href = "/shenbaobao/";
+      $("appLink").href = "/shenbaobao/";
+      $("printHeader").textContent = "肾宝宝 Renavela · 血透 Kt/V 与 URR 门诊参考记录单";
+    } else {
+      $("pageTitle").textContent = "Dialysis Kt/V & URR Calculator (Daugirdas 2nd Gen)";
+      $("pageSub").innerHTML = "Calculate single-pool <strong>spKt/V</strong>, estimated equilibrated <strong>eKt/V</strong>, and <strong>URR</strong> (Urea Reduction Ratio) in your browser using the published Daugirdas (1993) formula. Switch cleanly between BUN (mg/dL) and Urea (mmol/L), log sessions locally, export CSV, or print for clinic visits.";
+      $("ctaTitle").textContent = "Track dialysis logs, weight, labs & clinic summaries effortlessly";
+      $("ctaDesc").textContent = "Renavela (肾宝宝) keeps daily ultrafiltration, fluid balance, blood pressure, and lab trends organized on iPhone — private by default, ready to share with your care team at clinic visits.";
+      $("ctaBtn").textContent = "Explore Renavela →";
+      $("ctaBtn").href = "/en/shenbaobao/";
+      $("appLink").href = "/en/shenbaobao/";
+      $("printHeader").textContent = "Renavela · Dialysis Kt/V & URR Clinic Summary";
+    }
+    updateUnitLabels();
+    compute();
+  }
+
+  function updateUnitLabels() {
+    if (unit === "bun") {
+      $("lblPre").textContent = lang === "zh" ? "透前 BUN (mg/dL)" : "Pre-Dialysis BUN (mg/dL)";
+      $("lblPost").textContent = lang === "zh" ? "透后 BUN (mg/dL)" : "Post-Dialysis BUN (mg/dL)";
+    } else {
+      $("lblPre").textContent = lang === "zh" ? "透前尿素 Urea (mmol/L)" : "Pre-Dialysis Urea (mmol/L)";
+      $("lblPost").textContent = lang === "zh" ? "透后尿素 Urea (mmol/L)" : "Post-Dialysis Urea (mmol/L)";
+    }
+  }
+
+  function setError(msg) {
+    const b = $("errBanner");
+    if (!msg) { b.style.display = "none"; b.textContent = ""; return; }
+    b.style.display = "block";
+    b.textContent = msg;
+  }
+
+  function compute() {
+    const pre = parseFloat(preEl.value);
+    const post = parseFloat(postEl.value);
+    const t = parseFloat(tEl.value);
+    const uf = parseFloat(ufEl.value);
+    const w = parseFloat(wEl.value);
+
+    if (unit === "bun") {
+      $("hintPre").textContent = Number.isFinite(pre) && pre > 0 ? `≈ ${(pre / FACTOR).toFixed(1)} mmol/L Urea` : "";
+      $("hintPost").textContent = Number.isFinite(post) && post > 0 ? `≈ ${(post / FACTOR).toFixed(1)} mmol/L Urea` : "";
+    } else {
+      $("hintPre").textContent = Number.isFinite(pre) && pre > 0 ? `≈ ${(pre * FACTOR).toFixed(1)} mg/dL BUN` : "";
+      $("hintPost").textContent = Number.isFinite(post) && post > 0 ? `≈ ${(post * FACTOR).toFixed(1)} mg/dL BUN` : "";
+    }
+
+    if (![pre, post, t, uf, w].every(Number.isFinite) || pre <= 0 || post <= 0 || t <= 0 || w <= 0 || uf < 0) {
+      setError(lang === "zh" ? "请输入有效的正数化验值、时长与体重。" : "Please enter valid positive numbers for labs, duration, and weight.");
+      return null;
+    }
+    const R = post / pre;
+    const inner = R - 0.008 * t;
+    if (R >= 1 || inner <= 0) {
+      setError(lang === "zh" ? "透后值需低于透前值，且 R − 0.008×t 必须大于 0。" : "Post-dialysis value must be lower than pre-dialysis, and R − 0.008×t must stay above 0.");
+      return null;
+    }
+    setError("");
+
+    const urr = (1 - R) * 100;
+    const spKtv = -Math.log(inner) + (4 - 3.5 * R) * (uf / w);
+    const eKtv = Math.max(0, spKtv - 0.6 * (spKtv / t) + 0.03);
+
+    $("outSp").textContent = spKtv.toFixed(2);
+    $("outUrr").textContent = urr.toFixed(1) + "%";
+    $("outEkt").textContent = eKtv.toFixed(2);
+    $("outR").textContent = R.toFixed(3);
+    $("outUfw").textContent = `UF / W: ${(uf / w * 100).toFixed(2)}% (${uf.toFixed(1)} / ${w.toFixed(1)} kg)`;
+
+    const spCard = $("cardSp"), urrCard = $("cardUrr");
+    spCard.className = "kpi " + (spKtv >= 1.2 ? "status-ok" : spKtv >= 1.0 ? "status-warn" : "status-low");
+    urrCard.className = "kpi " + (urr >= 65 ? "status-ok" : urr >= 60 ? "status-warn" : "status-low");
+
+    $("subSp").textContent = spKtv >= 1.4
+      ? (lang === "zh" ? "达到 1.4 推荐处方目标" : "Meets 1.4 target dose")
+      : spKtv >= 1.2
+        ? (lang === "zh" ? "达到 ≥1.2 基础达标线" : "Meets ≥1.2 KDOQI target")
+        : (lang === "zh" ? "低于 1.2 参考线" : "Below 1.2 reference target");
+
+    $("subUrr").textContent = urr >= 65
+      ? (lang === "zh" ? "达到 ≥65% 参考目标" : "Meets ≥65% target")
+      : (lang === "zh" ? "低于 65% 参考线" : "Below 65% target");
+
+    const pct = Math.min(100, Math.max(0, (spKtv / 2.0) * 100));
+    $("spBar").style.width = pct.toFixed(1) + "%";
+    $("spBar").style.background = spKtv >= 1.2 ? "#0D9488" : spKtv >= 1.0 ? "#D97706" : "#DC2626";
+    $("barStatus").textContent = `${spKtv.toFixed(2)} (${pct.toFixed(0)}% of 2.0 scale)`;
+
+    return { date: dateEl.value, unit, pre, post, t, uf, w, R, urr, spKtv, eKtv };
+  }
+
+  function loadLog() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveLog(rows) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+  }
+  function renderLog() {
+    const rows = loadLog();
+    const tbody = $("logBody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);text-align:center">${lang === "zh" ? "暂无记录，点击「保存到记录」开始累计。" : "No saved sessions yet. Click “Save to Log” to store locally."}</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map((r, i) => `
+      <tr>
+        <td>${r.date}</td>
+        <td>${r.unit === "urea" ? "mmol/L" : "mg/dL"}</td>
+        <td>${r.pre} / ${r.post}</td>
+        <td>${r.t.toFixed(2)}</td>
+        <td>${r.uf.toFixed(1)} / ${r.w.toFixed(1)}</td>
+        <td>${r.urr.toFixed(1)}%</td>
+        <td><strong>${r.spKtv.toFixed(2)}</strong></td>
+        <td>${r.eKtv.toFixed(2)}</td>
+        <td class="no-print"><button type="button" class="btn btn-sm btn-danger" data-del="${i}">×</button></td>
+      </tr>`).join("");
+    tbody.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const list = loadLog();
+        list.splice(parseInt(btn.getAttribute("data-del"), 10), 1);
+        saveLog(list);
+        renderLog();
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    lang = b.getAttribute("data-lang");
+    document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("active", x === b));
+    applyLang();
+    renderLog();
+  }));
+
+  document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => {
+    const next = b.getAttribute("data-unit");
+    if (next === unit) return;
+    const pre = parseFloat(preEl.value), post = parseFloat(postEl.value);
+    if (Number.isFinite(pre)) preEl.value = (next === "urea" ? pre / FACTOR : pre * FACTOR).toFixed(1);
+    if (Number.isFinite(post)) postEl.value = (next === "urea" ? post / FACTOR : post * FACTOR).toFixed(1);
+    unit = next;
+    document.querySelectorAll("[data-unit]").forEach(x => x.classList.toggle("active", x === b));
+    updateUnitLabels();
+    compute();
+  }));
+
+  [preEl, postEl, tEl, ufEl, wEl, dateEl].forEach(el => el.addEventListener("input", compute));
+
+  $("btnSample").addEventListener("click", () => {
+    if (unit === "bun") { preEl.value = "72.0"; postEl.value = "21.0"; }
+    else { preEl.value = "25.7"; postEl.value = "7.5"; }
+    tEl.value = "4.0"; ufEl.value = "2.5"; wEl.value = "66.0";
+    compute();
+  });
+
+  $("btnReset").addEventListener("click", () => {
+    if (unit === "bun") { preEl.value = "68"; postEl.value = "20"; }
+    else { preEl.value = "24.3"; postEl.value = "7.1"; }
+    tEl.value = "4.0"; ufEl.value = "2.4"; wEl.value = "65.0";
+    compute();
+  });
+
+  $("btnSave").addEventListener("click", () => {
+    const res = compute();
+    if (!res) return;
+    const list = loadLog();
+    list.unshift(res);
+    saveLog(list.slice(0, 120));
+    renderLog();
+  });
+
+  $("btnClearLog").addEventListener("click", () => {
+    saveLog([]);
+    renderLog();
+  });
+
+  $("btnCsv").addEventListener("click", () => {
+    const rows = loadLog();
+    const cur = compute();
+    const data = rows.length ? rows : (cur ? [cur] : []);
+    if (!data.length) return;
+    const header = "date,unit,pre,post,duration_h,uf_L,post_weight_kg,R,URR_pct,spKtV,eKtV\n";
+    const body = data.map(r => [r.date, r.unit === "urea" ? "mmol/L" : "mg/dL", r.pre, r.post, r.t, r.uf, r.w, r.R.toFixed(4), r.urr.toFixed(2), r.spKtv.toFixed(3), r.eKtv.toFixed(3)].join(",")).join("\n");
+    const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "renavela-ktv-urr-log.csv";
+    a.click();
+  });
+
+  $("btnPrint").addEventListener("click", () => window.print());
+
+  // Auto-detect browser language once
+  if ((navigator.language || "").toLowerCase().startsWith("zh")) {
+    lang = "zh";
+    document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("active", x.getAttribute("data-lang") === "zh"));
+  }
+  applyLang();
+  renderLog();
+})();
+</script>
+</body>
+</html>
