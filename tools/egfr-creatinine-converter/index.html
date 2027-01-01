@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F8FC">
+<title>血肌酐 µmol/L 换算 mg/dL 与 CKD-EPI 2021 eGFR 计算器（免费免登录）— 肾宝保 · Moretea Lab</title>
+<meta name="description" content="免费在线血肌酐 µmol/L 与 mg/dL 双向换算及 CKD-EPI 2021 eGFR 肾小球滤过率计算器。全中文界面，免登录无广告不收集定位，附尿素氮/尿酸/血磷/血钙单位互转与本机化验趋势记录。">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/egfr-creatinine-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="肾宝保 · Moretea Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="血肌酐 µmol/L ↔ mg/dL 换算 & CKD-EPI 2021 eGFR 计算器">
+<meta property="og:description" content="全中文界面、免费免登录、无广告不追踪。支持血肌酐与常用肾功能化验单单位互转、CKD-EPI 2021 eGFR 估算与本机趋势留档打印。">
+<meta property="og:url" content="https://moretea-lab.tech/tools/egfr-creatinine-converter/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-shenbaobao-zh.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"血肌酐单位换算与 CKD-EPI 2021 eGFR 计算器","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"url":"https://moretea-lab.tech/tools/egfr-creatinine-converter/","description":"全中文、免登录、无广告的血肌酐 µmol/L ↔ mg/dL 双向换算、CKD-EPI 2021 eGFR 估算与本机化验趋势记录工具。","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"肾宝保","item":"https://moretea-lab.tech/shenbaobao/"},{"@type":"ListItem","position":3,"name":"血肌酐换算与 eGFR 计算器","item":"https://moretea-lab.tech/tools/egfr-creatinine-converter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"血肌酐 µmol/L 怎么换算成 mg/dL？","acceptedAnswer":{"@type":"Answer","text":"换算系数为 88.4：µmol/L 除以 88.4 等于 mg/dL；mg/dL 乘以 88.4 等于 µmol/L。例如 88.4 µmol/L 约等于 1.00 mg/dL，133 µmol/L 约等于 1.50 mg/dL。"}},{"@type":"Question","name":"为什么跨医院或海外复诊时化验单单位不一样？","acceptedAnswer":{"@type":"Answer","text":"中国内地医院大多采用国际单位制（SI，血肌酐为 µmol/L、血磷与血钙为 mmol/L），而美国、日本及部分港澳台或国际体检机构常采用传统单位（mg/dL）。记录长期趋势时统一换算为同一单位更容易直接对比。"}},{"@type":"Question","name":"本工具使用哪个 eGFR 计算公式？数据会上传吗？","acceptedAnswer":{"@type":"Answer","text":"采用临床常用的 CKD-EPI 2021（无种族因子）肌酐公式，仅需输入血肌酐、年龄和性别即可在本地浏览器实时计算。全程无需登录、不含广告或定位追踪，历史记录仅保存在当前设备的浏览器本地存储中。"}}]}</script>
+<style>
+:root{--bg:#F6F8FC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#0D9488;--accent-soft:#CCFBF1;--g1:#047857;--g2:#0D9488;--g3a:#B45309;--g3b:#C2410C;--g4:#B91C1C;--g5:#991B1B;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.brand img{border-radius:7px}
+.nav{display:flex;gap:16px;font-size:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#F8FAFC}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#0F766E}
+main{padding:24px 0 56px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.25}
+.hero p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{background:var(--accent-soft);color:#115E59;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:18px;line-height:1.3}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.field input,.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:15px;color:var(--ink);background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,148,136,.12)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#F8FAFC;width:100%}
+.seg button{flex:1;border:none;background:transparent;padding:9px 10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.active{background:var(--accent);color:#fff}
+.result-panel{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:center}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:28px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.stage-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#E2E8F0;color:var(--ink)}
+.stage-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:14px}
+.stage-seg{text-align:center;font-size:11px;padding:6px 4px;border-radius:8px;background:#F1F5F9;color:#64748B;border:1px solid transparent;font-weight:600}
+.stage-seg.active{border-color:currentColor;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}
+.toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.conv-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FAFCFF}
+.conv-box .title{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;color:var(--ink)}
+.conv-box .factor{font-size:11px;color:var(--muted);font-weight:500}
+.conv-row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.conv-row input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums;background:#fff}
+.conv-row span{font-size:12px;color:var(--muted);font-weight:600}
+.conv-units{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:#F8FAFC;font-weight:600;color:#334155;font-size:13px}
+.del-btn{border:none;background:transparent;color:#94A3B8;cursor:pointer;font-size:16px;padding:2px 6px}
+.del-btn:hover{color:#B91C1C}
+.faq-list{display:grid;gap:12px}
+.faq-item{border-top:1px solid var(--line);padding-top:12px}
+.faq-item:first-child{border-top:none;padding-top:0}
+.faq-item h3{margin:0 0 4px;font-size:15px}
+.faq-item p{margin:0;font-size:14px;color:var(--muted)}
+.footer-note{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.print-only{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff;color:#000}
+  header.topbar,.no-print{display:none!important}
+  .print-only{display:block}
+  main{padding:0}
+  .wrap{max-width:none;padding:0}
+  .card{border:1px solid #cbd5e1;padding:12px;margin:0 0 12px;break-inside:avoid}
+  th{background:#f1f5f9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/shenbaobao/">
+      <img src="/assets/products/shenbaobao/icon.webp" width="28" height="28" alt="肾宝保">
+      <span>肾宝保 · 免费化验换算工具</span>
+    </a>
+    <nav class="nav" aria-label="导航">
+      <a href="/tools/pd-clinic-log/">腹透超滤记录表</a>
+      <a href="/guides/dialysis-fluid-balance-tracking/">腹透记录指南</a>
+      <a href="/shenbaobao/">了解肾宝保 App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero no-print">
+    <h1>血肌酐 µmol/L ↔ mg/dL 换算与 CKD-EPI 2021 eGFR 计算器</h1>
+    <p>全中文界面，打开即算。输入化验单上的血肌酐（支持 µmol/L 与 mg/dL 一键互转）、年龄和性别，立即得出 CKD-EPI 2021 估算肾小球滤过率（eGFR）并可在本地保存历次复查趋势。</p>
+    <div class="badges">
+      <span class="badge">全中文界面</span>
+      <span class="badge">µmol/L ↔ mg/dL 即时互转</span>
+      <span class="badge">免登录 · 零广告 · 不收集定位</span>
+      <span class="badge">数据仅存本机浏览器</span>
+    </div>
+  </section>
+
+  <div class="print-only" style="margin-bottom:10px;border-bottom:1.5px solid #0f172a;padding-bottom:6px">
+    <div style="font-size:18px;font-weight:700">肾功能血肌酐与 eGFR（CKD-EPI 2021）复查记录单</div>
+    <div style="font-size:12px;color:#475569">换算标准：血肌酐 1 mg/dL = 88.4 µmol/L ｜ 公式：CKD-EPI 2021 无种族因子肌酐公式</div>
+  </div>
+
+  <section class="card">
+    <h2>1. 血肌酐换算 &amp; eGFR 估算（CKD-EPI 2021）</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="scrVal">血肌酐数值 (Scr)</label>
+        <input id="scrVal" type="number" step="0.01" min="0" value="98" placeholder="如 98 或 1.11">
+      </div>
+      <div class="field">
+        <label>血肌酐单位</label>
+        <div class="seg" role="group" aria-label="血肌酐单位切换">
+          <button type="button" id="unitUmol" class="active" onclick="setUnit('umol')">µmol/L（内地常用）</button>
+          <button type="button" id="unitMg" onclick="setUnit('mg')">mg/dL（海外常用）</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ageVal">年龄（岁）</label>
+        <input id="ageVal" type="number" step="1" min="18" max="120" value="48" placeholder="18–120">
+      </div>
+      <div class="field">
+        <label>性别</label>
+        <div class="seg" role="group" aria-label="性别选择">
+          <button type="button" id="sexMale" class="active" onclick="setSex('male')">男</button>
+          <button type="button" id="sexFemale" onclick="setSex('female')">女</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <div class="kpi">
+        <div class="label">估算肾小球滤过率 (eGFR)</div>
+        <div class="val" id="egfrOut">—</div>
+        <div class="sub">mL/min/1.73m²（CKD-EPI 2021）</div>
+      </div>
+      <div class="kpi">
+        <div class="label">双向单位对照</div>
+        <div class="val" style="font-size:20px" id="scrPair">—</div>
+        <div class="sub">1 mg/dL = 88.4 µmol/L</div>
+      </div>
+      <div class="kpi">
+        <div class="label">KDIGO 分期参考区间</div>
+        <div style="margin-top:6px"><span class="stage-pill" id="stageBadge">—</span></div>
+        <div class="sub" id="stageDesc">请输入血肌酐与年龄</div>
+      </div>
+    </div>
+
+    <div class="stage-bar" aria-label="KDIGO G1至G5分期条">
+      <div class="stage-seg" data-stage="G1">G1<br>&ge;90</div>
+      <div class="stage-seg" data-stage="G2">G2<br>60–89</div>
+      <div class="stage-seg" data-stage="G3a">G3a<br>45–59</div>
+      <div class="stage-seg" data-stage="G3b">G3b<br>30–44</div>
+      <div class="stage-seg" data-stage="G4">G4<br>15–29</div>
+      <div class="stage-seg" data-stage="G5">G5<br>&lt;15</div>
+    </div>
+
+    <div class="toolbar no-print">
+      <div class="toolbar-group">
+        <input id="logDate" type="date" aria-label="复查日期" style="padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px">
+        <input id="logNote" type="text" placeholder="选填备注（如：空腹复查 / 某医院）" style="padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;min-width:200px">
+        <button class="btn btn-primary" type="button" onclick="saveLog()">保存到本机趋势表</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn" type="button" onclick="copySummary()">复制结果摘要</button>
+        <button class="btn" type="button" onclick="window.print()">打印 A4 复诊单</button>
+      </div>
+    </div>
+    <div id="copyTip" class="no-print" style="font-size:12px;color:#047857;margin-top:6px;min-height:18px"></div>
+  </section>
+
+  <section class="card no-print">
+    <h2>2. 常用肾内科化验单单位双向互转（跨医院 / 海外复诊对照）</h2>
+    <div class="conv-grid">
+      <div class="conv-box">
+        <div class="title"><span>血肌酐 (Scr)</span><span class="factor">× 88.4</span></div>
+        <div class="conv-row">
+          <input id="c_scr_si" type="number" step="0.1" placeholder="µmol/L" oninput="convPair('scr','si')">
+          <span>↔</span>
+          <input id="c_scr_us" type="number" step="0.01" placeholder="mg/dL" oninput="convPair('scr','us')">
+        </div>
+        <div class="conv-units"><span>µmol/L</span><span>mg/dL</span></div>
+      </div>
+      <div class="conv-box">
+        <div class="title"><span>尿素氮 (BUN)</span><span class="factor">× 2.801</span></div>
+        <div class="conv-row">
+          <input id="c_bun_si" type="number" step="0.01" placeholder="mmol/L" oninput="convPair('bun','si')">
+          <span>↔</span>
+          <input id="c_bun_us" type="number" step="0.1" placeholder="mg/dL" oninput="convPair('bun','us')">
+        </div>
+        <div class="conv-units"><span>mmol/L</span><span>mg/dL</span></div>
+      </div>
+      <div class="conv-box">
+        <div class="title"><span>尿酸 (UA)</span><span class="factor">× 59.48</span></div>
+        <div class="conv-row">
+          <input id="c_ua_si" type="number" step="1" placeholder="µmol/L" oninput="convPair('ua','si')">
+          <span>↔</span>
+          <input id="c_ua_us" type="number" step="0.1" placeholder="mg/dL" oninput="convPair('ua','us')">
+        </div>
+        <div class="conv-units"><span>µmol/L</span><span>mg/dL</span></div>
+      </div>
+      <div class="conv-box">
+        <div class="title"><span>血磷 (P)</span><span class="factor">× 3.097</span></div>
+        <div class="conv-row">
+          <input id="c_p_si" type="number" step="0.01" placeholder="mmol/L" oninput="convPair('p','si')">
+          <span>↔</span>
+          <input id="c_p_us" type="number" step="0.1" placeholder="mg/dL" oninput="convPair('p','us')">
+        </div>
+        <div class="conv-units"><span>mmol/L</span><span>mg/dL</span></div>
+      </div>
+      <div class="conv-box">
+        <div class="title"><span>血钙 (Ca)</span><span class="factor">× 4.008</span></div>
+        <div class="conv-row">
+          <input id="c_ca_si" type="number" step="0.01" placeholder="mmol/L" oninput="convPair('ca','si')">
+          <span>↔</span>
+          <input id="c_ca_us" type="number" step="0.1" placeholder="mg/dL" oninput="convPair('ca','us')">
+        </div>
+        <div class="conv-units"><span>mmol/L</span><span>mg/dL</span></div>
+      </div>
+      <div class="conv-box">
+        <div class="title"><span>尿素 (Urea)</span><span class="factor">× 6.006</span></div>
+        <div class="conv-row">
+          <input id="c_urea_si" type="number" step="0.01" placeholder="mmol/L" oninput="convPair('urea','si')">
+          <span>↔</span>
+          <input id="c_urea_us" type="number" step="0.1" placeholder="mg/dL" oninput="convPair('urea','us')">
+        </div>
+        <div class="conv-units"><span>mmol/L</span><span>mg/dL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">3. 本机复查趋势记录（仅存于当前浏览器）</h2>
+      <button class="btn no-print" type="button" onclick="clearLogs()" style="font-size:12px;padding:5px 10px">清空本机记录</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>复查日期</th>
+            <th>血肌酐 (µmol/L)</th>
+            <th>血肌酐 (mg/dL)</th>
+            <th>eGFR (mL/min/1.73m²)</th>
+            <th>区间</th>
+            <th>备注</th>
+            <th class="no-print">删</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <h2>常见问题</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>血肌酐 µmol/L 怎么换算成 mg/dL？</h3>
+        <p>换算系数为 88.4：<strong>mg/dL = µmol/L ÷ 88.4</strong>，反向 <strong>µmol/L = mg/dL × 88.4</strong>。例如 88.4 µmol/L = 1.00 mg/dL，133 µmol/L ≈ 1.50 mg/dL。</p>
+      </div>
+      <div class="faq-item">
+        <h3>为什么跨医院或海外看诊时化验单单位不一致？</h3>
+        <p>中国内地医院普遍使用国际单位制（µmol/L、mmol/L），美国、日本及部分海外检验机构常用传统单位（mg/dL）。长期对比趋势时，先把不同化验单换算到同一单位更直观。</p>
+      </div>
+      <div class="faq-item">
+        <h3>这里用的是什么 eGFR 公式？会收集个人信息吗？</h3>
+        <p>使用 CKD-EPI 2021 无种族因子肌酐公式，所有换算和记录都在你的浏览器本地运行，不注册账号、不插广告、不读取位置或设备 ID。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <div class="footer-note">
+      <div>
+        <strong>想在 iPhone 上长期追踪化验趋势并带去门诊？</strong><br>
+        可以试试 <a href="/shenbaobao/">肾宝保</a>：原生中文界面，支持血肌酐/血钾/血磷/尿酸等指标记录与 µmol/L ↔ mg/dL 一键单位切换、腹透超滤汇总与复诊 PDF 导出，同样免登录、无广告、数据存本机。
+      </div>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">App Store 查看肾宝保</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const LOG_KEY = 'moretea_egfr_lab_log_v1';
+let unit = 'umol';
+let sex = 'male';
+let logs = [];
+
+const CONV = {
+  scr:  { dir: 'usToSi', k: 88.4,  siDec: 1, usDec: 2 },
+  bun:  { dir: 'siToUs', k: 2.801, siDec: 2, usDec: 1 },
+  ua:   { dir: 'usToSi', k: 59.48, siDec: 0, usDec: 1 },
+  p:    { dir: 'siToUs', k: 3.097, siDec: 2, usDec: 2 },
+  ca:   { dir: 'siToUs', k: 4.008, siDec: 2, usDec: 2 },
+  urea: { dir: 'siToUs', k: 6.006, siDec: 2, usDec: 1 }
+};
+
+function convPair(key, from){
+  const cfg = CONV[key];
+  const siEl = document.getElementById(`c_${key}_si`);
+  const usEl = document.getElementById(`c_${key}_us`);
+  const val = parseFloat(from === 'si' ? siEl.value : usEl.value);
+  if(isNaN(val) || val < 0){
+    if(from === 'si') usEl.value = ''; else siEl.value = '';
+    return;
+  }
+  if(cfg.dir === 'usToSi'){
+    if(from === 'si') usEl.value = (val / cfg.k).toFixed(cfg.usDec);
+    else siEl.value = (val * cfg.k).toFixed(cfg.siDec);
+  } else {
+    if(from === 'si') usEl.value = (val * cfg.k).toFixed(cfg.usDec);
+    else siEl.value = (val / cfg.k).toFixed(cfg.siDec);
+  }
+}
+
+function setUnit(next){
+  if(unit === next) return;
+  const el = document.getElementById('scrVal');
+  const cur = parseFloat(el.value);
+  if(!isNaN(cur) && cur > 0){
+    el.value = next === 'mg' ? (cur / 88.4).toFixed(2) : (cur * 88.4).toFixed(1);
+  }
+  unit = next;
+  document.getElementById('unitUmol').classList.toggle('active', unit === 'umol');
+  document.getElementById('unitMg').classList.toggle('active', unit === 'mg');
+  calc();
+}
+
+function setSex(next){
+  sex = next;
+  document.getElementById('sexMale').classList.toggle('active', sex === 'male');
+  document.getElementById('sexFemale').classList.toggle('active', sex === 'female');
+  calc();
+}
+
+function ckdEpi2021(scrMgDl, age, isFemale){
+  const kappa = isFemale ? 0.7 : 0.9;
+  const alpha = isFemale ? -0.241 : -0.302;
+  const ratio = scrMgDl / kappa;
+  const minPart = Math.pow(Math.min(ratio, 1), alpha);
+  const maxPart = Math.pow(Math.max(ratio, 1), -1.200);
+  const agePart = Math.pow(0.9938, age);
+  const sexPart = isFemale ? 1.012 : 1.0;
+  return 142 * minPart * maxPart * agePart * sexPart;
+}
+
+function getStage(egfr){
+  if(egfr >= 90) return { code:'G1', label:'G1（≥90）', desc:'肾小球滤过率正常或偏高区间', color:'#047857', bg:'#D1FAE5' };
+  if(egfr >= 60) return { code:'G2', label:'G2（60–89）', desc:'轻度下降区间', color:'#0F766E', bg:'#CCFBF1' };
+  if(egfr >= 45) return { code:'G3a', label:'G3a（45–59）', desc:'轻中度下降区间', color:'#B45309', bg:'#FEF3C7' };
+  if(egfr >= 30) return { code:'G3b', label:'G3b（30–44）', desc:'中重度下降区间', color:'#C2410C', bg:'#FFEDD5' };
+  if(egfr >= 15) return { code:'G4', label:'G4（15–29）', desc:'重度下降区间', color:'#B91C1C', bg:'#FEE2E2' };
+  return { code:'G5', label:'G5（<15）', desc:'肾衰竭区间', color:'#991B1B', bg:'#FECACA' };
+}
+
+function calc(){
+  const rawScr = parseFloat(document.getElementById('scrVal').value);
+  const age = parseFloat(document.getElementById('ageVal').value);
+  const egfrOut = document.getElementById('egfrOut');
+  const scrPair = document.getElementById('scrPair');
+  const badge = document.getElementById('stageBadge');
+  const desc = document.getElementById('stageDesc');
+  document.querySelectorAll('.stage-seg').forEach(s => { s.classList.remove('active'); s.style.color = ''; });
+
+  if(isNaN(rawScr) || rawScr <= 0 || isNaN(age) || age < 18 || age > 120){
+    egfrOut.textContent = '—';
+    scrPair.textContent = '—';
+    badge.textContent = '待输入';
+    badge.style.background = '#E2E8F0';
+    badge.style.color = '#334155';
+    desc.textContent = '请输入有效血肌酐与 18–120 岁年龄';
+    return null;
+  }
+  const scrMg = unit === 'mg' ? rawScr : rawScr / 88.4;
+  const scrUmol = unit === 'umol' ? rawScr : rawScr * 88.4;
+  const egfr = ckdEpi2021(scrMg, age, sex === 'female');
+  const st = getStage(egfr);
+
+  egfrOut.textContent = egfr.toFixed(1);
+  egfrOut.style.color = st.color;
+  scrPair.textContent = `${scrUmol.toFixed(1)} µmol/L = ${scrMg.toFixed(2)} mg/dL`;
+  badge.textContent = st.label;
+  badge.style.background = st.bg;
+  badge.style.color = st.color;
+  desc.textContent = st.desc;
+
+  const seg = document.querySelector(`.stage-seg[data-stage="${st.code}"]`);
+  if(seg){ seg.classList.add('active'); seg.style.color = st.color; }
+
+  document.getElementById('c_scr_si').value = scrUmol.toFixed(1);
+  document.getElementById('c_scr_us').value = scrMg.toFixed(2);
+  return { scrUmol, scrMg, egfr, stage: st.code, age, sex };
+}
+
+function renderLogs(){
+  const tb = document.getElementById('logBody');
+  if(!logs.length){
+    tb.innerHTML = '<tr><td colspan="7" style="color:#64748B;padding:18px">尚无本机记录。输入化验单数值后点击“保存到本机趋势表”即可留档对比。</td></tr>';
+    return;
+  }
+  tb.innerHTML = logs.map((r, i) => `
+    <tr>
+      <td>${esc(r.date)}</td>
+      <td>${Number(r.scrUmol).toFixed(1)}</td>
+      <td>${Number(r.scrMg).toFixed(2)}</td>
+      <td style="font-weight:700">${Number(r.egfr).toFixed(1)}</td>
+      <td>${esc(r.stage)}</td>
+      <td>${esc(r.note || '—')}</td>
+      <td class="no-print"><button class="del-btn" type="button" aria-label="删除" onclick="delLog(${i})">×</button></td>
+    </tr>
+  `).join('');
+}
+
+function esc(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function saveLog(){
+  const res = calc();
+  if(!res) return;
+  const date = document.getElementById('logDate').value || new Date().toISOString().slice(0,10);
+  const note = document.getElementById('logNote').value.trim();
+  logs.unshift({ date, scrUmol: res.scrUmol, scrMg: res.scrMg, egfr: res.egfr, stage: res.stage, note });
+  logs = logs.slice(0, 60);
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }catch(e){}
+  document.getElementById('logNote').value = '';
+  renderLogs();
+  flashTip('已保存到本机浏览器趋势表');
+}
+
+function delLog(idx){
+  logs.splice(idx, 1);
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(logs)); }catch(e){}
+  renderLogs();
+}
+
+function clearLogs(){
+  if(!logs.length) return;
+  logs = [];
+  try{ localStorage.removeItem(LOG_KEY); }catch(e){}
+  renderLogs();
+  flashTip('已清空本机趋势记录');
+}
+
+function copySummary(){
+  const res = calc();
+  if(!res) return;
+  const date = document.getElementById('logDate').value || new Date().toISOString().slice(0,10);
+  const text = `复查日期：${date}｜血肌酐：${res.scrUmol.toFixed(1)} µmol/L（${res.scrMg.toFixed(2)} mg/dL）｜eGFR (CKD-EPI 2021)：${res.egfr.toFixed(1)} mL/min/1.73m²（${res.stage}）`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => flashTip('已复制结果摘要，可直接粘贴到复诊备忘或发给家人'));
+  } else {
+    flashTip(text);
+  }
+}
+
+function flashTip(msg){
+  const el = document.getElementById('copyTip');
+  el.textContent = msg;
+  setTimeout(() => { if(el.textContent === msg) el.textContent = ''; }, 3200);
+}
+
+(function init(){
+  document.getElementById('logDate').value = new Date().toISOString().slice(0,10);
+  try{
+    const raw = localStorage.getItem(LOG_KEY);
+    if(raw) logs = JSON.parse(raw) || [];
+  }catch(e){}
+  document.getElementById('scrVal').addEventListener('input', calc);
+  document.getElementById('ageVal').addEventListener('input', calc);
+  renderLogs();
+  calc();
+})();
+</script>
+</body>
+</html>
