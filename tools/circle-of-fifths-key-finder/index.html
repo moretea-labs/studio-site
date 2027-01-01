@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F8FA">
+<title>Interactive Circle of Fifths &amp; Key Signature Finder (With Chord Audio) — TempoVela · Moretea Lab</title>
+<meta name="description" content="Free interactive Circle of Fifths and key signature finder. Click any major or minor key to see sharps/flats, relative minor, parallel minor, diatonic I–vii° chords, and common progressions with instant Web Audio playback. 100% browser-local, zero ads.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/circle-of-fifths-key-finder/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempoVela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Interactive Circle of Fifths &amp; Key Signature Finder — 100% Local">
+<meta property="og:description" content="Explore all 12 major and natural minor keys, sharps/flats, diatonic chords, and common progressions with browser-local Web Audio playback.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/circle-of-fifths-key-finder/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Interactive Circle of Fifths & Key Signature Finder","applicationCategory":"MusicApplication","operatingSystem":"Web","inLanguage":["en","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/circle-of-fifths-key-finder/","description":"Free browser-local interactive Circle of Fifths and key signature finder with diatonic chord charts, scale notes, relative/parallel minors, common progressions, and Web Audio playback.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Circle of Fifths & Key Signature Finder","item":"https://moretea-lab.tech/tools/circle-of-fifths-key-finder/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I read the Circle of Fifths?","acceptedAnswer":{"@type":"Answer","text":"Moving clockwise adds one sharp per step (C -> G -> D -> A -> E -> B -> F#). Moving counter-clockwise adds one flat per step (C -> F -> Bb -> Eb -> Ab -> Db -> Gb). Each outer major key shares its key signature with the inner relative minor key directly underneath it."}},{"@type":"Question","name":"How do I find chords that sound good together in a key?","acceptedAnswer":{"@type":"Answer","text":"Select any major key on the wheel. Its closest neighbors—one step counter-clockwise (IV) and one step clockwise (V)—plus the inner relative minors (ii, iii, vi) form the core diatonic chords used in most pop, classical, jazz, and folk progressions."}},{"@type":"Question","name":"Does this Circle of Fifths work offline without ads or logins?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculation, SVG diagram, and Web Audio chord/scale sound runs 100% locally in your browser with no account, no tracking cookies, and no ads."}}]}</script>
+<style>
+:root{--bg:#F7F8FA;--surface:#FFFFFF;--ink:#15181C;--muted:#5B6470;--border:#E4E8EE;--accent:#1D6F57;--accent-soft:#E7F3EE;--accent-b:#2A6496;--radius:18px;--shadow:0 8px 30px rgba(21,24,28,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.lang-btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.hero{padding:34px 0 18px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,3.8vw,38px);line-height:1.15;letter-spacing:-.025em}
+.hero p{margin:0;color:var(--muted);max-width:780px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin:18px 0;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 12px;font-size:18px;letter-spacing:-.01em}
+.wheel-wrap{display:flex;justify-content:center;align-items:center;padding:6px 0}
+svg#cofWheel{width:100%;max-width:440px;height:auto;user-select:none}
+.wedge{cursor:pointer;transition:opacity .12s ease}
+.wedge:hover{opacity:.88}
+.wedge-label{pointer-events:none;font-family:inherit;text-anchor:middle;dominant-baseline:central}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media (max-width:480px){.kpi-row{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.kpi .label{font-size:11.5px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.scale-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.note-pill{padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-weight:700;font-size:14px;cursor:pointer}
+.note-pill:hover{border-color:var(--accent);color:var(--accent)}
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px;margin:10px 0}
+.chord-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border:1px solid var(--border);border-radius:12px;background:var(--bg);cursor:pointer;color:var(--ink)}
+.chord-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chord-btn .rom{font-size:11.5px;font-weight:700;color:var(--muted)}
+.chord-btn .nm{font-size:16px;font-weight:800}
+.chord-btn .fn{font-size:11px;color:var(--muted)}
+.prog-list{display:grid;gap:8px;margin-top:10px}
+.prog-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;text-align:left;color:var(--ink);font-size:13.5px}
+.prog-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.prog-chords{font-weight:800;color:var(--accent)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:9px 15px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cta-card{margin:22px 0;padding:24px;border-radius:var(--radius);background:linear-gradient(135deg,#133329 0%,#1D6F57 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cta-card h3{margin:0 0 4px;font-size:20px}
+.cta-card p{margin:0;opacity:.92;font-size:14.5px;max-width:600px}
+.cta-btn{background:#fff;color:#133329;padding:11px 20px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.cta-btn:hover{text-decoration:none;opacity:.95}
+.faq details{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:14.5px}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/en/">moretea<span>.</span>lab</a>
+    <nav class="nav">
+      <a href="/tools/" data-i18n="nav_tools">Tools</a>
+      <a href="/en/tempovela/" data-i18n="nav_app">TempoVela App</a>
+      <a href="/tools/ad-free-metronome/" data-i18n="nav_metro">Metronome</a>
+      <a href="/tools/chromatic-tuner-pitch-pipe/" data-i18n="nav_tuner">Tuner &amp; Drone</a>
+      <a href="/tools/tempo-ramp-speed-trainer/" data-i18n="nav_ramp">Tempo Ramp</a>
+      <button class="lang-btn" id="langToggle" type="button">中文</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge" data-i18n="badge">100% Browser-Local · Zero Ads · Web Audio Playback</div>
+    <h1 data-i18n="h1">Interactive Circle of Fifths &amp; Key Signature Finder</h1>
+    <p data-i18n="lead">Click any major key (outer ring) or relative minor key (inner ring) to inspect sharps and flats, scale notes, diatonic I–vii° chords, and classic chord progressions with instant warm Web Audio playback.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2 data-i18n="wheel_title">Click a Key on the Circle of Fifths</h2>
+      <div class="wheel-wrap">
+        <svg id="cofWheel" viewBox="-220 -220 440 440" role="img" aria-label="Interactive Circle of Fifths wheel"></svg>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary" id="playScaleBtn" type="button" data-i18n="play_scale">Play Major Scale</button>
+        <button class="btn" id="playMinorScaleBtn" type="button" data-i18n="play_minor_scale">Play Relative Minor</button>
+        <button class="btn" id="playCadenceBtn" type="button" data-i18n="play_cadence">Play I–IV–V–I</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="selectedKeyTitle">C Major / A Minor</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label" data-i18n="lbl_sig">Key Signature</div><div class="val" id="kpiSig">0 ♯ / ♭</div></div>
+        <div class="kpi"><div class="label" data-i18n="lbl_rel">Relative Minor</div><div class="val" id="kpiRel">Am</div></div>
+        <div class="kpi"><div class="label" data-i18n="lbl_par">Parallel Minor</div><div class="val" id="kpiPar">Cm</div></div>
+      </div>
+      <div class="label" style="font-size:12px;font-weight:700;color:var(--muted)" id="accidentalsDetail">Accidentals: none (all natural notes)</div>
+
+      <h3 style="font-size:14.5px;margin:14px 0 4px" data-i18n="scale_title">Major Scale Notes (click to hear)</h3>
+      <div class="scale-pills" id="scalePills"></div>
+
+      <h3 style="font-size:14.5px;margin:14px 0 4px" data-i18n="chords_title">Diatonic Triads (I – vii°)</h3>
+      <div class="chord-grid" id="chordGrid"></div>
+
+      <h3 style="font-size:14.5px;margin:14px 0 4px" data-i18n="prog_title">Common Progressions (click to play)</h3>
+      <div class="prog-list" id="progList"></div>
+    </section>
+  </div>
+
+  <section class="cta-card">
+    <div>
+      <h3 data-i18n="cta_title">Practice scales &amp; chords cleanly in TempoVela</h3>
+      <p data-i18n="cta_desc">TempoVela pairs an ad-free precision metronome, chromatic tuner with drone tones, and offline PDF/MusicXML score follow on iPhone &amp; iPad. No ads, no popups, no account required.</p>
+    </div>
+    <a class="cta-btn" href="/en/tempovela/" data-i18n="cta_btn">Explore TempoVela →</a>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:19px;margin:0 0 12px" data-i18n="faq_title">Frequently Asked Questions</h2>
+    <details open>
+      <summary data-i18n="faq1_q">How do I read the Circle of Fifths?</summary>
+      <p data-i18n="faq1_a">Moving clockwise adds one sharp per step (C → G → D → A → E → B → F♯). Moving counter-clockwise adds one flat per step (C → F → B♭ → E♭ → A♭ → D♭ → G♭). Each outer major key shares its key signature with the inner relative minor key directly underneath it.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2_q">How do I find chords that sound good together in a key?</summary>
+      <p data-i18n="faq2_a">Select any major key on the wheel. Its closest neighbors—one step counter-clockwise (IV) and one step clockwise (V)—plus the inner relative minors (ii, iii, vi) form the core diatonic chords used in most pop, classical, jazz, and folk progressions.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3_q">Does this Circle of Fifths work offline without ads or logins?</summary>
+      <p data-i18n="faq3_a">Yes. Every calculation, SVG diagram, and Web Audio chord/scale sound runs 100% locally in your browser with no account, no tracking cookies, and no ads.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <span>© 2027 Moretea Lab · TempoVela</span>
+    <span>
+      <a href="/tools/">All Free Tools</a> ·
+      <a href="/tools/ad-free-metronome/">Metronome</a> ·
+      <a href="/tools/chromatic-tuner-pitch-pipe/">Tuner</a> ·
+      <a href="/tools/bpm-tap-tempo-delay-calculator/">BPM &amp; Delay</a> ·
+      <a href="/en/tempovela/">TempoVela</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const KEYS = [
+    {maj:"C",  min:"Am",  sig:"0 ♯ / ♭", acc:"none (all natural notes)", accZh:"无升降号（全自然音）", notes:["C","D","E","F","G","A","B"], semitones:[0,2,4,5,7,9,11], midi:60},
+    {maj:"G",  min:"Em",  sig:"1 ♯",     acc:"F♯", accZh:"F♯", notes:["G","A","B","C","D","E","F♯"], semitones:[7,9,11,0,2,4,6], midi:55},
+    {maj:"D",  min:"Bm",  sig:"2 ♯",     acc:"F♯, C♯", accZh:"F♯, C♯", notes:["D","E","F♯","G","A","B","C♯"], semitones:[2,4,6,7,9,11,1], midi:62},
+    {maj:"A",  min:"F♯m", sig:"3 ♯",     acc:"F♯, C♯, G♯", accZh:"F♯, C♯, G♯", notes:["A","B","C♯","D","E","F♯","G♯"], semitones:[9,11,1,2,4,6,8], midi:57},
+    {maj:"E",  min:"C♯m", sig:"4 ♯",     acc:"F♯, C♯, G♯, D♯", accZh:"F♯, C♯, G♯, D♯", notes:["E","F♯","G♯","A","B","C♯","D♯"], semitones:[4,6,8,9,11,1,3], midi:64},
+    {maj:"B",  min:"G♯m", sig:"5 ♯",     acc:"F♯, C♯, G♯, D♯, A♯", accZh:"F♯, C♯, G♯, D♯, A♯", notes:["B","C♯","D♯","E","F♯","G♯","A♯"], semitones:[11,1,3,4,6,8,10], midi:59},
+    {maj:"G♭", min:"E♭m", sig:"6 ♭",     acc:"B♭, E♭, A♭, D♭, G♭, C♭", accZh:"B♭, E♭, A♭, D♭, G♭, C♭", notes:["G♭","A♭","B♭","C♭","D♭","E♭","F"], semitones:[6,8,10,11,1,3,5], midi:54},
+    {maj:"D♭", min:"B♭m", sig:"5 ♭",     acc:"B♭, E♭, A♭, D♭, G♭", accZh:"B♭, E♭, A♭, D♭, G♭", notes:["D♭","E♭","F","G♭","A♭","B♭","C"], semitones:[1,3,5,6,8,10,0], midi:61},
+    {maj:"A♭", min:"Fm",  sig:"4 ♭",     acc:"B♭, E♭, A♭, D♭", accZh:"B♭, E♭, A♭, D♭", notes:["A♭","B♭","C","D♭","E♭","F","G"], semitones:[8,10,0,1,3,5,7], midi:56},
+    {maj:"E♭", min:"Cm",  sig:"3 ♭",     acc:"B♭, E♭, A♭", accZh:"B♭, E♭, A♭", notes:["E♭","F","G","A♭","B♭","C","D"], semitones:[3,5,7,8,10,0,2], midi:63},
+    {maj:"B♭", min:"Gm",  sig:"2 ♭",     acc:"B♭, E♭", accZh:"B♭, E♭", notes:["B♭","C","D","E♭","F","G","A"], semitones:[10,0,2,3,5,7,9], midi:58},
+    {maj:"F",  min:"Dm",  sig:"1 ♭",     acc:"B♭", accZh:"B♭", notes:["F","G","A","B♭","C","D","E"], semitones:[5,7,9,10,0,2,4], midi:53}
+  ];
+  const ROMANS = ["I","ii","iii","IV","V","vi","vii°"];
+  const QUALS  = ["","m","m","","","m","°"];
+  const FNS_EN = ["Tonic","Supertonic","Mediant","Subdominant","Dominant","Submediant","Leading"];
+  const FNS_ZH = ["主和弦","上主和弦","中和弦","下属和弦","属和弦","下中和弦","导和弦"];
+  const PROGS = [
+    {labelEn:"Pop Anthem", labelZh:"流行经典", deg:[0,4,5,3], rom:"I – V – vi – IV"},
+    {labelEn:"Jazz Turnaround", labelZh:"爵士经典", deg:[1,4,0], rom:"ii – V – I"},
+    {labelEn:"50s Doo-Wop", labelZh:"经典进行", deg:[0,5,3,4], rom:"I – vi – IV – V"},
+    {labelEn:"Royal Road / Canon-like", labelZh:"王道进行", deg:[3,4,2,5], rom:"IV – V – iii – vi"}
+  ];
+
+  let selected = 0;
+  let lang = "en";
+  let audioCtx = null;
+
+  function ctx(){
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function midiToFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function playTone(midi, startOffset, dur, gainPeak){
+    const c = ctx();
+    const now = c.currentTime + (startOffset || 0);
+    const osc = c.createOscillator();
+    const osc2 = c.createOscillator();
+    const g = c.createGain();
+    osc.type = "triangle";
+    osc2.type = "sine";
+    const f = midiToFreq(midi);
+    osc.frequency.setValueAtTime(f, now);
+    osc2.frequency.setValueAtTime(f * 2, now);
+    const g2 = c.createGain();
+    g2.gain.setValueAtTime(0.18, now);
+    osc2.connect(g2); g2.connect(g);
+    osc.connect(g);
+    g.connect(c.destination);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gainPeak || 0.16, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.start(now); osc2.start(now);
+    osc.stop(now + dur + 0.04); osc2.stop(now + dur + 0.04);
+  }
+  function playTriad(degIdx, startOffset, dur){
+    const k = KEYS[selected];
+    const scaleIntervals = [0,2,4,5,7,9,11];
+    const rootMidi = k.midi + scaleIntervals[degIdx];
+    const third = (degIdx === 0 || degIdx === 3 || degIdx === 4) ? 4 : 3;
+    const fifth = (degIdx === 6) ? 6 : 7;
+    [0, third, fifth].forEach(iv => playTone(rootMidi + iv, startOffset, dur, 0.10));
+  }
+
+  function wedgePath(rIn, rOut, a0, a1){
+    const x0 = rOut * Math.cos(a0), y0 = rOut * Math.sin(a0);
+    const x1 = rOut * Math.cos(a1), y1 = rOut * Math.sin(a1);
+    const x2 = rIn  * Math.cos(a1), y2 = rIn  * Math.sin(a1);
+    const x3 = rIn  * Math.cos(a0), y3 = rIn  * Math.sin(a0);
+    return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} L ${x2.toFixed(2)} ${y2.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${x3.toFixed(2)} ${y3.toFixed(2)} Z`;
+  }
+
+  function renderWheel(){
+    const svg = document.getElementById("cofWheel");
+    svg.innerHTML = "";
+    const step = (Math.PI * 2) / 12;
+    const ns = "http://www.w3.org/2000/svg";
+    KEYS.forEach((k, i) => {
+      const a0 = -Math.PI / 2 - step / 2 + i * step;
+      const a1 = a0 + step;
+      const aMid = (a0 + a1) / 2;
+      const isSel = i === selected;
+      const isNeighbor = (i === (selected + 1) % 12 || i === (selected + 11) % 12);
+
+      // Outer major wedge
+      const pMaj = document.createElementNS(ns, "path");
+      pMaj.setAttribute("d", wedgePath(122, 206, a0, a1));
+      pMaj.setAttribute("fill", isSel ? "#1D6F57" : (isNeighbor ? "#E7F3EE" : "#FFFFFF"));
+      pMaj.setAttribute("stroke", "#D7DEE7");
+      pMaj.setAttribute("stroke-width", "1.5");
+      pMaj.setAttribute("class", "wedge");
+      pMaj.addEventListener("click", () => { selected = i; renderAll(); playTriad(0, 0, 0.8); });
+      svg.appendChild(pMaj);
+
+      const tMaj = document.createElementNS(ns, "text");
+      tMaj.setAttribute("x", (166 * Math.cos(aMid)).toFixed(1));
+      tMaj.setAttribute("y", (166 * Math.sin(aMid)).toFixed(1));
+      tMaj.setAttribute("fill", isSel ? "#FFFFFF" : "#15181C");
+      tMaj.setAttribute("font-size", isSel ? "19" : "17");
+      tMaj.setAttribute("font-weight", "800");
+      tMaj.setAttribute("class", "wedge-label");
+      tMaj.textContent = k.maj;
+      svg.appendChild(tMaj);
+
+      // Inner minor wedge
+      const pMin = document.createElementNS(ns, "path");
+      pMin.setAttribute("d", wedgePath(68, 122, a0, a1));
+      pMin.setAttribute("fill", isSel ? "#2A6496" : (isNeighbor ? "#EDF3F8" : "#F3F5F8"));
+      pMin.setAttribute("stroke", "#D7DEE7");
+      pMin.setAttribute("stroke-width", "1.2");
+      pMin.setAttribute("class", "wedge");
+      pMin.addEventListener("click", () => { selected = i; renderAll(); playTriad(5, 0, 0.8); });
+      svg.appendChild(pMin);
+
+      const tMin = document.createElementNS(ns, "text");
+      tMin.setAttribute("x", (96 * Math.cos(aMid)).toFixed(1));
+      tMin.setAttribute("y", (96 * Math.sin(aMid)).toFixed(1));
+      tMin.setAttribute("fill", isSel ? "#FFFFFF" : "#44505E");
+      tMin.setAttribute("font-size", "12.5");
+      tMin.setAttribute("font-weight", "700");
+      tMin.setAttribute("class", "wedge-label");
+      tMin.textContent = k.min;
+      svg.appendChild(tMin);
+    });
+
+    const center = document.createElementNS(ns, "circle");
+    center.setAttribute("r", "64");
+    center.setAttribute("fill", "#FFFFFF");
+    center.setAttribute("stroke", "#E4E8EE");
+    center.setAttribute("stroke-width", "1.5");
+    svg.appendChild(center);
+
+    const cKey = document.createElementNS(ns, "text");
+    cKey.setAttribute("y", "-8");
+    cKey.setAttribute("font-size", "24");
+    cKey.setAttribute("font-weight", "800");
+    cKey.setAttribute("fill", "#15181C");
+    cKey.setAttribute("class", "wedge-label");
+    cKey.textContent = KEYS[selected].maj;
+    svg.appendChild(cKey);
+
+    const cSig = document.createElementNS(ns, "text");
+    cSig.setAttribute("y", "16");
+    cSig.setAttribute("font-size", "12.5");
+    cSig.setAttribute("font-weight", "700");
+    cSig.setAttribute("fill", "#1D6F57");
+    cSig.setAttribute("class", "wedge-label");
+    cSig.textContent = KEYS[selected].sig;
+    svg.appendChild(cSig);
+  }
+
+  function renderDetails(){
+    const k = KEYS[selected];
+    const isZh = lang === "zh";
+    document.getElementById("selectedKeyTitle").textContent = isZh ? `${k.maj} 大调 / ${k.min} 小调` : `${k.maj} Major / ${k.min.replace("m","")} Minor`;
+    document.getElementById("kpiSig").textContent = k.sig;
+    document.getElementById("kpiRel").textContent = k.min;
+    document.getElementById("kpiPar").textContent = `${k.maj}m`;
+    document.getElementById("accidentalsDetail").textContent = (isZh ? "升降号：" : "Accidentals: ") + (isZh ? k.accZh : k.acc);
+
+    const scaleIntervals = [0,2,4,5,7,9,11];
+    const pills = document.getElementById("scalePills");
+    pills.innerHTML = "";
+    k.notes.forEach((n, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "note-pill";
+      b.textContent = n;
+      b.addEventListener("click", () => playTone(k.midi + scaleIntervals[idx], 0, 0.55, 0.16));
+      pills.appendChild(b);
+    });
+
+    const cg = document.getElementById("chordGrid");
+    cg.innerHTML = "";
+    k.notes.forEach((n, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chord-btn";
+      b.innerHTML = `<span class="rom">${ROMANS[idx]}</span><span class="nm">${n}${QUALS[idx]}</span><span class="fn">${isZh ? FNS_ZH[idx] : FNS_EN[idx]}</span>`;
+      b.addEventListener("click", () => playTriad(idx, 0, 0.9));
+      cg.appendChild(b);
+    });
+
+    const pl = document.getElementById("progList");
+    pl.innerHTML = "";
+    PROGS.forEach(p => {
+      const chNames = p.deg.map(d => k.notes[d] + QUALS[d]).join(" – ");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "prog-btn";
+      b.innerHTML = `<span><strong>${isZh ? p.labelZh : p.labelEn}</strong> · ${p.rom}</span><span class="prog-chords">${chNames} ▶</span>`;
+      b.addEventListener("click", () => {
+        p.deg.forEach((d, idx) => playTriad(d, idx * 0.72, 0.68));
+      });
+      pl.appendChild(b);
+    });
+  }
+
+  const I18N = {
+    zh: {
+      nav_tools:"全部工具", nav_app:"TempoVela 应用", nav_metro:"节拍器", nav_tuner:"调音器", nav_ramp:"渐快训练",
+      badge:"100% 浏览器本地 · 无广告 · Web Audio 实时发声",
+      h1:"交互式五度圈与调号查询器",
+      lead:"点击外圈大调或内圈关系小调，立即查看升降号、音阶组成音、I–vii° 顺阶和弦与常用和弦进行，支持柔和的浏览器本地音频试听。",
+      wheel_title:"点击五度圈切换调性",
+      play_scale:"试听大调音阶", play_minor_scale:"试听关系小调", play_cadence:"试听 I–IV–V–I",
+      lbl_sig:"调号", lbl_rel:"关系小调", lbl_par:"同主音小调",
+      scale_title:"大调音阶组成音（点击发音）",
+      chords_title:"顺阶三和弦（I – vii°）",
+      prog_title:"常用和弦进行（点击试听）",
+      cta_title:"用 TempoVela 干净高效地练音阶与和弦",
+      cta_desc:"TempoVela 将无广告精准节拍器、半音调音器（含持续音）与离线 PDF/MusicXML 乐谱自动跟随集成在 iPhone 和 iPad 中。",
+      cta_btn:"了解 TempoVela →",
+      faq_title:"常见问题",
+      faq1_q:"五度圈怎么看？",
+      faq1_a:"顺时针每走一格增加一个升号（C → G → D → A → E → B → F♯）；逆时针每走一格增加一个降号（C → F → B♭ → E♭ → A♭ → D♭ → G♭）。外圈大调与正下方的内圈小调共享完全相同的调号。",
+      faq2_q:"怎么快速找到同一调里好听的和弦？",
+      faq2_a:"选中任意大调后，它左边一格（IV）和右边一格（V），加上三者各自对应的内圈小调（ii、iii、vi），就组成了流行、古典、爵士与民谣最常用的顺阶和弦家族。",
+      faq3_q:"这个五度圈需要登录或联网吗？",
+      faq3_a:"不需要。所有音阶计算、SVG 图形和 Web Audio 声音均 100% 在本地浏览器运行，无广告、无账号、无跟踪。"
+    }
+  };
+
+  function applyLang(){
+    const isZh = lang === "zh";
+    document.getElementById("langToggle").textContent = isZh ? "EN" : "中文";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if(isZh && I18N.zh[key]){
+        if(!el.dataset.en) el.dataset.en = el.textContent;
+        el.textContent = I18N.zh[key];
+      } else if(!isZh && el.dataset.en){
+        el.textContent = el.dataset.en;
+      }
+    });
+    renderDetails();
+  }
+
+  function renderAll(){ renderWheel(); renderDetails(); }
+
+  document.getElementById("langToggle").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  document.getElementById("playScaleBtn").addEventListener("click", () => {
+    const k = KEYS[selected];
+    [0,2,4,5,7,9,11,12].forEach((iv, idx) => playTone(k.midi + iv, idx * 0.28, 0.32, 0.14));
+  });
+  document.getElementById("playMinorScaleBtn").addEventListener("click", () => {
+    const k = KEYS[selected];
+    const mRoot = k.midi - 3;
+    [0,2,3,5,7,8,10,12].forEach((iv, idx) => playTone(mRoot + iv, idx * 0.28, 0.32, 0.14));
+  });
+  document.getElementById("playCadenceBtn").addEventListener("click", () => {
+    [0,3,4,0].forEach((d, idx) => playTriad(d, idx * 0.72, 0.68));
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
