@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>Free Online OPML to Markdown Converter (XMind, MarginNote, Workflowy → .md) | Leafspan · Moretea Lab</title>
+<meta name="description" content="Convert OPML outlines from MarginNote, XMind, MindNode, Workflowy, and Dynalist into clean Markdown headings, nested bullets, or checklists with YAML frontmatter. 100% browser-local, zero signup.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/opml-to-markdown-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leafspan · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Online OPML to Markdown Converter — Zero Signup, 100% Local">
+<meta property="og:description" content="Turn MarginNote, XMind, MindNode, and Workflowy OPML exports into clean plain .md files with _note preservation, links, and YAML frontmatter locally in your browser.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/opml-to-markdown-converter/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<meta property="og:image:alt" content="Leafspan OPML to Markdown Converter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Online OPML to Markdown Converter — Zero Signup">
+<meta name="twitter:description" content="Convert OPML mind maps and outlines (MarginNote, XMind, Workflowy) into clean Markdown .md files locally in your browser.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OPML to Markdown Converter",
+  "url": "https://moretea-lab.tech/tools/opml-to-markdown-converter/",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free browser-local tool that converts OPML 1.0 and 2.0 outlines from MarginNote, XMind, MindNode, Workflowy, and Dynalist into clean Markdown headings, nested bullet lists, or task checklists with _note and YAML frontmatter support.",
+  "featureList": "Drag-and-drop .opml/.xml upload, MarginNote and XMind _note preservation, Configurable heading depth (H1-H6), Headings + Bullets / Nested Bullets / Task Checklist modes, YAML frontmatter generation for Leafspan and Obsidian, URL/htmlUrl Markdown link conversion, One-click Copy and .md file download, 100% client-side privacy",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Moretea Lab",
+    "url": "https://moretea-lab.tech/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Moretea Lab",
+      "item": "https://moretea-lab.tech/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Tools",
+      "item": "https://moretea-lab.tech/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "OPML to Markdown Converter",
+      "item": "https://moretea-lab.tech/tools/opml-to-markdown-converter/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert a MarginNote or XMind OPML export into Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export your mind map or outline as an .opml file from MarginNote, XMind, MindNode, Workflowy, or Dynalist, then drop the file into the converter above. Choose Headings + Bullets, Nested Bullets, or Task Checklist mode, toggle YAML frontmatter if you use Leafspan or Obsidian, and download the resulting .md file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this converter preserve OPML _note comments and hyperlinks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Standard OPML _note attributes (used by MarginNote, XMind, Workflowy, and Dynalist for card annotations and excerpts) can be rendered as Markdown blockquotes (> ...) or indented paragraphs, and url/htmlUrl attributes are automatically converted into standard [Title](URL) Markdown links."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my OPML files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing and Markdown generation run 100% locally in your browser using the native DOMParser API. Your study notes, research outlines, and book summaries never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert Markdown back into an OPML mind map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use our companion Free Markdown to Mind Map Converter at https://moretea-lab.tech/tools/markdown-to-mindmap/, which turns Markdown headings and bullet lists back into interactive mind maps with SVG, 2x PNG, and OPML export."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#F7F3EE;
+  --surface:#FFFDF9;
+  --surface-2:#F0EAE1;
+  --ink:#1E2421;
+  --muted:#5B655F;
+  --accent:#2F5D50;
+  --accent-hover:#23483E;
+  --accent-soft:#E6F0EC;
+  --border:#DDD5C9;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px}
+.brand-badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;letter-spacing:.02em}
+.nav-right{display:flex;align-items:center;gap:14px;font-size:14px}
+.lang-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.lang-btn{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.hero{padding:28px 0 18px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.22;letter-spacing:-.02em}
+.subtitle{margin:0;color:var(--muted);max-width:780px;font-size:15.5px}
+.controls-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 16px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.ctrl-group{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+select,input[type="number"]{font-family:var(--sans);font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink)}
+.check-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:500;cursor:pointer;user-select:none;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border)}
+.check-label input{accent-color:var(--accent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn-soft:hover{background:#d7e7e1}
+.dropzone{border:1.5px dashed var(--border);border-radius:12px;padding:12px 16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;transition:.15s}
+.dropzone.dragover{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone-text{font-size:13.5px;color:var(--muted)}
+.dropzone-text strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.pane-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;gap:8px;flex-wrap:wrap}
+.pane-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--bg)}
+textarea{width:100%;min-height:420px;border:0;padding:14px;font-family:var(--mono);font-size:13px;line-height:1.55;resize:vertical;background:var(--surface);color:var(--ink);outline:none}
+.stats-bar{display:flex;flex-wrap:wrap;gap:16px;padding:10px 14px;border-top:1px solid var(--border);background:#FAF7F2;font-size:12.5px;color:var(--muted)}
+.stats-bar strong{color:var(--ink)}
+.status-msg{font-size:12.5px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+.status-msg.err{display:block;background:#FDECEC;color:#9B2226;border:1px solid #F5C2C7}
+.status-msg.ok{display:block;background:var(--accent-soft);color:var(--accent);border:1px solid #C2DDD4}
+.cta-card{margin:26px 0;padding:22px 24px;background:linear-gradient(135deg,#24483E 0%,#2F5D50 100%);color:#fff;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cta-card h2{margin:0 0 6px;font-size:20px}
+.cta-card p{margin:0;color:rgba(255,255,255,.88);max-width:640px;font-size:14.5px}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btn{background:#fff;color:#1E3F36;font-weight:700;padding:10px 16px;border-radius:10px;font-size:14px;display:inline-block}
+.cta-btn:hover{text-decoration:none;background:#F4F8F6}
+.cta-btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);font-weight:600;padding:10px 14px;border-radius:10px;font-size:14px;display:inline-block}
+.cta-btn-ghost:hover{text-decoration:none;background:rgba(255,255,255,.22)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.info-card h3{margin:0 0 6px;font-size:15.5px}
+.info-card p{margin:0;font-size:13.8px;color:var(--muted)}
+.faq{margin:26px 0 36px}
+.faq h2{font-size:20px;margin:0 0 12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;font-size:14.5px}
+.faq details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);padding:20px 0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="/tools/">
+    <span>Moretea Lab</span>
+    <span class="brand-badge">Leafspan Free Tool</span>
+  </a>
+  <div class="nav-right">
+    <a href="/tools/" data-i18n="navTools">All Free Tools</a>
+    <a href="/tools/markdown-to-mindmap/" data-i18n="navReverse">Markdown → Mind Map</a>
+    <a href="/en/leafspan/">Leafspan</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="langEn">EN</button>
+      <button type="button" class="lang-btn" id="langZh">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="crumb"><a href="/en/">Moretea Lab</a> / <a href="/tools/" data-i18n="navTools">Free Tools</a> / <span data-i18n="crumbSelf">OPML to Markdown</span></div>
+    <h1 data-i18n="h1">Free Online OPML to Markdown Converter</h1>
+    <p class="subtitle" data-i18n="subtitle">Convert .opml mind maps and outlines from MarginNote, XMind, MindNode, Workflowy, and Dynalist into clean plain-text Markdown (.md). Preserves _note annotations, links, and optional YAML frontmatter — 100% locally in your browser.</p>
+  </section>
+
+  <div class="dropzone" id="dropzone">
+    <div class="dropzone-text" data-i18n="dropText"><strong>Drop an .opml or .xml file here</strong>, or load a sample outline to test conversion instantly.</div>
+    <div class="btn-row">
+      <input type="file" id="fileInput" accept=".opml,.xml,text/xml,application/xml" hidden>
+      <button type="button" class="btn btn-soft" id="pickFileBtn" data-i18n="pickFile">Choose .opml File</button>
+      <button type="button" class="btn" id="sampleMarginNote" data-i18n="sampleMN">MarginNote Sample</button>
+      <button type="button" class="btn" id="sampleXMind" data-i18n="sampleXM">XMind Sample</button>
+    </div>
+  </div>
+
+  <div id="statusMsg" class="status-msg" role="status"></div>
+
+  <section class="controls-card" aria-label="Conversion Options">
+    <div class="ctrl-group">
+      <label class="ctrl">
+        <span data-i18n="lblMode">Output Format</span>
+        <select id="modeSelect">
+          <option value="headings" data-i18n="optHeadings">Headings + Nested Bullets</option>
+          <option value="bullets" data-i18n="optBullets">Nested Bullet List (- )</option>
+          <option value="checklist" data-i18n="optChecklist">Task Checklist (- [ ])</option>
+        </select>
+      </label>
+      <label class="ctrl" id="depthWrap">
+        <span data-i18n="lblDepth">Max Heading Level</span>
+        <select id="maxDepthSelect">
+          <option value="1">H1 (#)</option>
+          <option value="2">H2 (##)</option>
+          <option value="3" selected>H3 (###)</option>
+          <option value="4">H4 (####)</option>
+          <option value="6">H6 (######)</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span data-i18n="lblNotes">_note Style</span>
+        <select id="noteStyleSelect">
+          <option value="blockquote" data-i18n="optQuote">Blockquote (&gt; note)</option>
+          <option value="indent" data-i18n="optIndent">Indented Paragraph</option>
+          <option value="omit" data-i18n="optOmit">Omit Notes</option>
+        </select>
+      </label>
+    </div>
+    <div class="ctrl-group">
+      <label class="check-label"><input type="checkbox" id="frontmatterCheck" checked><span data-i18n="chkFrontmatter">YAML Frontmatter</span></label>
+      <label class="check-label"><input type="checkbox" id="linksCheck" checked><span data-i18n="chkLinks">Preserve Links</span></label>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="copyBtn" data-i18n="btnCopy">Copy Markdown</button>
+      <button type="button" class="btn" id="downloadBtn" data-i18n="btnDownload">Download .md</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="pane">
+      <div class="pane-head">
+        <span data-i18n="paneIn">OPML / XML Input</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="clearBtn" data-i18n="btnClear">Clear</button>
+        </div>
+      </div>
+      <textarea id="opmlInput" spellcheck="false" aria-label="OPML XML input"></textarea>
+      <div class="stats-bar">
+        <span><span data-i18n="statNodes">Nodes</span>: <strong id="statNodes">0</strong></span>
+        <span><span data-i18n="statDepth">Max Depth</span>: <strong id="statDepth">0</strong></span>
+        <span><span data-i18n="statNotes">Notes (_note)</span>: <strong id="statNotes">0</strong></span>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <span data-i18n="paneOut">Markdown (.md) Output</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="copyBtn2" data-i18n="btnCopy">Copy Markdown</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly spellcheck="false" aria-label="Markdown output"></textarea>
+      <div class="stats-bar">
+        <span><span data-i18n="statLines">Lines</span>: <strong id="statLines">0</strong></span>
+        <span><span data-i18n="statChars">Characters</span>: <strong id="statChars">0</strong></span>
+        <span><span data-i18n="statTitle">Document</span>: <strong id="statTitle">—</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2 data-i18n="ctaTitle">Done migrating? Keep your PDFs, Markdown, and mind maps in plain local folders.</h2>
+      <p data-i18n="ctaBody">Leafspan is a native macOS, iPadOS, and iOS workspace that combines live-preview Markdown, native PDF annotations with page backlinks, and built-in mind maps — stored as standard .md files with zero proprietary database lock-in.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="/en/leafspan/" data-i18n="ctaPrimary">Explore Leafspan</a>
+      <a class="cta-btn-ghost" href="/guides/obsidian-marginnote-alternative-mac-ipad-pdf/" data-i18n="ctaSecondary">Read Migration Guide →</a>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <article class="info-card">
+      <h3 data-i18n="feat1Title">Built for MarginNote, XMind &amp; Workflowy</h3>
+      <p data-i18n="feat1Body">Handles both OPML 1.0 and 2.0 exports, including multi-line _note attributes, nested study cards, and unescaped ampersands often emitted by mind map apps.</p>
+    </article>
+    <article class="info-card">
+      <h3 data-i18n="feat2Title">Clean Hierarchy Without Manual Cleanup</h3>
+      <p data-i18n="feat2Body">Map top-level branches to Markdown H1–H4 headings while deeper branches automatically flow into tidy 2-space indented bullets or checkboxes.</p>
+    </article>
+    <article class="info-card">
+      <h3 data-i18n="feat3Title">100% Local &amp; Bi-Directional</h3>
+      <p data-i18n="feat3Body">Everything runs offline in your browser. Need the opposite direction? Try our <a href="/tools/markdown-to-mindmap/">Markdown to Mind Map (OPML/SVG/PNG)</a> converter.</p>
+    </article>
+  </section>
+
+  <section class="faq">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <details open>
+      <summary data-i18n="faq1Q">How do I convert a MarginNote or XMind OPML export into Markdown?</summary>
+      <p data-i18n="faq1A">Export your notebook or mind map as an .opml file, drop it onto this page, pick your preferred heading depth and _note formatting, and click Download .md. The output opens directly in Leafspan, Obsidian, Typora, or VS Code.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2Q">Does it preserve MarginNote card notes and URLs?</summary>
+      <p data-i18n="faq2A">Yes. Any _note attribute on an &lt;outline&gt; node is converted into a clean Markdown blockquote or indented paragraph, and url / htmlUrl attributes become standard [Text](URL) links.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3Q">Is my outline data sent to a server?</summary>
+      <p data-i18n="faq3A">Never. All XML parsing and Markdown formatting happen inside your browser tab. You can even disconnect from the internet after loading the page.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div>© 2027 Moretea Lab · Local-first iOS &amp; macOS apps</div>
+  <div><a href="/tools/">Free Tools</a> · <a href="/tools/markdown-to-mindmap/">Markdown → Mind Map</a> · <a href="/tools/markdown-study-formatter/">PDF Quote Formatter</a> · <a href="/en/leafspan/">Leafspan</a></div>
+</footer>
+
+<script>
+(() => {
+  const SAMPLES = {
+    marginnote: `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Distributed Systems Reading Notes (DDIA Ch. 5)</title>
+    <dateCreated>2027-01-02</dateCreated>
+  </head>
+  <body>
+    <outline text="Chapter 5: Replication" _note="Core trade-off: low read latency vs. write consistency across nodes [p.151]">
+      <outline text="Leaders and Followers">
+        <outline text="Synchronous vs. Asynchronous Replication" _note="Semi-synchronous keeps 1 follower up-to-date while others stay async [p.154]" />
+        <outline text="Handling Node Outages">
+          <outline text="Follower failure: catch-up recovery from replication log" />
+          <outline text="Leader failure: failover &amp; split-brain risks" _note="Use fencing tokens to prevent two nodes from believing they are leader [p.158]" />
+        </outline>
+      </outline>
+      <outline text="Problems with Replication Lag">
+        <outline text="Read-your-writes consistency" _note="Read user's own profile from leader; read others from followers [p.162]" />
+        <outline text="Monotonic reads" />
+        <outline text="Consistent prefix reads" />
+      </outline>
+      <outline text="Further Reading" url="https://moretea-lab.tech/guides/obsidian-marginnote-alternative-mac-ipad-pdf/" />
+    </outline>
+  </body>
+</opml>`,
+    xmind: `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Q1 Local-First Study Workflow</title>
+  </head>
+  <body>
+    <outline text="1. Capture &amp; Reading">
+      <outline text="Annotate PDFs natively on iPad" _note="Keep page anchors so every quote links back to its source page." />
+      <outline text="Export legacy XMind / MarginNote maps via OPML" />
+    </outline>
+    <outline text="2. Synthesis in Plain Markdown">
+      <outline text="Store notes in standard local folders" />
+      <outline text="Avoid proprietary SQLite lock-in" />
+      <outline text="Review weekly with mind map view" />
+    </outline>
+    <outline text="3. Publish &amp; Archive">
+      <outline text="Export clean .md or PDF summary" />
+      <outline text="Back up via iCloud Drive or Git" />
+    </outline>
+  </body>
+</opml>`
+  };
+
+  const I18N = {
+    en: {
+      navTools: "All Free Tools",
+      navReverse: "Markdown → Mind Map",
+      crumbSelf: "OPML to Markdown",
+      h1: "Free Online OPML to Markdown Converter",
+      subtitle: "Convert .opml mind maps and outlines from MarginNote, XMind, MindNode, Workflowy, and Dynalist into clean plain-text Markdown (.md). Preserves _note annotations, links, and optional YAML frontmatter — 100% locally in your browser.",
+      dropText: "<strong>Drop an .opml or .xml file here</strong>, or load a sample outline to test conversion instantly.",
+      pickFile: "Choose .opml File",
+      sampleMN: "MarginNote Sample",
+      sampleXM: "XMind Sample",
+      lblMode: "Output Format",
+      optHeadings: "Headings + Nested Bullets",
+      optBullets: "Nested Bullet List (- )",
+      optChecklist: "Task Checklist (- [ ])",
+      lblDepth: "Max Heading Level",
+      lblNotes: "_note Style",
+      optQuote: "Blockquote (> note)",
+      optIndent: "Indented Paragraph",
+      optOmit: "Omit Notes",
+      chkFrontmatter: "YAML Frontmatter",
+      chkLinks: "Preserve Links",
+      btnCopy: "Copy Markdown",
+      btnDownload: "Download .md",
+      btnClear: "Clear",
+      paneIn: "OPML / XML Input",
+      paneOut: "Markdown (.md) Output",
+      statNodes: "Nodes",
+      statDepth: "Max Depth",
+      statNotes: "Notes (_note)",
+      statLines: "Lines",
+      statChars: "Characters",
+      statTitle: "Document",
+      ctaTitle: "Done migrating? Keep your PDFs, Markdown, and mind maps in plain local folders.",
+      ctaBody: "Leafspan is a native macOS, iPadOS, and iOS workspace that combines live-preview Markdown, native PDF annotations with page backlinks, and built-in mind maps — stored as standard .md files with zero proprietary database lock-in.",
+      ctaPrimary: "Explore Leafspan",
+      ctaSecondary: "Read Migration Guide →",
+      feat1Title: "Built for MarginNote, XMind & Workflowy",
+      feat1Body: "Handles both OPML 1.0 and 2.0 exports, including multi-line _note attributes, nested study cards, and unescaped ampersands often emitted by mind map apps.",
+      feat2Title: "Clean Hierarchy Without Manual Cleanup",
+      feat2Body: "Map top-level branches to Markdown H1–H4 headings while deeper branches automatically flow into tidy 2-space indented bullets or checkboxes.",
+      feat3Title: "100% Local & Bi-Directional",
+      feat3Body: 'Everything runs offline in your browser. Need the opposite direction? Try our <a href="/tools/markdown-to-mindmap/">Markdown to Mind Map (OPML/SVG/PNG)</a> converter.',
+      faqTitle: "Frequently Asked Questions",
+      faq1Q: "How do I convert a MarginNote or XMind OPML export into Markdown?",
+      faq1A: "Export your notebook or mind map as an .opml file, drop it onto this page, pick your preferred heading depth and _note formatting, and click Download .md. The output opens directly in Leafspan, Obsidian, Typora, or VS Code.",
+      faq2Q: "Does it preserve MarginNote card notes and URLs?",
+      faq2A: "Yes. Any _note attribute on an <outline> node is converted into a clean Markdown blockquote or indented paragraph, and url / htmlUrl attributes become standard [Text](URL) links.",
+      faq3Q: "Is my outline data sent to a server?",
+      faq3A: "Never. All XML parsing and Markdown formatting happen inside your browser tab. You can even disconnect from the internet after loading the page.",
+      copied: "Copied Markdown to clipboard.",
+      downloaded: "Downloaded .md file.",
+      parseErr: "Could not parse OPML/XML. Please check that your file contains valid <opml> and <body> tags."
+    },
+    zh: {
+      navTools: "全部免费工具",
+      navReverse: "Markdown → 思维导图",
+      crumbSelf: "OPML 转 Markdown",
+      h1: "免费在线 OPML 转 Markdown 转换器",
+      subtitle: "将 MarginNote、XMind、幕布、MindNode、Workflowy 导出的 .opml 大纲/脑图一键转为纯净 Markdown（.md），完整保留 _note 卡片批注、链接与 YAML Frontmatter。纯浏览器本地解析，零上传、免注册。",
+      dropText: "<strong>拖入 .opml / .xml 文件到此处</strong>，或点击右侧加载 MarginNote / XMind 示例立即体验。",
+      pickFile: "选择 .opml 文件",
+      sampleMN: "MarginNote 示例",
+      sampleXM: "XMind 示例",
+      lblMode: "输出格式",
+      optHeadings: "标题 + 缩进列表",
+      optBullets: "纯多级列表 (- )",
+      optChecklist: "待办清单 (- [ ])",
+      lblDepth: "最大标题层级",
+      lblNotes: "_note 批注样式",
+      optQuote: "引用块 (> 批注)",
+      optIndent: "缩进正文段落",
+      optOmit: "忽略批注",
+      chkFrontmatter: "生成 YAML Frontmatter",
+      chkLinks: "保留超链接",
+      btnCopy: "复制 Markdown",
+      btnDownload: "下载 .md 文件",
+      btnClear: "清空",
+      paneIn: "OPML / XML 输入",
+      paneOut: "Markdown (.md) 输出",
+      statNodes: "节点数",
+      statDepth: "最大深度",
+      statNotes: "批注数 (_note)",
+      statLines: "行数",
+      statChars: "字符数",
+      statTitle: "文档标题",
+      ctaTitle: "迁移完成后，把 PDF、Markdown 与思维导图留在本地文件夹里。",
+      ctaBody: "Leafspan 是原生 macOS / iPadOS / iOS 知识工作区，将实时预览 Markdown、带页码回链的原生 PDF 批注与思维导图融为一体，全部以标准本地 .md 文件存储，无专有数据库锁定。",
+      ctaPrimary: "了解 Leafspan",
+      ctaSecondary: "查看迁移指南 →",
+      feat1Title: "专为 MarginNote、XMind 与幕布优化",
+      feat1Body: "兼容 OPML 1.0/2.0，自动容错未转义 & 符号，完整保留卡片 _note 多行摘录与嵌套层级。",
+      feat2Title: "清晰层级，无需手动二次排版",
+      feat2Body: "自由设定 H1–H6 标题深度，更深分支自动转为 2 空格缩进列表或待办清单，粘贴进 Leafspan / Obsidian 即用。",
+      feat3Title: "100% 本地处理 · 支持双向互转",
+      feat3Body: '解析完全在浏览器本地完成，笔记绝不上传服务器。需要反向生成脑图？试试 <a href="/tools/markdown-to-mindmap/">Markdown 转思维导图（SVG/PNG/OPML）</a>。',
+      faqTitle: "常见问题",
+      faq1Q: "如何把 MarginNote 或 XMind 导出的 OPML 转成 Markdown？",
+      faq1A: "在 MarginNote、XMind、幕布或 Workflowy 中导出 .opml 文件后拖入本页，选择标题层级与 _note 批注格式，即可一键复制或下载 .md 文件。",
+      faq2Q: "卡片里的 _note 批注和网页链接会保留吗？",
+      faq2A: "会的。每个 <outline> 节点上的 _note 属性会按你的选择转为 Markdown 引用块或缩进段落，url / htmlUrl 属性会自动转为 [标题](链接)。",
+      faq3Q: "我的笔记内容会上传到服务器吗？",
+      faq3A: "不会。所有 XML 解析与 Markdown 转换都在当前浏览器标签页内离线运行，数据始终留在你的设备本地。" ,
+      copied: "已复制 Markdown 到剪贴板。",
+      downloaded: "已下载 .md 文件。",
+      parseErr: "OPML/XML 解析失败，请确认文件包含有效的 <opml> 与 <body> 标签。"
+    }
+  };
+
+  let lang = "en";
+  let lastDocTitle = "outline";
+
+  const $ = (id) => document.getElementById(id);
+  const opmlInput = $("opmlInput");
+  const mdOutput = $("mdOutput");
+  const modeSelect = $("modeSelect");
+  const maxDepthSelect = $("maxDepthSelect");
+  const depthWrap = $("depthWrap");
+  const noteStyleSelect = $("noteStyleSelect");
+  const frontmatterCheck = $("frontmatterCheck");
+  const linksCheck = $("linksCheck");
+  const statusMsg = $("statusMsg");
+
+  function showStatus(msg, type) {
+    if (!msg) {
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+      return;
+    }
+    statusMsg.className = "status-msg " + type;
+    statusMsg.textContent = msg;
+  }
+
+  function sanitizeXml(raw) {
+    return raw.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;");
+  }
+
+  function escapeYaml(str) {
+    return '"' + String(str).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  }
+
+  function slugifyFilename(name) {
+    const cleaned = String(name || "outline")
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fff]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 64);
+    return (cleaned || "outline") + ".md";
+  }
+
+  function convert() {
+    const raw = opmlInput.value.trim();
+    depthWrap.style.display = modeSelect.value === "headings" ? "flex" : "none";
+    if (!raw) {
+      mdOutput.value = "";
+      $("statNodes").textContent = "0";
+      $("statDepth").textContent = "0";
+      $("statNotes").textContent = "0";
+      $("statLines").textContent = "0";
+      $("statChars").textContent = "0";
+      $("statTitle").textContent = "—";
+      showStatus("", "");
+      return;
+    }
+
+    const parser = new DOMParser();
+    let doc = parser.parseFromString(raw, "application/xml");
+    if (doc.querySelector("parsererror")) {
+      doc = parser.parseFromString(sanitizeXml(raw), "application/xml");
+    }
+    if (doc.querySelector("parsererror")) {
+      showStatus(I18N[lang].parseErr, "err");
+      return;
+    }
+    showStatus("", "");
+
+    const body = doc.querySelector("body");
+    if (!body) {
+      showStatus(I18N[lang].parseErr, "err");
+      return;
+    }
+
+    const titleEl = doc.querySelector("head > title");
+    const docTitle = titleEl && titleEl.textContent.trim() ? titleEl.textContent.trim() : "Untitled Outline";
+    lastDocTitle = docTitle;
+
+    const mode = modeSelect.value;
+    const maxHeading = parseInt(maxDepthSelect.value, 10) || 3;
+    const noteStyle = noteStyleSelect.value;
+    const useFrontmatter = frontmatterCheck.checked;
+    const keepLinks = linksCheck.checked;
+
+    let nodeCount = 0;
+    let maxDepth = 0;
+    let noteCount = 0;
+    const lines = [];
+
+    if (useFrontmatter) {
+      const today = new Date().toISOString().slice(0, 10);
+      lines.push("---");
+      lines.push("title: " + escapeYaml(docTitle));
+      lines.push('source: "opml-import"');
+      lines.push("created: " + today);
+      lines.push("tags: [opml-import, leafspan]");
+      lines.push("---");
+      lines.push("");
+    }
+
+    if (mode !== "headings" && docTitle && docTitle !== "Untitled Outline") {
+      lines.push("# " + docTitle);
+      lines.push("");
+    }
+
+    function formatLabel(el) {
+      const text = (el.getAttribute("text") || el.getAttribute("title") || "").replace(/\r?\n/g, " ").trim();
+      const url = el.getAttribute("url") || el.getAttribute("htmlUrl") || el.getAttribute("xmlUrl") || "";
+      if (keepLinks && url) {
+        return text ? `[${text}](${url})` : `<${url}>`;
+      }
+      return text;
+    }
+
+    function appendNote(noteText, indentStr, isHeadingContext) {
+      if (!noteText || noteStyle === "omit") return;
+      noteCount++;
+      const noteLines = noteText.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+      if (!noteLines.length) return;
+      if (noteStyle === "blockquote") {
+        noteLines.forEach((nl) => lines.push(indentStr + "> " + nl));
+      } else {
+        noteLines.forEach((nl) => lines.push(indentStr + nl));
+      }
+      if (isHeadingContext) lines.push("");
+    }
+
+    function walk(parentEl, depth) {
+      const children = Array.from(parentEl.children).filter((c) => c.tagName.toLowerCase() === "outline");
+      for (const el of children) {
+        nodeCount++;
+        if (depth > maxDepth) maxDepth = depth;
+        const label = formatLabel(el);
+        const note = (el.getAttribute("_note") || el.getAttribute("note") || "").trim();
+
+        if (mode === "headings" && depth <= maxHeading) {
+          if (lines.length && lines[lines.length - 1] !== "") lines.push("");
+          lines.push("#".repeat(depth) + " " + (label || "Untitled"));
+          lines.push("");
+          if (note) appendNote(note, "", true);
+          walk(el, depth + 1);
+        } else {
+          const listDepth = mode === "headings" ? Math.max(0, depth - maxHeading - 1) : depth - 1;
+          const indent = "  ".repeat(listDepth);
+          const prefix = mode === "checklist" ? "- [ ] " : "- ";
+          lines.push(indent + prefix + (label || "Untitled"));
+          if (note) appendNote(note, indent + "  ", false);
+          walk(el, depth + 1);
+        }
+      }
+    }
+
+    walk(body, 1);
+
+    const output = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+    mdOutput.value = output;
+    $("statNodes").textContent = String(nodeCount);
+    $("statDepth").textContent = String(maxDepth);
+    $("statNotes").textContent = String(noteCount);
+    $("statLines").textContent = String(output.split("\n").length - 1);
+    $("statChars").textContent = String(output.length);
+    $("statTitle").textContent = docTitle.slice(0, 28) + (docTitle.length > 28 ? "…" : "");
+  }
+
+  function applyLang(nextLang) {
+    lang = nextLang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    $("langEn").classList.toggle("active", lang === "en");
+    $("langZh").classList.toggle("active", lang === "zh");
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (!dict[key]) return;
+      if (key === "dropText" || key === "feat3Body") {
+        el.innerHTML = dict[key];
+      } else {
+        el.textContent = dict[key];
+      }
+    });
+  }
+
+  function copyMd() {
+    if (!mdOutput.value) return;
+    navigator.clipboard.writeText(mdOutput.value).then(() => {
+      showStatus(I18N[lang].copied, "ok");
+    }).catch(() => {
+      mdOutput.select();
+      document.execCommand("copy");
+      showStatus(I18N[lang].copied, "ok");
+    });
+  }
+
+  function downloadMd() {
+    if (!mdOutput.value) return;
+    const blob = new Blob([mdOutput.value], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = slugifyFilename(lastDocTitle);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    showStatus(I18N[lang].downloaded, "ok");
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      opmlInput.value = String(e.target.result || "");
+      convert();
+    };
+    reader.readAsText(file);
+  }
+
+  $("langEn").addEventListener("click", () => applyLang("en"));
+  $("langZh").addEventListener("click", () => applyLang("zh"));
+  $("sampleMarginNote").addEventListener("click", () => { opmlInput.value = SAMPLES.marginnote; convert(); });
+  $("sampleXMind").addEventListener("click", () => { opmlInput.value = SAMPLES.xmind; convert(); });
+  $("clearBtn").addEventListener("click", () => { opmlInput.value = ""; convert(); });
+  $("copyBtn").addEventListener("click", copyMd);
+  $("copyBtn2").addEventListener("click", copyMd);
+  $("downloadBtn").addEventListener("click", downloadMd);
+  $("pickFileBtn").addEventListener("click", () => $("fileInput").click());
+  $("fileInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
+
+  const dz = $("dropzone");
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  [opmlInput, modeSelect, maxDepthSelect, noteStyleSelect, frontmatterCheck, linksCheck].forEach((el) => {
+    el.addEventListener("input", convert);
+    el.addEventListener("change", convert);
+  });
+
+  // Load MarginNote sample on initial render
+  opmlInput.value = SAMPLES.marginnote;
+  convert();
+})();
+</script>
+</body>
+</html>
