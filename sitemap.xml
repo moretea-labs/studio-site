@@ -51,4 +51,10 @@
   <url><loc>https://moretea-lab.tech/tools/pd-uf-log-calculator/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://moretea-lab.tech/tools/bpm-tap-tempo-delay-calculator/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://moretea-lab.tech/tools/opml-to-markdown-converter/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://moretea-lab.tech/tools/jp-kakutei-shinkoku-deduction-calculator/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

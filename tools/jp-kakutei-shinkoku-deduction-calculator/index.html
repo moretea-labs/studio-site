@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>令和8年分（2026年分）確定申告・青色申告65万円控除＆2割特例 vs 簡易課税・本則課税 比較シミュレーター | ShinkokuSnap · Moretea Lab</title>
+<meta name="description" content="登録不要・完全ブラウザローカル動作。令和8年分（2026年分）確定申告の青色申告特別控除（65万/55万/10万/白色）節税額と、消費税の2割特例・簡易課税（1〜6種）・本則課税（80%→50%経過措置反映）の納税額を一括比較。CSV保存対応。">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/jp-kakutei-shinkoku-deduction-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShinkokuSnap · Moretea Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="令和8年分 確定申告 青色申告65万円控除＆2割特例・簡易・本則 比較シミュレーター">
+<meta property="og:description" content="完全ローカル・無料。青色申告特別控除（65万/55万/10万）の所得税・住民税節税額と、消費税（2割特例/簡易課税/本則課税）の最安方式を即座に試算できます。">
+<meta property="og:url" content="https://moretea-lab.tech/tools/jp-kakutei-shinkoku-deduction-calculator/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-products-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="令和8年分 確定申告 青色申告65万円控除＆2割特例・簡易・本則 比較シミュレーター">
+<meta name="twitter:description" content="登録不要・100%ブラウザ完結。青色申告控除の節税比較と消費税2割特例/簡易課税/本則課税の一括シミュレーション。">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-products-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"令和8年分 確定申告・青色申告65万円控除＆2割特例 vs 簡易・本則 比較シミュレーター","url":"https://moretea-lab.tech/tools/jp-kakutei-shinkoku-deduction-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"完全ブラウザローカル動作の確定申告・青色申告特別控除（65万/55万/10万/白色）および消費税（2割特例/簡易課税/本則課税）納税額比較シミュレーター。","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"青色申告控除＆2割特例・簡易・本則 比較シミュレーター","item":"https://moretea-lab.tech/tools/jp-kakutei-shinkoku-deduction-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"消費税の2割特例はいつまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"免税事業者から適格請求書発行事業者になった個人事業主向けの2割特例は、2023年10月1日から2026年9月30日までの日の属する各課税期間に適用されます。暦年（1月〜12月）の個人事業主の場合、令和8年分（2026年分）が2割特例を適用できる最後の年分です。"}},{"@type":"Question","name":"青色申告65万円控除と55万円控除の違いは何ですか？","acceptedAnswer":{"@type":"Answer","text":"どちらも複式簿記での記帳と貸借対照表・損益計算書の添付が必須です。e-Tax（電子申告）または優良な電子帳簿保存を行うと65万円控除、紙提出の場合は55万円控除となります。"}},{"@type":"Question","name":"入力した売上や経費データはサーバーに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。すべての計算とCSV出力はブラウザ内のJavaScriptだけで完結し、外部サーバーへの送信やアカウント登録は一切不要です。"}}]}</script>
+<style>
+:root{--bg:#F7F3EE;--surface:#FFFFFF;--surface-soft:#FBF9F6;--ink:#1D211E;--muted:#525A54;--border:#E3DDD3;--accent:#23553D;--accent-hover:#1A412E;--accent-soft:#E7F2EC;--warn-bg:#FFF5E6;--warn-ink:#7C4600;--ok-bg:#E7F4EC;--ok-ink:#14532D;--shadow:0 10px 28px rgba(29,33,30,.06);--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","PingFang SC","SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{background:rgba(247,243,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-link{font-size:13.5px;color:var(--muted);font-weight:600}
+.lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:2px}
+.lang-btn{border:0;background:transparent;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--accent);color:#fff}
+.hero{padding:34px 0 18px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.breadcrumb span{margin:0 6px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge-warn{background:var(--warn-bg);color:var(--warn-ink)}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,35px);line-height:1.24;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);max-width:840px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0 28px}
+@media (max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:19px;line-height:1.3}
+.card-sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--ink)}
+input[type="number"],select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:var(--surface-soft);color:var(--ink);font-family:inherit;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);color:#fff}
+.result-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.result-table th,.result-table td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+.result-table th:first-child,.result-table td:first-child{text-align:left}
+.result-table th{font-size:12px;color:var(--muted);font-weight:700;background:var(--surface-soft)}
+.best-row td{background:var(--ok-bg);color:var(--ok-ink);font-weight:700}
+.best-pill{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px}
+.status-box{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid #B7DFC5;background:var(--ok-bg);color:var(--ok-ink)}
+.note-box{margin-top:14px;padding:11px 14px;border-radius:12px;font-size:13px;border:1px solid #F3D5A5;background:var(--warn-bg);color:var(--warn-ink)}
+.full-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:24px}
+.cta-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.cta-box h3{margin:0 0 6px;font-size:18px}
+.cta-box p{margin:0;font-size:14px;color:var(--muted);max-width:650px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.cta-link:hover{background:var(--accent-hover);text-decoration:none;color:#fff}
+.cta-secondary{background:var(--surface-soft);color:var(--ink);border:1px solid var(--border)}
+.cta-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.footer{border-top:1px solid var(--border);padding:20px 0 36px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-inner">
+  <a class="brand" href="/">moretea<span>.</span>lab · ShinkokuSnap</a>
+  <div class="nav-right">
+   <a class="nav-link" href="/tools/jp-invoice-tnumber-tax-split/" data-i18n="navInvoice">T番号チェック＆按分</a>
+   <a class="nav-link" href="/guides/shinkoku-kakutei-shinkoku-freee-yayoi-alternative/" data-i18n="navGuide">freee・弥生比較ガイド</a>
+   <div class="lang-switch" role="group" aria-label="Language">
+    <button class="lang-btn active" type="button" data-lang="ja">日本語</button>
+    <button class="lang-btn" type="button" data-lang="zh">简体中文</button>
+    <button class="lang-btn" type="button" data-lang="en">EN</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <div class="breadcrumb"><a href="/">Moretea Lab</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span data-i18n="crumb">青色申告控除＆2割特例シミュレーター</span></div>
+  <div class="pill-row">
+   <span class="badge" data-i18n="badgeLocal">登録不要・100%ブラウザ完結</span>
+   <span class="badge badge-warn" data-i18n="badgeFinal">令和8年分は「2割特例」適用できる最終年分</span>
+  </div>
+  <h1 data-i18n="h1">令和8年分（2026年分）確定申告・青色申告65万円控除＆2割特例 vs 簡易課税・本則課税 比較シミュレーター</h1>
+  <p class="lead" data-i18n="lead">売上高・経費・仕入税額を入力するだけで、青色申告特別控除（65万/55万/10万/白色）による所得税・住民税の節税額と、消費税3方式（2割特例・簡易課税・本則課税＋2026年10月80%→50%経過措置）の最安納税額をローカルで即座に比較できます。</p>
+ </section>
+
+ <section class="grid">
+  <article class="card">
+   <h2 data-i18n="secInputTitle">1. 売上・経費・仕入データの入力</h2>
+   <p class="card-sub" data-i18n="secInputSub">金額はすべて円（税込ベース）で入力してください。</p>
+
+   <div class="row2">
+    <div>
+     <label for="sales" data-i18n="lblSales">年間売上高（税込）</label>
+     <input id="sales" type="number" min="0" step="10000" value="8800000">
+    </div>
+    <div>
+     <label for="expenses" data-i18n="lblExpenses">年間必要経費（税込）</label>
+     <input id="expenses" type="number" min="0" step="10000" value="2200000">
+    </div>
+   </div>
+
+   <div class="row2">
+    <div>
+     <label for="otherDed" data-i18n="lblOtherDed">その他所得控除（社保・小規模等）</label>
+     <input id="otherDed" type="number" min="0" step="10000" value="900000">
+    </div>
+    <div>
+     <label for="bizType" data-i18n="lblBizType">簡易課税の事業区分</label>
+     <select id="bizType">
+      <option value="0.9">第1種（卸売業・みなし仕入率90%）</option>
+      <option value="0.8">第2種（小売業・80%）</option>
+      <option value="0.7">第3種（製造・建設等・70%）</option>
+      <option value="0.6">第4種（飲食店等・60%）</option>
+      <option value="0.5" selected>第5種（IT/デザイン/サービス等・50%）</option>
+      <option value="0.4">第6種（不動産業・40%）</option>
+     </select>
+    </div>
+   </div>
+
+   <label for="regTax" data-i18n="lblRegTax">適格請求書（T番号あり）の支払消費税額</label>
+   <input id="regTax" type="number" min="0" step="1000" value="140000">
+
+   <div class="row2">
+    <div>
+     <label for="nonRegJanSep" data-i18n="lblNonReg80">免税事業者等への支払税額（1〜9月・80%控除）</label>
+     <input id="nonRegJanSep" type="number" min="0" step="1000" value="40000">
+    </div>
+    <div>
+     <label for="nonRegOctDec" data-i18n="lblNonReg50">免税事業者等への支払税額（10〜12月・50%控除）</label>
+     <input id="nonRegOctDec" type="number" min="0" step="1000" value="20000">
+    </div>
+   </div>
+
+   <div class="btn-row">
+    <button class="btn" type="button" data-preset="freelance" data-i18n="presetFreelance">ITフリーランス（売上880万）</button>
+    <button class="btn" type="button" data-preset="creator" data-i18n="presetCreator">デザイナー・制作（売上550万）</button>
+    <button class="btn" type="button" data-preset="retail" data-i18n="presetRetail">小売・EC仕入多め（売上990万）</button>
+    <button class="btn btn-primary" type="button" id="downloadCsv" data-i18n="btnCsv">比較結果をCSV保存</button>
+   </div>
+
+   <div class="note-box" data-i18n="note2wari">
+    <strong>重要（令和8年分）：</strong>免税事業者からインボイス登録した方向けの「2割特例」は、暦年の個人事業主では<strong>2026年分（令和8年分）が最終適用年</strong>です。2027年分以降は原則として簡易課税または本則課税になります。
+   </div>
+  </article>
+
+  <article class="card">
+   <h2 data-i18n="secVatTitle">2. 消費税の納税額比較（2割特例・簡易・本則）</h2>
+   <p class="card-sub" id="salesTaxMeta"></p>
+   <table class="result-table" aria-live="polite">
+    <thead>
+     <tr>
+      <th data-i18n="thMethod">課税方式</th>
+      <th data-i18n="thDeduction">控除税額</th>
+      <th data-i18n="thPayable">納税額目安</th>
+     </tr>
+    </thead>
+    <tbody id="vatBody"></tbody>
+   </table>
+   <div class="status-box" id="vatSummary"></div>
+
+   <h2 style="margin-top:26px" data-i18n="secIncomeTitle">3. 青色申告特別控除の節税比較（所得税＋復興＋住民税）</h2>
+   <p class="card-sub" data-i18n="secIncomeSub">基礎控除（国税48万円・住民税43万円）＋入力したその他所得控除を反映した概算値です。</p>
+   <table class="result-table" aria-live="polite">
+    <thead>
+     <tr>
+      <th data-i18n="thFiling">申告区分</th>
+      <th data-i18n="thTaxable">課税所得（国税）</th>
+      <th data-i18n="thTotalTax">税額合計</th>
+      <th data-i18n="thSaving">白色比の節税</th>
+     </tr>
+    </thead>
+    <tbody id="incomeBody"></tbody>
+   </table>
+   <div class="status-box" id="incomeSummary"></div>
+  </article>
+ </section>
+
+ <section class="full-card">
+  <h2 data-i18n="faqTitle">よくある質問</h2>
+  <p><strong data-i18n="faq1q">Q. 2割特例はどんな人が使えますか？</strong><br><span data-i18n="faq1a">基準期間（2年前）の課税売上高が1,000万円以下で、インボイス制度を機に免税事業者から課税事業者になった個人事業主が対象です。事前届出は不要で、確定申告時に選択できます。</span></p>
+  <p><strong data-i18n="faq2q">Q. 2026年10月1日からの経過措置50%とは何ですか？</strong><br><span data-i18n="faq2a">本則課税の場合、T番号のない免税事業者からの仕入税額控除は2026年9月30日まで80%、2026年10月1日からは50%に縮小されます。本ツールは1〜9月と10〜12月を分けて自動計算します。</span></p>
+ </section>
+
+ <section class="cta-box">
+  <div>
+   <h3 data-i18n="ctaTitle">レシート整理・T番号検証・freee/弥生CSV変換をもっと速く</h3>
+   <p data-i18n="ctaDesc">ShinkokuSnap（申告スナップ）なら、領収書写真からのOCR仕訳、T+13桁モジュラス9検証、80%→50%経過措置の自動判定、freee / 弥生 / マネーフォワード互換CSV出力まで一貫して処理できます。</p>
+  </div>
+  <div class="cta-actions">
+   <a class="cta-link" href="/shinkokusnap/" data-i18n="ctaApp">ShinkokuSnap を見る →</a>
+   <a class="cta-link cta-secondary" href="/tools/jp-invoice-tnumber-tax-split/" data-i18n="ctaTool">T番号＆按分ツールへ</a>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap footer">
+ <div><a href="/tools/">All Free Tools</a> · <a href="/guides/shinkoku-kakutei-shinkoku-freee-yayoi-alternative/">FY2026 確定申告比較ガイド</a> · <a href="/">Moretea Lab</a></div>
+ <div data-i18n="disclaimer">※本ツールは概算シミュレーションです。実際の申告税額は端数処理・各種控除・自治体等により異なります。</div>
+</footer>
+
+<script>
+const i18n = {
+ ja: {
+  navInvoice: "T番号チェック＆按分", navGuide: "freee・弥生比較ガイド", crumb: "青色申告控除＆2割特例シミュレーター",
+  badgeLocal: "登録不要・100%ブラウザ完結", badgeFinal: "令和8年分は「2割特例」適用できる最終年分",
+  h1: "令和8年分（2026年分）確定申告・青色申告65万円控除＆2割特例 vs 簡易課税・本則課税 比較シミュレーター",
+  lead: "売上高・経費・仕入税額を入力するだけで、青色申告特別控除（65万/55万/10万/白色）による所得税・住民税の節税額と、消費税3方式（2割特例・簡易課税・本則課税＋2026年10月80%→50%経過措置）の最安納税額をローカルで即座に比較できます。",
+  secInputTitle: "1. 売上・経費・仕入データの入力", secInputSub: "金額はすべて円（税込ベース）で入力してください。",
+  lblSales: "年間売上高（税込）", lblExpenses: "年間必要経費（税込）", lblOtherDed: "その他所得控除（社保・小規模等）",
+  lblBizType: "簡易課税の事業区分", lblRegTax: "適格請求書（T番号あり）の支払消費税額",
+  lblNonReg80: "免税事業者等への支払税額（1〜9月・80%控除）", lblNonReg50: "免税事業者等への支払税額（10〜12月・50%控除）",
+  presetFreelance: "ITフリーランス（売上880万）", presetCreator: "デザイナー・制作（売上550万）", presetRetail: "小売・EC仕入多め（売上990万）",
+  btnCsv: "比較結果をCSV保存",
+  note2wari: "<strong>重要（令和8年分）：</strong>免税事業者からインボイス登録した方向けの「2割特例」は、暦年の個人事業主では<strong>2026年分（令和8年分）が最終適用年</strong>です。2027年分以降は原則として簡易課税または本則課税になります。",
+  secVatTitle: "2. 消費税の納税額比較（2割特例・簡易・本則）", thMethod: "課税方式", thDeduction: "控除税額", thPayable: "納税額目安",
+  secIncomeTitle: "3. 青色申告特別控除の節税比較（所得税＋復興＋住民税）",
+  secIncomeSub: "基礎控除（国税48万円・住民税43万円）＋入力したその他所得控除を反映した概算値です。",
+  thFiling: "申告区分", thTaxable: "課税所得（国税）", thTotalTax: "税額合計", thSaving: "白色比の節税",
+  faqTitle: "よくある質問",
+  faq1q: "Q. 2割特例はどんな人が使えますか？",
+  faq1a: "基準期間（2年前）の課税売上高が1,000万円以下で、インボイス制度を機に免税事業者から課税事業者になった個人事業主が対象です。事前届出は不要で、確定申告時に選択できます。",
+  faq2q: "Q. 2026年10月1日からの経過措置50%とは何ですか？",
+  faq2a: "本則課税の場合、T番号のない免税事業者からの仕入税額控除は2026年9月30日まで80%、2026年10月1日からは50%に縮小されます。本ツールは1〜9月と10〜12月を分けて自動計算します。",
+  ctaTitle: "レシート整理・T番号検証・freee/弥生CSV変換をもっと速く",
+  ctaDesc: "ShinkokuSnap（申告スナップ）なら、領収書写真からのOCR仕訳、T+13桁モジュラス9検証、80%→50%経過措置の自動判定、freee / 弥生 / マネーフォワード互換CSV出力まで一貫して処理できます。",
+  ctaApp: "ShinkokuSnap を見る →", ctaTool: "T番号＆按分ツールへ",
+  disclaimer: "※本ツールは概算シミュレーションです。実際の申告税額は端数処理・各種控除・自治体等により異なります。",
+  best: "最安",
+  m2wari: "2割特例（令和8年分最終）", mSimple: "簡易課税", mActual: "本則課税（経過措置反映）",
+  f65: "青色申告 65万円（e-Tax）", f55: "青色申告 55万円（紙提出）", f10: "青色申告 10万円（簡易簿記）", f0: "白色申告（0円）"
+ },
+ zh: {
+  navInvoice: "T号校验与税额拆分", navGuide: "freee・弥生对比指南", crumb: "蓝表扣除与2成特例模拟器",
+  badgeLocal: "无需注册・纯浏览器本地计算", badgeFinal: "令和8年分（2026年）是「2割特例」最后适用年度",
+  h1: "令和8年分（2026年）日本确定申告：蓝表65万扣除 & 消费税2割特例 vs 简易/本则课税对比计算器",
+  lead: "输入年度销售额、必要经费和进项税额，即可即时对比蓝表申报（65万/55万/10万/白表）的所得税与住民税节税额，以及消费税三种方式（2割特例、简易课税、本则课税＋2026年10月80%→50%过渡期规则）。",
+  secInputTitle: "1. 输入年度销售额、经费与进项数据", secInputSub: "金额请按含税日元（JPY）输入。",
+  lblSales: "年度销售额（含税）", lblExpenses: "年度必要经费（含税）", lblOtherDed: "其他所得扣除（社保・小规模共济等）",
+  lblBizType: "简易课税行业区分", lblRegTax: "合格发票（有T号）支付的消费税额",
+  lblNonReg80: "免税事业者支付税额（1〜9月・80%抵扣）", lblNonReg50: "免税事业者支付税额（10〜12月・50%抵扣）",
+  presetFreelance: "IT自由职业（880万）", presetCreator: "设计/内容制作（550万）", presetRetail: "零售/电商进货多（990万）",
+  btnCsv: "导出对比CSV",
+  note2wari: "<strong>重要提示（令和8年分）：</strong>面向新注册发票的个人事业主的「2割特例」在自然年申报中，<strong>2026年分（令和8年分）为最后一年</strong>，2027年分起将回归简易课税或本则课税。",
+  secVatTitle: "2. 消费税应纳税额对比（2割特例 / 简易 / 本则）", thMethod: "课税方式", thDeduction: "抵扣税额", thPayable: "预计应缴税额",
+  secIncomeTitle: "3. 蓝表特别扣除节税对比（所得税＋复兴税＋住民税）",
+  secIncomeSub: "已计入基础扣除（国税48万日元・住民税43万日元）及所填其他所得扣除。",
+  thFiling: "申报区分", thTaxable: "应税所得（国税）", thTotalTax: "合计税额", thSaving: "较白表节省",
+  faqTitle: "常见问题",
+  faq1q: "Q. 谁可以使用消费税 2割特例？",
+  faq1a: "基准期间（2年前）应税销售额在1,000万日元以下、因发票制度新成为课税事业者的个人事业主均可适用，无需事前申请。",
+  faq2q: "Q. 2026年10月1日起的50%过渡措施是什么？",
+  faq2a: "在本则课税下，向无T号免税事业者采购的进项抵扣率在2026年9月30日前为80%，2026年10月1日起降为50%。本工具已自动分段计算。",
+  ctaTitle: "用 ShinkokuSnap 更快完成收据整理、T号核验与 freee/弥生 CSV 导出",
+  ctaDesc: "支持收据 OCR 分类、T+13位模9校验、80%→50%过渡期自动判定，一键导出 freee / 弥生 / MoneyForward 兼容 CSV。",
+  ctaApp: "查看 ShinkokuSnap →", ctaTool: "前往 T号拆分工具",
+  disclaimer: "※本工具为估算模拟，实际申报税额以国税厅端数处理及各项具体扣除为准。",
+  best: "最低",
+  m2wari: "2割特例（2026年最后）", mSimple: "简易课税", mActual: "本则课税（含过渡期拆分）",
+  f65: "蓝表 65万日元（e-Tax）", f55: "蓝表 55万日元（纸质提交）", f10: "蓝表 10万日元（简易簿记）", f0: "白表申报（0日元）"
+ },
+ en: {
+  navInvoice: "T-Number & Tax Split", navGuide: "freee / Yayoi Guide", crumb: "Blue Return & 20% VAT Simulator",
+  badgeLocal: "No Signup · 100% Local in Browser", badgeFinal: "FY2026 is the FINAL year for the 20% Special VAT Measure",
+  h1: "Japan FY2026 (Reiwa 8) Blue Return Deduction & 20% VAT Special vs Simplified/Actual Tax Simulator",
+  lead: "Compare income + resident tax savings across Blue Return deductions (¥650k / ¥550k / ¥100k / White) and compare Japan consumption tax across the 20% special measure (2割特例), simplified taxation, and actual taxation with the Oct 1, 2026 80%→50% transitional split.",
+  secInputTitle: "1. Enter Annual Sales, Expenses & Input Tax", secInputSub: "All values in tax-included JPY.",
+  lblSales: "Annual Sales (tax incl.)", lblExpenses: "Annual Deductible Expenses (tax incl.)", lblOtherDed: "Other Deductions (Social Ins., etc.)",
+  lblBizType: "Simplified Taxation Business Category", lblRegTax: "Input Tax Paid to T-Number Registered Vendors",
+  lblNonReg80: "Input Tax to Non-Registered (Jan–Sep, 80%)", lblNonReg50: "Input Tax to Non-Registered (Oct–Dec, 50%)",
+  presetFreelance: "IT Freelancer (¥8.8M)", presetCreator: "Designer / Creator (¥5.5M)", presetRetail: "Retail / EC (¥9.9M)",
+  btnCsv: "Export Comparison CSV",
+  note2wari: "<strong>FY2026 Final Year Notice:</strong> For calendar-year sole proprietors who registered for the Invoice System from tax-exempt status, <strong>FY2026 is the final year</strong> eligible for the 20% Special Measure (2割特例).",
+  secVatTitle: "2. Consumption Tax Comparison (3 Methods)", thMethod: "Method", thDeduction: "Credit / Deduction", thPayable: "Estimated Payable",
+  secIncomeTitle: "3. Blue Return Deduction Savings (Income + Reconstruction + Resident)",
+  secIncomeSub: "Includes standard basic deductions (¥480k national / ¥430k resident) plus your entered deductions.",
+  thFiling: "Filing Tier", thTaxable: "Taxable Income", thTotalTax: "Total Tax", thSaving: "Saved vs White",
+  faqTitle: "FAQ",
+  faq1q: "Q. Who qualifies for the 20% VAT special measure (2割特例)?",
+  faq1a: "Sole proprietors whose base-period taxable sales were ¥10M or less and who newly became taxable solely due to the Qualified Invoice System. No advance election is required.",
+  faq2q: "Q. What changed on October 1, 2026?",
+  faq2a: "Under actual taxation, input tax credits for invoices from non-registered vendors dropped from 80% (through Sep 30, 2026) to 50% (from Oct 1, 2026). This simulator splits both periods automatically.",
+  ctaTitle: "Organize FY2026 receipts, verify T-numbers & export freee/Yayoi CSVs",
+  ctaDesc: "ShinkokuSnap handles local receipt OCR, modulus-9 T-number checks, automatic 80%→50% transitional flags, and freee/Yayoi/MoneyForward CSV export.",
+  ctaApp: "Explore ShinkokuSnap →", ctaTool: "Open T-Number Tool",
+  disclaimer: "※Estimate only. Final tax due depends on official rounding rules, specific deductions, and municipal rates.",
+  best: "Lowest",
+  m2wari: "20% Special Measure (FY2026 Final)", mSimple: "Simplified Taxation", mActual: "Actual Taxation (Split)",
+  f65: "Blue Return ¥650k (e-Tax)", f55: "Blue Return ¥550k (Paper)", f10: "Blue Return ¥100k (Single-entry)", f0: "White Return (¥0)"
+ }
+};
+
+let lang = "ja";
+const fmt = n => "¥" + Math.round(n).toLocaleString("ja-JP");
+
+function incomeTaxNational(t) {
+ const taxable = Math.max(0, Math.floor(t / 1000) * 1000);
+ if (taxable <= 0) return 0;
+ let base = 0;
+ if (taxable <= 1949000) base = taxable * 0.05;
+ else if (taxable <= 3299000) base = taxable * 0.10 - 97500;
+ else if (taxable <= 6949000) base = taxable * 0.20 - 427500;
+ else if (taxable <= 8999000) base = taxable * 0.23 - 636000;
+ else if (taxable <= 17999000) base = taxable * 0.33 - 1536000;
+ else if (taxable <= 39999000) base = taxable * 0.40 - 2796000;
+ else base = taxable * 0.45 - 4796000;
+ return Math.max(0, base * 1.021);
+}
+
+function getState() {
+ const sales = Math.max(0, Number(document.getElementById("sales").value) || 0);
+ const expenses = Math.max(0, Number(document.getElementById("expenses").value) || 0);
+ const otherDed = Math.max(0, Number(document.getElementById("otherDed").value) || 0);
+ const bizRatio = Number(document.getElementById("bizType").value) || 0.5;
+ const regTax = Math.max(0, Number(document.getElementById("regTax").value) || 0);
+ const nonReg80 = Math.max(0, Number(document.getElementById("nonRegJanSep").value) || 0);
+ const nonReg50 = Math.max(0, Number(document.getElementById("nonRegOctDec").value) || 0);
+
+ const salesTax = Math.round(sales * 10 / 110);
+ const vat2wari = { key: "m2wari", ded: Math.round(salesTax * 0.8), pay: Math.round(salesTax * 0.2) };
+ const vatSimple = { key: "mSimple", ded: Math.round(salesTax * bizRatio), pay: Math.max(0, salesTax - Math.round(salesTax * bizRatio)) };
+ const actualDed = Math.round(regTax + nonReg80 * 0.8 + nonReg50 * 0.5);
+ const vatActual = { key: "mActual", ded: actualDed, pay: Math.max(0, salesTax - actualDed) };
+ const vatRows = [vat2wari, vatSimple, vatActual];
+ const minVat = Math.min(...vatRows.map(r => r.pay));
+ const maxVat = Math.max(...vatRows.map(r => r.pay));
+
+ const profit = Math.max(0, sales - expenses);
+ const tiers = [
+  { key: "f65", ded: 650000 },
+  { key: "f55", ded: 550000 },
+  { key: "f10", ded: 100000 },
+  { key: "f0", ded: 0 }
+ ];
+ const incomeRows = tiers.map(t => {
+  const natTaxable = Math.max(0, profit - t.ded - otherDed - 480000);
+  const resTaxable = Math.max(0, profit - t.ded - otherDed - 430000);
+  const natTax = incomeTaxNational(natTaxable);
+  const resTax = resTaxable * 0.10;
+  return { ...t, natTaxable, totalTax: Math.round(natTax + resTax) };
+ });
+ const whiteTax = incomeRows[incomeRows.length - 1].totalTax;
+ incomeRows.forEach(r => { r.saving = Math.max(0, whiteTax - r.totalTax); });
+
+ return { sales, expenses, otherDed, bizRatio, salesTax, vatRows, minVat, maxVat, incomeRows };
+}
+
+function render() {
+ const t = i18n[lang];
+ const s = getState();
+ document.getElementById("salesTaxMeta").textContent = lang === "ja"
+  ? `売上にかかる仮受消費税（10%内税換算目安）：${fmt(s.salesTax)}`
+  : lang === "zh"
+   ? `销售销项消费税估算（按10%含税折算）：${fmt(s.salesTax)}`
+   : `Estimated Output VAT on Sales (10% tax-incl.): ${fmt(s.salesTax)}`;
+
+ const bestVat = s.vatRows.find(r => r.pay === s.minVat);
+ document.getElementById("vatBody").innerHTML = s.vatRows.map(r => {
+  const isBest = r.pay === s.minVat;
+  return `<tr class="${isBest ? "best-row" : ""}">
+   <td>${t[r.key]}${isBest ? `<span class="best-pill">${t.best}</span>` : ""}</td>
+   <td>${fmt(r.ded)}</td>
+   <td>${fmt(r.pay)}</td>
+  </tr>`;
+ }).join("");
+ document.getElementById("vatSummary").textContent = lang === "ja"
+  ? `最安は「${t[bestVat.key]}」で ${fmt(bestVat.pay)}（最高方式比 ${fmt(s.maxVat - s.minVat)} の節税）`
+  : lang === "zh"
+   ? `最低方式为「${t[bestVat.key]}」：${fmt(bestVat.pay)}（较最高方式节省 ${fmt(s.maxVat - s.minVat)}）`
+   : `Lowest option: ${t[bestVat.key]} at ${fmt(bestVat.pay)} (saves ${fmt(s.maxVat - s.minVat)} vs highest option).`;
+
+ document.getElementById("incomeBody").innerHTML = s.incomeRows.map((r, idx) => {
+  const isBest = idx === 0 && r.saving > 0;
+  return `<tr class="${isBest ? "best-row" : ""}">
+   <td>${t[r.key]}${isBest ? `<span class="best-pill">${t.best}</span>` : ""}</td>
+   <td>${fmt(r.natTaxable)}</td>
+   <td>${fmt(r.totalTax)}</td>
+   <td>${r.saving > 0 ? "+" + fmt(r.saving) : "—"}</td>
+  </tr>`;
+ }).join("");
+ const save65 = s.incomeRows[0].saving;
+ document.getElementById("incomeSummary").textContent = lang === "ja"
+  ? `青色申告65万円控除（e-Tax）により、白色申告比で年間 約 ${fmt(save65)} の節税効果が見込めます。`
+  : lang === "zh"
+   ? `使用蓝表65万日元扣除（e-Tax），预计较白表申报每年节省约 ${fmt(save65)}。`
+   : `Blue Return ¥650k (e-Tax) saves approximately ${fmt(save65)}/year compared to a White Return.`;
+}
+
+function setLang(next) {
+ lang = next;
+ document.documentElement.lang = next;
+ document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === next));
+ document.querySelectorAll("[data-i18n]").forEach(el => {
+  const k = el.dataset.i18n;
+  if (i18n[lang][k]) {
+   if (k === "note2wari") el.innerHTML = i18n[lang][k];
+   else el.textContent = i18n[lang][k];
+  }
+ });
+ render();
+}
+
+document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", render));
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+ const p = b.dataset.preset;
+ if (p === "freelance") { sales.value = 8800000; expenses.value = 2200000; otherDed.value = 900000; bizType.value = "0.5"; regTax.value = 140000; nonRegJanSep.value = 40000; nonRegOctDec.value = 20000; }
+ if (p === "creator") { sales.value = 5500000; expenses.value = 1400000; otherDed.value = 650000; bizType.value = "0.5"; regTax.value = 90000; nonRegJanSep.value = 25000; nonRegOctDec.value = 15000; }
+ if (p === "retail") { sales.value = 9900000; expenses.value = 6800000; otherDed.value = 850000; bizType.value = "0.8"; regTax.value = 560000; nonRegJanSep.value = 40000; nonRegOctDec.value = 20000; }
+ render();
+}));
+
+document.getElementById("downloadCsv").addEventListener("click", () => {
+ const s = getState();
+ const t = i18n[lang];
+ const lines = [
+  "Category,Item,Metric1,Metric2,Metric3",
+  ...s.vatRows.map(r => `VAT,${t[r.key]},${r.ded},${r.pay},`),
+  ...s.incomeRows.map(r => `IncomeTax,${t[r.key]},${r.natTaxable},${r.totalTax},${r.saving}`)
+ ];
+ const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = "shinkokusnap-fy2026-tax-comparison.csv";
+ a.click();
+});
+
+render();
+</script>
+</body>
+</html>
