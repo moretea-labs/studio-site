@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafafa">
+<title>Peritoneal Dialysis Fluid Balance &amp; Lab Log App Guide (2027) | Moretea Lab</title>
+<meta name="description" content="How to track peritoneal dialysis fill/drain volumes, net ultrafiltration, blood pressure, weight, and lab unit trends (µmol/L vs mg/dL) offline on iPhone without accounts or cloud uploads.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/guides/dialysis-fluid-balance-tracking/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261208-product-hub">
+<link rel="stylesheet" href="/product-site.css?v=20261209-amie-craft">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Peritoneal Dialysis Fluid Balance &amp; Lab Log App Guide (2027)">
+<meta property="og:description" content="Compare paper notebooks, spreadsheets, and offline iPhone dialysis logs for CAPD/APD ultrafiltration, daily fluid balance, and clinic-ready lab trend records.">
+<meta property="og:url" content="https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peritoneal Dialysis Fluid Balance &amp; Lab Log App Guide (2027)">
+<meta name="twitter:description" content="Practical guide to tracking PD fill/drain net ultrafiltration, daily intake/output, and mixed lab units privately on iPhone.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-shenbaobao-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Peritoneal Dialysis Fluid Balance & Lab Log App Guide (2027)","description":"Practical comparison of paper notebooks, spreadsheets, and on-device iPhone dialysis logs for peritoneal dialysis fill/drain volumes, net ultrafiltration, vitals, and lab trend records.","url":"https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/en/"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/en/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://moretea-lab.tech/en/#guides"},{"@type":"ListItem","position":3,"name":"Peritoneal Dialysis Fluid Balance & Lab Log Guide","item":"https://moretea-lab.tech/guides/peritoneal-dialysis-fluid-balance-log-app/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is net ultrafiltration calculated for a peritoneal dialysis exchange?","acceptedAnswer":{"@type":"Answer","text":"Net ultrafiltration (UF) for a single exchange is calculated as Drain Volume minus Fill (Infusion) Volume, using the same unit (typically mL). Adding all exchanges for the day gives the total 24-hour net ultrafiltration. Always follow your dialysis team's instructions for how to record initial drain, bags, and fluid targets."}},{"@type":"Question","name":"Why do creatinine lab reports use µmol/L in some hospitals and mg/dL in others?","acceptedAnswer":{"@type":"Answer","text":"Different regions and labs report serum creatinine in SI units (µmol/L, common in Europe, Hong Kong, Mainland China, and Canada) or conventional units (mg/dL, common in the US and Taiwan). To compare values across reports consistently, convert them using the standard factor: 1 mg/dL ≈ 88.4 µmol/L."}},{"@type":"Question","name":"Does Renavela upload my dialysis logs to third-party servers?","acceptedAnswer":{"@type":"Answer","text":"No. Renavela stores your peritoneal dialysis, hemodialysis, medication, blood pressure, and lab records locally on your iPhone by default, with zero ads and no mandatory account sign-up."}},{"@type":"Question","name":"Does this guide or app provide medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Both this guide and Renavela are record-keeping and arithmetic organization tools designed to help you prepare structured logs for clinic visits. Always consult your nephrologist or dialysis nurse for treatment decisions, fluid limits, and prescriptions."}}]}</script>
+<style>
+.cmp-wrap{margin:24px 0 28px;overflow-x:auto}
+.cmp-table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.5;min-width:600px}
+.cmp-table th,.cmp-table td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(28,25,23,.12);vertical-align:top}
+.cmp-table th{font-weight:600;background:rgba(28,25,23,.04)}
+.callout-box{margin:22px 0;padding:16px 20px;border-radius:14px;background:rgba(30,111,120,.06);border:1px solid rgba(30,111,120,.18);font-size:.94rem;line-height:1.65}
+</style>
+</head>
+<body class="sub-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+ <a class="brand" href="/en/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
+ <nav class="site-nav" aria-label="Main navigation"><a href="/en/#products">All Products</a><a href="/en/shenbaobao/">Renavela</a><a href="/tools/pd-clinic-log/">PD Log Tool</a><a href="/guides/dialysis-fluid-balance-tracking/" lang="zh-CN">中文</a></nav>
+</header>
+<main id="main">
+ <article class="guide-article">
+  <p class="guide-kicker">Guide · Peritoneal Dialysis &amp; Kidney Care Logs</p>
+  <h1>Peritoneal Dialysis Fluid Balance &amp; Lab Log App Guide (2027)</h1>
+  <p class="guide-lead">Keeping consistent records for peritoneal dialysis (CAPD/APD), urine output, daily weight, blood pressure, and multi-hospital lab results shouldn’t require fighting spreadsheets or creating cloud health accounts. Here is a practical comparison of logging workflows and what to look for in a local-first iPhone dialysis log.</p>
+
+  <div class="callout-box">
+   <strong>Record-keeping notice:</strong> This guide covers personal record organization and arithmetic unit conversion only. It does not provide medical advice, diagnosis, or treatment recommendations. Always follow your nephrologist’s or dialysis unit’s instructions for fluid targets, bag strengths, and lab interpretation.
+  </div>
+
+  <h2>What to record for each PD exchange and clinic visit</h2>
+  <p>Most peritoneal dialysis clinics ask patients or caregivers to bring a concise summary covering four areas:</p>
+  <ul>
+   <li><strong>Exchange fill &amp; drain volumes (mL):</strong> Infusion volume, drain volume, dwell time, and the resulting net ultrafiltration (<code>Drain − Fill</code>).</li>
+   <li><strong>24-hour fluid balance overview:</strong> Daily oral fluid intake, residual urine output, and total daily net UF recorded in the same unit.</li>
+   <li><strong>Vitals &amp; weight trends:</strong> Morning weight, home blood pressure readings, and any notes about fluid overload or discomfort to raise with your care team.</li>
+   <li><strong>Recurring lab results:</strong> Serum creatinine, potassium, phosphorus, hemoglobin, and albumin—noting the exact unit (for example, <code>µmol/L</code> vs. <code>mg/dL</code>) so values from different clinics stay comparable.</li>
+  </ul>
+
+  <h2>Comparison: Paper notebook vs. spreadsheet vs. offline iPhone log</h2>
+  <div class="cmp-wrap">
+   <table class="cmp-table">
+    <thead>
+     <tr>
+      <th>Feature</th>
+      <th>Paper Notebook</th>
+      <th>Spreadsheet (Excel / Sheets)</th>
+      <th>Renavela (iPhone, Offline)</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td><strong>Daily PD Fill/Drain Net UF</strong></td>
+      <td>Manual subtraction each bag</td>
+      <td>Custom formulas needed</td>
+      <td>Automatic per-exchange &amp; daily UF total</td>
+     </tr>
+     <tr>
+      <td><strong>Mobile entry speed</strong></td>
+      <td>Fast at bedside, hard to total</td>
+      <td>Fiddly on phone screens</td>
+      <td>One-handed entry designed for iPhone</td>
+     </tr>
+     <tr>
+      <td><strong>Lab unit consistency</strong></td>
+      <td>Easy to mix µmol/L &amp; mg/dL</td>
+      <td>Requires manual conversion</td>
+      <td>Structured lab trends across visits</td>
+     </tr>
+     <tr>
+      <td><strong>Reminders (exchanges &amp; meds)</strong></td>
+      <td>None</td>
+      <td>None</td>
+      <td>Built-in recurring schedules</td>
+     </tr>
+     <tr>
+      <td><strong>Account &amp; cloud requirement</strong></td>
+      <td>None (local paper)</td>
+      <td>Often tied to cloud drive</td>
+      <td>Zero mandatory account, 100% on-device</td>
+     </tr>
+     <tr>
+      <td><strong>Clinic-visit review</strong></td>
+      <td>Flipping pages during consult</td>
+      <td>Zooming small grid rows</td>
+      <td>Clean trends ready to show on screen</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+  <h2>Free browser tools for quick calculations &amp; printable logs</h2>
+  <p>If you want to run a quick calculation or print an A4 log sheet without installing an app, try our browser-local utilities (zero sign-up, zero server upload):</p>
+  <ul>
+   <li><a href="/tools/pd-clinic-log/"><strong>PD Ultrafiltration &amp; A4 Clinic Log Generator</strong></a> — calculate exchange net UF and print a clean clinic-visit log sheet directly from your browser.</li>
+   <li><a href="/tools/egfr-creatinine-converter/"><strong>Creatinine µmol/L ↔ mg/dL Converter &amp; CKD-EPI 2021 eGFR Calculator</strong></a> — convert mixed lab units (<code>1 mg/dL ≈ 88.4 µmol/L</code>) and keep a local scratchpad before appointments.</li>
+  </ul>
+
+  <h2>When a dedicated offline app fits better</h2>
+  <p>If you or a family member track multiple exchanges, blood pressure, weight, medications, and labs every single day, <a href="/en/shenbaobao/"><strong>Renavela</strong></a> (also known as 肾宝保) keeps everything on one calm iPhone screen with no ads, no mandatory account, and on-device storage by default.</p>
+  <p><a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">Download Renavela on the App Store</a></p>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How is net ultrafiltration calculated for a peritoneal dialysis exchange?</h3>
+  <p>Net ultrafiltration (UF) for one exchange equals <code>Drain Volume − Fill (Infusion) Volume</code> in the same unit (usually mL). Summing all exchanges over 24 hours gives the total daily net UF. Follow your dialysis team’s guidance for recording initial drains and targets.</p>
+
+  <h3>Why do creatinine lab reports use µmol/L in some hospitals and mg/dL in others?</h3>
+  <p>Hospitals in Mainland China, Hong Kong, Europe, and Canada typically report serum creatinine in <code>µmol/L</code>, while clinics in the US and Taiwan commonly use <code>mg/dL</code>. Converting with the standard factor (<code>1 mg/dL ≈ 88.4 µmol/L</code>) prevents mixing scales when viewing historical trends.</p>
+
+  <h3>Is my data uploaded to the cloud?</h3>
+  <p>No. Renavela stores your logs locally on your iPhone by default with zero ads and no mandatory sign-up.</p>
+ </article>
+</main>
+<footer class="p-footer">
+ <div class="p-footer-inner wrap">
+  <span>© 2027 Moretea Lab</span>
+  <div class="p-footer-links"><a href="/en/shenbaobao/">Renavela</a><a href="/shenbaobao/privacy/">Privacy</a><a href="/shenbaobao/support/">Support</a><a href="/en/">Moretea Lab</a></div>
+ </div>
+</footer>
+</body>
+</html>
