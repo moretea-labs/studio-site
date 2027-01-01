@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>Free Kindle My Clippings.txt to Markdown Converter (Dedup &amp; Notes) | Leafspan · Moretea Lab</title>
+<meta name="description" content="Convert Kindle My Clippings.txt highlights, notes, and bookmarks into clean grouped Markdown (.md) with duplicate removal, callout styles, and YAML frontmatter. 100% browser-local, zero signup.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/kindle-clippings-to-markdown/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leafspan · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Kindle My Clippings.txt to Markdown Converter — Zero Signup, 100% Local">
+<meta property="og:description" content="Turn Kindle My Clippings.txt into clean plain .md reading notes grouped by book, with overlapping highlight deduplication, attached notes, and YAML frontmatter.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/kindle-clippings-to-markdown/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<meta property="og:image:alt" content="Leafspan Kindle Clippings to Markdown Converter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Kindle My Clippings.txt to Markdown Converter">
+<meta name="twitter:description" content="Parse Kindle My Clippings.txt into clean Markdown notes with dedup, attached notes, and YAML frontmatter — 100% locally in your browser.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kindle Clippings to Markdown Converter",
+  "url": "https://moretea-lab.tech/tools/kindle-clippings-to-markdown/",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free browser-local tool that parses Kindle My Clippings.txt (English and Chinese locales) into clean Markdown reading notes grouped by book, removing duplicate highlights and attaching notes right beneath matching quotes.",
+  "featureList": "Drag-and-drop My Clippings.txt upload, English and Chinese Kindle clipping parser, Overlapping highlight deduplication, Book filter and keyword search, Blockquote / Bullet / Callout Markdown styles, YAML frontmatter for Leafspan and Obsidian, One-click Copy and .md file download, 100% client-side privacy",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Moretea Lab",
+    "url": "https://moretea-lab.tech/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Moretea Lab",
+      "item": "https://moretea-lab.tech/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Tools",
+      "item": "https://moretea-lab.tech/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kindle Clippings to Markdown",
+      "item": "https://moretea-lab.tech/tools/kindle-clippings-to-markdown/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where do I find My Clippings.txt on my Kindle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect your Kindle to your Mac or PC via USB, open the Kindle drive, navigate to the documents folder, and copy My Clippings.txt directly into the drop zone above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool remove duplicate Kindle highlights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Kindle appends a new entry every time you adjust a highlight boundary. Enable Remove duplicates to automatically collapse exact and overlapping highlights from the same book, keeping the longest version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it support Chinese Kindle My Clippings.txt files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The parser recognizes both English headers (Your Highlight / Your Note / Your Bookmark, on page, Location, Added on) and Chinese headers (您在位置 / 您在页 / 的标注 / 的笔记 / 的书签 / 添加于)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my My Clippings.txt file uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing, deduplication, and Markdown export run 100% locally in your browser using JavaScript. Your reading notes and book lists never leave your device."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#F7F3EE;
+  --surface:#FFFDF9;
+  --surface-2:#F0EAE1;
+  --ink:#1E2421;
+  --muted:#5B655F;
+  --accent:#2F5D50;
+  --accent-hover:#23483E;
+  --accent-soft:#E6F0EC;
+  --border:#DDD5C9;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px}
+.brand-badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;letter-spacing:.02em}
+.nav-right{display:flex;align-items:center;gap:14px;font-size:14px}
+.lang-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.lang-btn{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.hero{padding:28px 0 18px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.22;letter-spacing:-.02em}
+.subtitle{margin:0;color:var(--muted);max-width:780px;font-size:15.5px}
+.controls-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 16px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.ctrl-group{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+select,input[type="text"],input[type="search"]{font-family:var(--sans);font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink)}
+.check-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:500;cursor:pointer;user-select:none;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border)}
+.check-label input{accent-color:var(--accent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn-soft:hover{background:#d7e7e1}
+.dropzone{border:1.5px dashed var(--border);border-radius:12px;padding:12px 16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;transition:.15s}
+.dropzone.dragover{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone-text{font-size:13.5px;color:var(--muted)}
+.dropzone-text strong{color:var(--ink)}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.filter-row select{min-width:220px;max-width:360px}
+.filter-row input[type="search"]{min-width:200px;flex:1;max-width:320px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.pane-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;gap:8px;flex-wrap:wrap}
+.pane-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--bg)}
+textarea{width:100%;min-height:420px;border:0;padding:14px;font-family:var(--mono);font-size:13px;line-height:1.55;resize:vertical;background:var(--surface);color:var(--ink);outline:none}
+.stats-bar{display:flex;flex-wrap:wrap;gap:16px;padding:10px 14px;border-top:1px solid var(--border);background:#FAF7F2;font-size:12.5px;color:var(--muted)}
+.stats-bar strong{color:var(--ink)}
+.status-msg{font-size:12.5px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+.status-msg.err{display:block;background:#FDECEC;color:#9B2226;border:1px solid #F5C2C7}
+.status-msg.ok{display:block;background:var(--accent-soft);color:var(--accent);border:1px solid #C2DDD4}
+.cta-card{margin:26px 0;padding:22px 24px;background:linear-gradient(135deg,#24483E 0%,#2F5D50 100%);color:#fff;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cta-card h2{margin:0 0 6px;font-size:20px}
+.cta-card p{margin:0;color:rgba(255,255,255,.88);max-width:640px;font-size:14.5px}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btn{background:#fff;color:#1E3F36;font-weight:700;padding:10px 16px;border-radius:10px;font-size:14px;display:inline-block}
+.cta-btn:hover{text-decoration:none;background:#F4F8F6}
+.cta-btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);font-weight:600;padding:10px 14px;border-radius:10px;font-size:14px;display:inline-block}
+.cta-btn-ghost:hover{text-decoration:none;background:rgba(255,255,255,.22)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.info-card h3{margin:0 0 6px;font-size:15.5px}
+.info-card p{margin:0;font-size:13.8px;color:var(--muted)}
+.faq{margin:26px 0 36px}
+.faq h2{font-size:20px;margin:0 0 12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;font-size:14.5px}
+.faq details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);padding:20px 0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="/tools/">
+    <span>Moretea Lab</span>
+    <span class="brand-badge">Leafspan Free Tool</span>
+  </a>
+  <div class="nav-right">
+    <a href="/tools/" data-i18n="navTools">All Free Tools</a>
+    <a href="/tools/markdown-study-formatter/" data-i18n="navFormatter">Study Formatter</a>
+    <a href="/en/leafspan/">Leafspan</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="langEn">EN</button>
+      <button type="button" class="lang-btn" id="langZh">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="crumb"><a href="/en/">Moretea Lab</a> / <a href="/tools/" data-i18n="navTools">Free Tools</a> / <span data-i18n="crumbSelf">Kindle Clippings to Markdown</span></div>
+    <h1 data-i18n="h1">Free Kindle My Clippings.txt to Markdown Converter</h1>
+    <p class="subtitle" data-i18n="subtitle">Turn Kindle highlights, notes, and bookmarks (English &amp; Chinese locales) into clean, grouped plain-text Markdown (.md) notes. Automatically deduplicates overlapping highlights and attaches your notes beneath matching quotes — 100% locally in your browser.</p>
+  </section>
+
+  <section class="controls-card" aria-label="Conversion options">
+    <div class="ctrl-group">
+      <label class="ctrl">
+        <span data-i18n="lblStyle">Output Style</span>
+        <select id="styleMode">
+          <option value="blockquote" data-i18n="optQuote">Blockquote (&gt; quote)</option>
+          <option value="callout" data-i18n="optCallout">Callout (&gt; [!quote])</option>
+          <option value="bullet" data-i18n="optBullet">Bullet list (- quote)</option>
+        </select>
+      </label>
+      <label class="check-label"><input type="checkbox" id="optDedup" checked> <span data-i18n="lblDedup">Remove duplicates</span></label>
+      <label class="check-label"><input type="checkbox" id="optMeta" checked> <span data-i18n="lblMeta">Location &amp; date</span></label>
+      <label class="check-label"><input type="checkbox" id="optFrontmatter" checked> <span data-i18n="lblFm">YAML frontmatter</span></label>
+      <label class="check-label"><input type="checkbox" id="optBookmarks"> <span data-i18n="lblBookmarks">Include bookmarks</span></label>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-soft" id="btnSample" data-i18n="btnSample">Load Sample</button>
+      <button type="button" class="btn" id="btnCopy" data-i18n="btnCopy">Copy Markdown</button>
+      <button type="button" class="btn btn-primary" id="btnDownload" data-i18n="btnDownload">Download .md</button>
+    </div>
+  </section>
+
+  <div class="dropzone" id="dropzone">
+    <div class="dropzone-text" data-i18n="dropText"><strong>Drop your My Clippings.txt file here</strong> or pick it from your Kindle's <code>documents/</code> folder.</div>
+    <div class="btn-row">
+      <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+      <button type="button" class="btn" id="btnPick" data-i18n="btnPick">Choose .txt File</button>
+      <button type="button" class="btn" id="btnClear" data-i18n="btnClear">Clear</button>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <select id="bookFilter" aria-label="Filter by book">
+      <option value="__ALL__" data-i18n="allBooks">All books</option>
+    </select>
+    <input type="search" id="searchInput" placeholder="Search highlights or notes..." data-i18n-ph="searchPh" aria-label="Search highlights or notes">
+  </div>
+
+  <div id="statusMsg" class="status-msg" role="status"></div>
+
+  <section class="grid">
+    <div class="pane">
+      <div class="pane-head">
+        <span data-i18n="inputTitle">Kindle My Clippings.txt Input</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="btnPaste" data-i18n="btnPaste">Paste</button>
+        </div>
+      </div>
+      <textarea id="inputArea" spellcheck="false" placeholder="Paste contents of My Clippings.txt here..."></textarea>
+      <div class="stats-bar">
+        <span><span data-i18n="stBooks">Books</span>: <strong id="stBooks">0</strong></span>
+        <span><span data-i18n="stHighlights">Highlights</span>: <strong id="stHighlights">0</strong></span>
+        <span><span data-i18n="stNotes">Notes</span>: <strong id="stNotes">0</strong></span>
+        <span><span data-i18n="stDeduped">Deduped</span>: <strong id="stDeduped">0</strong></span>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <span data-i18n="outputTitle">Clean Markdown (.md) Output</span>
+        <div class="pane-actions">
+          <button type="button" class="mini-btn" id="btnCopyMini" data-i18n="btnCopyShort">Copy</button>
+          <button type="button" class="mini-btn" id="btnDownloadMini" data-i18n="btnDownloadShort">.md</button>
+        </div>
+      </div>
+      <textarea id="outputArea" readonly spellcheck="false" placeholder="Converted Markdown will appear here..."></textarea>
+      <div class="stats-bar">
+        <span><span data-i18n="stChars">Characters</span>: <strong id="stChars">0</strong></span>
+        <span><span data-i18n="stShown">Showing</span>: <strong id="stShown">0</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2 data-i18n="ctaTitle">Keep your reading notes, PDFs, and outlines in plain .md files</h2>
+      <p data-i18n="ctaDesc">Leafspan is a local-first Mac &amp; iPad knowledge studio built around real Markdown files and deep PDF annotation linking — no proprietary database, no cloud lock-in, instant offline search.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="/en/leafspan/" data-i18n="ctaPrimary">Explore Leafspan</a>
+      <a class="cta-btn-ghost" href="/guides/obsidian-marginnote-alternative-mac-ipad-pdf/" data-i18n="ctaSecondary">Compare PKM Apps</a>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <h3 data-i18n="card1Title">Smart Duplicate Cleanup</h3>
+      <p data-i18n="card1Desc">Kindle appends a new block every time you extend a highlight. Enable deduplication to automatically keep the complete, longest highlight and drop partial repeats.</p>
+    </div>
+    <div class="info-card">
+      <h3 data-i18n="card2Title">Notes Paired With Quotes</h3>
+      <p data-i18n="card2Desc">Personal notes added at the same location or page are attached directly beneath their matching highlight so your thoughts stay connected to context.</p>
+    </div>
+    <div class="info-card">
+      <h3 data-i18n="card3Title">EN &amp; 中文 Kindle Support</h3>
+      <p data-i18n="card3Desc">Works seamlessly with both English and Chinese Kindle firmware formats, grouping mixed-language libraries cleanly into standard YAML-ready Markdown.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <details>
+      <summary data-i18n="faq1Q">Where do I find My Clippings.txt on my Kindle?</summary>
+      <p data-i18n="faq1A">Connect your Kindle to your Mac or PC via USB, open the Kindle drive, navigate to the documents folder, and copy My Clippings.txt directly into the drop zone above.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2Q">Does this tool remove duplicate Kindle highlights?</summary>
+      <p data-i18n="faq2A">Yes. Kindle appends a new entry every time you adjust a highlight boundary. Enable Remove duplicates to automatically collapse exact and overlapping highlights from the same book, keeping the longest version.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3Q">Does it support Chinese Kindle My Clippings.txt files?</summary>
+      <p data-i18n="faq3A">Yes. The parser recognizes both English headers (Your Highlight / Your Note / Your Bookmark, on page, Location, Added on) and Chinese headers (您在位置 / 您在页 / 的标注 / 的笔记 / 的书签 / 添加于).</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4Q">Is my My Clippings.txt file uploaded to a server?</summary>
+      <p data-i18n="faq4A">No. Parsing, deduplication, and Markdown export run 100% locally in your browser using JavaScript. Your reading notes and book lists never leave your device.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <span>© 2027 Moretea Lab · <a href="/en/leafspan/">Leafspan</a></span>
+    <span><a href="/tools/">Free Tools</a> · <a href="/tools/opml-to-markdown-converter/">OPML → Markdown</a> · <a href="/tools/markdown-to-mindmap/">Markdown → Mind Map</a> · <a href="/tools/markdown-study-formatter/">Study Formatter</a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const SAMPLE_TEXT = `How to Take Smart Notes (Sönke Ahrens)
+- Your Highlight on page 42 | Location 612-615 | Added on Monday, December 14, 2026 8:15:22 PM
+
+Writing is not what follows research, learning and studying, it is the medium of all this work.
+==========
+How to Take Smart Notes (Sönke Ahrens)
+- Your Highlight on page 42 | Location 612-618 | Added on Monday, December 14, 2026 8:15:40 PM
+
+Writing is not what follows research, learning and studying, it is the medium of all this work. If you understand something well enough to write it clearly, you truly own it.
+==========
+How to Take Smart Notes (Sönke Ahrens)
+- Your Note on page 42 | Location 618 | Added on Monday, December 14, 2026 8:16:05 PM
+
+Connect this to Leafspan daily plain-text reading workflow.
+==========
+How to Take Smart Notes (Sönke Ahrens)
+- Your Bookmark on page 55 | Location 840 | Added on Tuesday, December 15, 2026 7:20:00 AM
+
+
+==========
+深度工作 (卡尔·纽波特)
+- 您在页 18（位置 #274-279）的标注 | 添加于 2026年12月20日星期日 上午9:12:30
+
+深度工作是指在无干扰的状态下专注进行职业活动，这种努力能够把你的认知能力推向极限。
+==========
+深度工作 (卡尔·纽波特)
+- 您在位置 #279 的笔记 | 添加于 2026年12月20日星期日 上午9:13:02
+
+每天早晨保留 90 分钟离线阅读与写作块。
+==========`;
+
+  const I18N = {
+    en: {
+      navTools: "All Free Tools",
+      navFormatter: "Study Formatter",
+      crumbSelf: "Kindle Clippings to Markdown",
+      h1: "Free Kindle My Clippings.txt to Markdown Converter",
+      subtitle: "Turn Kindle highlights, notes, and bookmarks (English & Chinese locales) into clean, grouped plain-text Markdown (.md) notes. Automatically deduplicates overlapping highlights and attaches your notes beneath matching quotes — 100% locally in your browser.",
+      lblStyle: "Output Style",
+      optQuote: "Blockquote (> quote)",
+      optCallout: "Callout (> [!quote])",
+      optBullet: "Bullet list (- quote)",
+      lblDedup: "Remove duplicates",
+      lblMeta: "Location & date",
+      lblFm: "YAML frontmatter",
+      lblBookmarks: "Include bookmarks",
+      btnSample: "Load Sample",
+      btnCopy: "Copy Markdown",
+      btnDownload: "Download .md",
+      dropText: "<strong>Drop your My Clippings.txt file here</strong> or pick it from your Kindle's <code>documents/</code> folder.",
+      btnPick: "Choose .txt File",
+      btnClear: "Clear",
+      allBooks: "All books",
+      searchPh: "Search highlights or notes...",
+      inputTitle: "Kindle My Clippings.txt Input",
+      outputTitle: "Clean Markdown (.md) Output",
+      btnPaste: "Paste",
+      btnCopyShort: "Copy",
+      btnDownloadShort: ".md",
+      stBooks: "Books",
+      stHighlights: "Highlights",
+      stNotes: "Notes",
+      stDeduped: "Deduped",
+      stChars: "Characters",
+      stShown: "Showing",
+      ctaTitle: "Keep your reading notes, PDFs, and outlines in plain .md files",
+      ctaDesc: "Leafspan is a local-first Mac & iPad knowledge studio built around real Markdown files and deep PDF annotation linking — no proprietary database, no cloud lock-in, instant offline search.",
+      ctaPrimary: "Explore Leafspan",
+      ctaSecondary: "Compare PKM Apps",
+      card1Title: "Smart Duplicate Cleanup",
+      card1Desc: "Kindle appends a new block every time you extend a highlight. Enable deduplication to automatically keep the complete, longest highlight and drop partial repeats.",
+      card2Title: "Notes Paired With Quotes",
+      card2Desc: "Personal notes added at the same location or page are attached directly beneath their matching highlight so your thoughts stay connected to context.",
+      card3Title: "EN & 中文 Kindle Support",
+      card3Desc: "Works seamlessly with both English and Chinese Kindle firmware formats, grouping mixed-language libraries cleanly into standard YAML-ready Markdown.",
+      faqTitle: "Frequently Asked Questions",
+      faq1Q: "Where do I find My Clippings.txt on my Kindle?",
+      faq1A: "Connect your Kindle to your Mac or PC via USB, open the Kindle drive, navigate to the documents folder, and copy My Clippings.txt directly into the drop zone above.",
+      faq2Q: "Does this tool remove duplicate Kindle highlights?",
+      faq2A: "Yes. Kindle appends a new entry every time you adjust a highlight boundary. Enable Remove duplicates to automatically collapse exact and overlapping highlights from the same book, keeping the longest version.",
+      faq3Q: "Does it support Chinese Kindle My Clippings.txt files?",
+      faq3A: "Yes. The parser recognizes both English headers (Your Highlight / Your Note / Your Bookmark, on page, Location, Added on) and Chinese headers (您在位置 / 您在页 / 的标注 / 的笔记 / 的书签 / 添加于).",
+      faq4Q: "Is my My Clippings.txt file uploaded to a server?",
+      faq4A: "No. Parsing, deduplication, and Markdown export run 100% locally in your browser using JavaScript. Your reading notes and book lists never leave your device.",
+      copied: "Copied Markdown to clipboard.",
+      loadedFile: "Loaded file: ",
+      emptyCopy: "Nothing to copy yet.",
+      noteLabel: "Note"
+    },
+    zh: {
+      navTools: "全部免费工具",
+      navFormatter: "学习笔记排版",
+      crumbSelf: "Kindle 标注转 Markdown",
+      h1: "免费 Kindle My Clippings.txt 转 Markdown 工具",
+      subtitle: "将 Kindle 英文与中文系统的标注、笔记、书签一键整理为按书分组的纯净 Markdown (.md) 文件。自动去重重叠高亮，并将笔记挂接到对应高亮下方，100% 浏览器本地处理，零上传。",
+      lblStyle: "输出样式",
+      optQuote: "引用块 (> quote)",
+      optCallout: "Callout 卡片 (> [!quote])",
+      optBullet: "无序列表 (- quote)",
+      lblDedup: "自动去重",
+      lblMeta: "保留位置与时间",
+      lblFm: "YAML Frontmatter",
+      lblBookmarks: "包含书签",
+      btnSample: "载入示例",
+      btnCopy: "复制 Markdown",
+      btnDownload: "下载 .md",
+      dropText: "<strong>拖拽 My Clippings.txt 到这里</strong>，或从 Kindle 盘符 <code>documents/</code> 目录中选择。",
+      btnPick: "选择 .txt 文件",
+      btnClear: "清空",
+      allBooks: "全部书籍",
+      searchPh: "搜索高亮或笔记内容...",
+      inputTitle: "Kindle My Clippings.txt 输入",
+      outputTitle: "纯净 Markdown (.md) 输出",
+      btnPaste: "粘贴",
+      btnCopyShort: "复制",
+      btnDownloadShort: ".md",
+      stBooks: "书籍",
+      stHighlights: "标注",
+      stNotes: "笔记",
+      stDeduped: "已去重",
+      stChars: "字符数",
+      stShown: "当前显示",
+      ctaTitle: "用纯文本 .md 文件长期保存你的阅读标注与 PDF 笔记",
+      ctaDesc: "Leafspan 是面向 Mac 与 iPad 的本地优先知识工作室，围绕真实 Markdown 文件与 PDF 双向批注打造，无私有数据库、无云端锁定，离线秒搜。",
+      ctaPrimary: "了解 Leafspan",
+      ctaSecondary: "PKM 软件对比",
+      card1Title: "智能高亮去重",
+      card1Desc: "在 Kindle 上每次调整划线范围都会追加新记录。开启去重后自动合并同书重叠标注，仅保留最完整版本。",
+      card2Title: "笔记自动贴合原文",
+      card2Desc: "同位置或同页码写下的个人笔记会自动挂载到对应高亮下方，复习时上下文一目了然。",
+      card3Title: "中英文 Kindle 双语解析",
+      card3Desc: "同时兼容英文与中文 Kindle 固件格式，混合语言书库也能整洁输出为带 YAML 的标准 Markdown。",
+      faqTitle: "常见问题",
+      faq1Q: "在哪里找到 Kindle 的 My Clippings.txt？",
+      faq1A: "用数据线将 Kindle 连接到电脑，打开 Kindle 磁盘下的 documents 文件夹，找到 My Clippings.txt 拖入上方区域即可。",
+      faq2Q: "会自动去除重复高亮吗？",
+      faq2A: "会。每次在 Kindle 上修改划线范围都会新增一条记录，开启「自动去重」会自动合并完全相同或互相包含的高亮并保留最长版本。",
+      faq3Q: "支持中文版 Kindle 导出格式吗？",
+      faq3A: "支持。解析器同时识别英文（Your Highlight / Your Note / Your Bookmark / Location / Added on）和中文（您在位置 / 您在页 / 的标注 / 的笔记 / 的书签 / 添加于）格式。",
+      faq4Q: "我的读书笔记会上传到服务器吗？",
+      faq4A: "不会。全部解析、去重与导出均在你的浏览器本地通过 JavaScript 完成，数据不会离开设备。",
+      copied: "已复制 Markdown 到剪贴板。",
+      loadedFile: "已载入文件：",
+      emptyCopy: "当前没有可复制的内容。",
+      noteLabel: "笔记"
+    }
+  };
+
+  let lang = "en";
+  let parsedData = [];
+
+  const $ = id => document.getElementById(id);
+
+  function showStatus(msg, isErr){
+    const el = $("statusMsg");
+    el.textContent = msg;
+    el.className = "status-msg " + (isErr ? "err" : "ok");
+  }
+
+  function clearStatus(){
+    const el = $("statusMsg");
+    el.className = "status-msg";
+    el.textContent = "";
+  }
+
+  function applyLang(next){
+    lang = next;
+    document.documentElement.lang = next === "zh" ? "zh-Hans" : "en";
+    $("langEn").classList.toggle("active", next === "en");
+    $("langZh").classList.toggle("active", next === "zh");
+    const dict = I18N[next];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if(dict[k] !== undefined){
+        if(k === "dropText") el.innerHTML = dict[k];
+        else el.textContent = dict[k];
+      }
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      const k = el.getAttribute("data-i18n-ph");
+      if(dict[k]) el.setAttribute("placeholder", dict[k]);
+    });
+    renderOutput();
+  }
+
+  function parseTitleAuthor(raw){
+    const line = raw.replace(/^\uFEFF/, "").trim();
+    const m = line.match(/^(.*)\(([^()]+)\)\s*$/);
+    if(m) return { title: m[1].trim() || line, author: m[2].trim() };
+    return { title: line, author: "" };
+  }
+
+  function parseMeta(metaLine){
+    let type = "highlight";
+    if(/Your Note|的笔记/i.test(metaLine)) type = "note";
+    else if(/Your Bookmark|的书签/i.test(metaLine)) type = "bookmark";
+
+    const locMatch = metaLine.match(/Location\s+([\d]+(?:\s*-\s*[\d]+)?)|位置\s*#?([\d]+(?:\s*-\s*[\d]+)?)/i);
+    const pageMatch = metaLine.match(/(?:on\s+page|页)\s*(\d+(?:\s*-\s*\d+)?)/i);
+    const dateMatch = metaLine.match(/(?:Added on|添加于)\s*(.+)$/i);
+
+    const locRaw = locMatch ? (locMatch[1] || locMatch[2] || "").replace(/\s+/g, "") : "";
+    const locNums = locRaw.split("-").map(n => parseInt(n, 10)).filter(n => !Number.isNaN(n));
+    return {
+      type,
+      page: pageMatch ? pageMatch[1].replace(/\s+/g, "") : "",
+      location: locRaw,
+      locStart: locNums[0] || 0,
+      locEnd: locNums[1] || locNums[0] || 0,
+      date: dateMatch ? dateMatch[1].trim() : ""
+    };
+  }
+
+  function parseClippings(text){
+    const blocks = text.split(/\r?\n?==========\r?\n?/).map(b => b.trim()).filter(Boolean);
+    const items = [];
+    for(const block of blocks){
+      const lines = block.split(/\r?\n/);
+      if(lines.length < 2) continue;
+      const { title, author } = parseTitleAuthor(lines[0]);
+      const meta = parseMeta(lines[1]);
+      const body = lines.slice(2).join("\n").trim();
+      if(!title) continue;
+      if(meta.type !== "bookmark" && !body) continue;
+      items.push({ title, author, body, ...meta });
+    }
+    return items;
+  }
+
+  function dedupHighlights(entries){
+    const sorted = [...entries].sort((a, b) => b.body.length - a.body.length);
+    const kept = [];
+    let removed = 0;
+    for(const item of sorted){
+      const norm = item.body.replace(/\s+/g, " ").trim().toLowerCase();
+      const dup = kept.some(k => {
+        const kn = k.body.replace(/\s+/g, " ").trim().toLowerCase();
+        return kn === norm || (norm.length >= 16 && kn.includes(norm));
+      });
+      if(dup) removed++;
+      else kept.push(item);
+    }
+    kept.sort((a, b) => (a.locStart || 0) - (b.locStart || 0));
+    return { kept, removed };
+  }
+
+  function updateBookDropdown(books){
+    const sel = $("bookFilter");
+    const prev = sel.value;
+    sel.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "__ALL__";
+    allOpt.setAttribute("data-i18n", "allBooks");
+    allOpt.textContent = I18N[lang].allBooks + " (" + books.length + ")";
+    sel.appendChild(allOpt);
+    books.forEach(b => {
+      const opt = document.createElement("option");
+      opt.value = b.key;
+      opt.textContent = b.title + (b.author ? " — " + b.author : "");
+      sel.appendChild(opt);
+    });
+    if([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function renderOutput(){
+    const raw = $("inputArea").value;
+    if(!raw.trim()){
+      parsedData = [];
+      $("outputArea").value = "";
+      $("stBooks").textContent = "0";
+      $("stHighlights").textContent = "0";
+      $("stNotes").textContent = "0";
+      $("stDeduped").textContent = "0";
+      $("stChars").textContent = "0";
+      $("stShown").textContent = "0";
+      updateBookDropdown([]);
+      return;
+    }
+
+    parsedData = parseClippings(raw);
+    const bookMap = new Map();
+    for(const it of parsedData){
+      const key = it.title + "|||" + it.author;
+      if(!bookMap.has(key)) bookMap.set(key, { key, title: it.title, author: it.author, highlights: [], notes: [], bookmarks: [] });
+      const b = bookMap.get(key);
+      if(it.type === "highlight") b.highlights.push(it);
+      else if(it.type === "note") b.notes.push(it);
+      else b.bookmarks.push(it);
+    }
+
+    const books = [...bookMap.values()];
+    updateBookDropdown(books);
+
+    const doDedup = $("optDedup").checked;
+    const includeMeta = $("optMeta").checked;
+    const includeFm = $("optFrontmatter").checked;
+    const includeBm = $("optBookmarks").checked;
+    const style = $("styleMode").value;
+    const selectedBook = $("bookFilter").value;
+    const query = $("searchInput").value.trim().toLowerCase();
+
+    let totalH = 0, totalN = 0, totalDeduped = 0, shownCount = 0;
+    for(const b of books){
+      totalH += b.highlights.length;
+      totalN += b.notes.length;
+    }
+
+    const out = [];
+    if(includeFm){
+      const today = new Date().toISOString().slice(0, 10);
+      out.push("---");
+      out.push("source: kindle-clippings");
+      out.push("books: " + (selectedBook === "__ALL__" ? books.length : 1));
+      out.push("exported: " + today);
+      out.push("tags: [reading-notes, kindle]");
+      out.push("---\n");
+    }
+
+    for(const b of books){
+      if(selectedBook !== "__ALL__" && b.key !== selectedBook) continue;
+      let hlList = b.highlights;
+      if(doDedup){
+        const res = dedupHighlights(hlList);
+        hlList = res.kept;
+        totalDeduped += res.removed;
+      }
+
+      const attachedNotes = new Set();
+      const blocks = [];
+
+      for(const h of hlList){
+        const matchingNotes = b.notes.filter((n, idx) => {
+          if(attachedNotes.has(idx)) return false;
+          if(h.location && n.locStart && h.locStart && n.locStart >= h.locStart && n.locStart <= h.locEnd + 3){
+            attachedNotes.add(idx);
+            return true;
+          }
+          if(h.page && n.page && h.page === n.page && !h.location){
+            attachedNotes.add(idx);
+            return true;
+          }
+          return false;
+        });
+
+        const haystack = (b.title + " " + h.body + " " + matchingNotes.map(n => n.body).join(" ")).toLowerCase();
+        if(query && !haystack.includes(query)) continue;
+        shownCount++;
+
+        const metaParts = [];
+        if(h.page) metaParts.push("p. " + h.page);
+        if(h.location) metaParts.push("Loc " + h.location);
+        if(h.date) metaParts.push(h.date);
+        const metaStr = includeMeta && metaParts.length ? metaParts.join(" · ") : "";
+
+        const lines = h.body.split(/\r?\n/);
+        if(style === "callout"){
+          blocks.push("> [!quote]");
+          lines.forEach(l => blocks.push("> " + l));
+          if(metaStr) blocks.push("> — *" + metaStr + "*");
+        } else if(style === "bullet"){
+          blocks.push("- " + lines[0]);
+          lines.slice(1).forEach(l => blocks.push("  " + l));
+          if(metaStr) blocks.push("  *" + metaStr + "*");
+        } else {
+          lines.forEach(l => blocks.push("> " + l));
+          if(metaStr) blocks.push(">\n> — *" + metaStr + "*");
+        }
+
+        for(const n of matchingNotes){
+          blocks.push("\n**" + I18N[lang].noteLabel + ":** " + n.body);
+        }
+        blocks.push("");
+      }
+
+      const orphanNotes = b.notes.filter((_, idx) => !attachedNotes.has(idx));
+      for(const n of orphanNotes){
+        if(query && !(b.title + " " + n.body).toLowerCase().includes(query)) continue;
+        shownCount++;
+        const metaStr = includeMeta && n.location ? " *(Loc " + n.location + ")*" : "";
+        blocks.push("- **" + I18N[lang].noteLabel + ":** " + n.body + metaStr);
+      }
+
+      if(includeBm && b.bookmarks.length){
+        for(const bm of b.bookmarks){
+          if(query && !b.title.toLowerCase().includes(query)) continue;
+          const m = [bm.page ? "p. " + bm.page : "", bm.location ? "Loc " + bm.location : ""].filter(Boolean).join(" · ");
+          blocks.push("- Bookmark" + (m ? ": " + m : ""));
+        }
+      }
+
+      if(blocks.length){
+        out.push("# " + b.title);
+        if(b.author) out.push("*" + b.author + "*\n");
+        else out.push("");
+        out.push(blocks.join("\n"));
+        out.push("\n");
+      }
+    }
+
+    const finalMd = out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    $("outputArea").value = finalMd;
+    $("stBooks").textContent = String(books.length);
+    $("stHighlights").textContent = String(totalH);
+    $("stNotes").textContent = String(totalN);
+    $("stDeduped").textContent = String(totalDeduped);
+    $("stChars").textContent = String(finalMd.length);
+    $("stShown").textContent = String(shownCount);
+  }
+
+  function copyMd(){
+    const md = $("outputArea").value;
+    if(!md){ showStatus(I18N[lang].emptyCopy, true); return; }
+    navigator.clipboard.writeText(md).then(() => showStatus(I18N[lang].copied, false)).catch(() => {
+      $("outputArea").select();
+      document.execCommand("copy");
+      showStatus(I18N[lang].copied, false);
+    });
+  }
+
+  function downloadMd(){
+    const md = $("outputArea").value;
+    if(!md){ showStatus(I18N[lang].emptyCopy, true); return; }
+    const sel = $("bookFilter").value;
+    let name = "kindle-clippings.md";
+    if(sel !== "__ALL__"){
+      const title = sel.split("|||")[0].toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/gi, "-").replace(/^-|-$/g, "");
+      if(title) name = title + "-notes.md";
+    }
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function handleFile(file){
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      $("inputArea").value = String(reader.result || "");
+      showStatus(I18N[lang].loadedFile + file.name, false);
+      renderOutput();
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  $("langEn").addEventListener("click", () => applyLang("en"));
+  $("langZh").addEventListener("click", () => applyLang("zh"));
+  $("btnSample").addEventListener("click", () => {
+    $("inputArea").value = SAMPLE_TEXT;
+    clearStatus();
+    renderOutput();
+  });
+  $("btnClear").addEventListener("click", () => {
+    $("inputArea").value = "";
+    $("searchInput").value = "";
+    clearStatus();
+    renderOutput();
+  });
+  $("btnPick").addEventListener("click", () => $("fileInput").click());
+  $("fileInput").addEventListener("change", e => handleFile(e.target.files[0]));
+  $("btnPaste").addEventListener("click", () => {
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(t => { $("inputArea").value = t; renderOutput(); }).catch(() => {});
+    }
+  });
+  $("btnCopy").addEventListener("click", copyMd);
+  $("btnCopyMini").addEventListener("click", copyMd);
+  $("btnDownload").addEventListener("click", downloadMd);
+  $("btnDownloadMini").addEventListener("click", downloadMd);
+
+  ["inputArea", "searchInput"].forEach(id => $(id).addEventListener("input", renderOutput));
+  ["styleMode", "optDedup", "optMeta", "optFrontmatter", "optBookmarks", "bookFilter"].forEach(id => $(id).addEventListener("change", renderOutput));
+
+  const dz = $("dropzone");
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  $("inputArea").value = SAMPLE_TEXT;
+  renderOutput();
+})();
+</script>
+</body>
+</html>
