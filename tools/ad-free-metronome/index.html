@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F8FA">
+<title>Ad-Free Online Metronome & Silent-Bar Trainer (Free, No Login) — TempoVela · Moretea Lab</title>
+<meta name="description" content="Free ad-free online metronome with Web Audio lookahead timing, tap tempo, 180 BPM slow-jogging preset, subdivisions, custom beat accents, and silent-bar gap training. Runs 100% locally in your browser with zero ads or signups.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/ad-free-metronome/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempoVela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Ad-Free Online Metronome & Silent-Bar Trainer — Free, No Ads, No Login">
+<meta property="og:description" content="Sample-accurate Web Audio metronome with tap tempo, free subdivisions, silent-bar rhythm trainer, and 180 BPM jogging preset. Zero ads, zero tracking.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/ad-free-metronome/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad-Free Online Metronome & Silent-Bar Trainer","applicationCategory":"MusicApplication","operatingSystem":"Web","inLanguage":["en","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/ad-free-metronome/","description":"Free browser-based metronome using Web Audio API lookahead scheduling, with tap tempo, subdivisions, toggleable beat accents, silent-bar gap training, and a 180 BPM slow-jogging preset. Zero ads and zero login.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"TempoVela","item":"https://moretea-lab.tech/en/tempovela/"},{"@type":"ListItem","position":3,"name":"Ad-Free Online Metronome","item":"https://moretea-lab.tech/tools/ad-free-metronome/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does this online metronome stay steady without drifting?","acceptedAnswer":{"@type":"Answer","text":"Instead of relying on JavaScript setInterval alone, this tool schedules each click directly on the browser Web Audio API hardware clock using a 100 ms lookahead window."}},{"@type":"Question","name":"What is silent-bar (gap) training?","acceptedAnswer":{"@type":"Answer","text":"Silent-bar training plays clicks for a set number of measures (for example 3 bars) and then mutes the audio for 1 or more bars while keeping the pulse running, helping musicians test their internal tempo."}},{"@type":"Question","name":"Are subdivisions or silent bars behind a paywall?","acceptedAnswer":{"@type":"Answer","text":"No. Quarter, eighth, triplet, and sixteenth subdivisions, custom beat accents, tap tempo, and silent-bar training are all free with no ads and no account required."}},{"@type":"Question","name":"When should I use the TempoVela iOS app instead of this web page?","acceptedAnswer":{"@type":"Answer","text":"Use this web page for quick desktop practice. Use TempoVela on iPhone or iPad if you need offline background audio, a chromatic and folk instrument tuner (guitar, xiao, guqin, pipa), or hands-free PDF and MusicXML score auto-scroll synced to your BPM."}}]}</script>
+<style>
+:root{
+  --bg:#F7F8FA;--surface:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;
+  --accent:#0F766E;--accent-soft:#F0FDFA;--accent-dark:#115E59;--warn:#B45309;--warn-soft:#FFFBEB;
+  --radius:16px;--shadow:0 4px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#F8FAFC}
+.lang-toggle button{border:none;background:transparent;padding:5px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-toggle button.active{background:var(--ink);color:#fff}
+.nav-link{font-size:13px;font-weight:600;color:var(--muted)}
+main{padding:26px 0 56px}
+.hero{margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid #CCFBF1;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,32px);line-height:1.2;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);font-size:15px;max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.bpm-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.bpm-readout{display:flex;align-items:baseline;gap:10px}
+.bpm-num{font-size:clamp(54px,10vw,74px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bpm-meta{display:flex;flex-direction:column;gap:2px}
+.bpm-unit{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bpm-mark{font-size:14px;font-weight:600;color:var(--accent-dark)}
+.bar-pill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#F1F5F9;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar-pill.playing{background:var(--accent-soft);color:var(--accent-dark)}
+.bar-pill.silent{background:var(--warn-soft);color:var(--warn)}
+.beat-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 20px;min-height:52px;align-items:center}
+.beat-dot{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#F8FAFC;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .06s ease,background .08s ease,border-color .08s ease;user-select:none}
+.beat-dot small{font-size:9px;font-weight:600;line-height:1;margin-top:2px;opacity:.8}
+.beat-dot.accent{border-color:#99F6E4;background:var(--accent-soft);color:var(--accent-dark)}
+.beat-dot.muted{opacity:.42;border-style:dashed}
+.beat-dot.active{transform:scale(1.1);background:var(--accent);border-color:var(--accent);color:#fff}
+.beat-dot.active.silent-now{background:#F59E0B;border-color:#D97706;color:#fff}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.slider-row input[type=range]{flex:1;accent-color:var(--accent);height:6px;cursor:pointer}
+.step-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.btn-group{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:9px 14px;border-radius:10px;cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{background:#F8FAFC;border-color:#CBD5E1}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:12px 26px;font-size:16px;font-weight:700;min-width:140px}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-primary.running{background:#DC2626;border-color:#DC2626}
+.btn-primary.running:hover{background:#B91C1C;border-color:#B91C1C}
+.btn-chip{padding:6px 11px;font-size:13px;border-radius:999px}
+.btn-chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+.ctrl-box label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.ctrl-box select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+.gap-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.gap-row select{width:auto;padding:6px 8px;font-size:13px}
+.shortcut-bar{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}
+kbd{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:5px;padding:1px 6px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.info-card h2{margin:0 0 8px;font-size:17px}
+.info-card p,.info-card li{font-size:14px;color:var(--muted);margin:0 0 8px}
+.info-card ul{padding-left:18px;margin:0}
+.cta-box{background:linear-gradient(135deg,#0F172A,#134E4A);color:#fff;border-radius:var(--radius);padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.cta-box h2{margin:0 0 6px;font-size:18px;color:#fff}
+.cta-box p{margin:0;font-size:14px;color:#CBD5E1;max-width:54ch}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta-btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+.cta-btn-white{background:#fff;color:#0F172A}
+.cta-btn-white:hover{background:#F1F5F9;text-decoration:none}
+.cta-btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.cta-btn-ghost:hover{background:rgba(255,255,255,.1);text-decoration:none}
+.faq h2{font-size:18px;margin:0 0 12px}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+.faq details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/">moretea<span>.</span>lab</a>
+    <div class="top-actions">
+      <a class="nav-link" href="/en/tempovela/" data-i18n="navApp">TempoVela iOS</a>
+      <a class="nav-link" href="/guides/ad-free-metronome-tuner-comparison/" data-i18n="navGuide">App Comparison</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="active">EN</button>
+        <button type="button" id="langZh">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge" data-i18n="badge">Zero Ads · Zero Login · 100% Local Web Audio</span>
+    <h1 data-i18n="h1">Ad-Free Online Metronome &amp; Silent-Bar Trainer</h1>
+    <p class="lead" data-i18n="lead">Hardware-clock Web Audio lookahead timing with free subdivisions, tap tempo, toggleable beat accents, 180 BPM slow-jogging preset, and silent-bar gap training. Nothing to install or sign up for.</p>
+  </section>
+
+  <section class="card" aria-label="Metronome Controls">
+    <div class="bpm-header">
+      <div class="bpm-readout">
+        <span class="bpm-num" id="bpmDisplay">90</span>
+        <div class="bpm-meta">
+          <span class="bpm-unit">BPM</span>
+          <span class="bpm-mark" id="tempoMark">Andante</span>
+        </div>
+      </div>
+      <div class="bar-pill" id="barStatus">Ready · 4/4</div>
+    </div>
+
+    <div class="beat-strip" id="beatStrip" aria-label="Beat Accent Editor"></div>
+
+    <div class="slider-row">
+      <button type="button" class="btn" id="minus5">-5</button>
+      <button type="button" class="btn" id="minus1">-1</button>
+      <input type="range" id="bpmSlider" min="20" max="300" value="90" aria-label="BPM">
+      <button type="button" class="btn" id="plus1">+1</button>
+      <button type="button" class="btn" id="plus5">+5</button>
+    </div>
+
+    <div class="step-row">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="startBtn">Start</button>
+        <button type="button" class="btn" id="tapBtn">Tap Tempo</button>
+      </div>
+      <div class="btn-group" aria-label="BPM Presets">
+        <button type="button" class="btn btn-chip" data-preset="60">60 · <span data-i18n="p60">Long Tone</span></button>
+        <button type="button" class="btn btn-chip" data-preset="90">90</button>
+        <button type="button" class="btn btn-chip" data-preset="120">120</button>
+        <button type="button" class="btn btn-chip" data-preset="180">180 · <span data-i18n="p180">Jogging</span></button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="ctrl-box">
+        <label for="meterSelect" data-i18n="lblMeter">Time Signature (tap beats above to mute/accent)</label>
+        <select id="meterSelect">
+          <option value="2">2/4</option>
+          <option value="3">3/4</option>
+          <option value="4" selected>4/4</option>
+          <option value="5">5/4</option>
+          <option value="6">6/8</option>
+          <option value="7">7/8</option>
+        </select>
+      </div>
+
+      <div class="ctrl-box">
+        <label for="subdivSelect" data-i18n="lblSubdiv">Subdivision (Free)</label>
+        <select id="subdivSelect">
+          <option value="1" selected data-i18n="sub1">Quarter (1/4)</option>
+          <option value="2" data-i18n="sub2">Eighth (1/8)</option>
+          <option value="3" data-i18n="sub3">Triplet (1/8T)</option>
+          <option value="4" data-i18n="sub4">Sixteenth (1/16)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-box">
+        <label for="timbreSelect" data-i18n="lblTimbre">Click Sound</label>
+        <select id="timbreSelect">
+          <option value="wood" selected data-i18n="tWood">Woodblock</option>
+          <option value="classic" data-i18n="tClassic">Classic Click</option>
+          <option value="rim" data-i18n="tRim">Rimshot</option>
+          <option value="sine" data-i18n="tSine">Soft Sine</option>
+        </select>
+      </div>
+
+      <div class="ctrl-box">
+        <label data-i18n="lblGap">Silent-Bar Gap Trainer</label>
+        <div class="gap-row">
+          <span data-i18n="gapPlay">Play</span>
+          <select id="playBars" aria-label="Play bars">
+            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="8">8</option>
+          </select>
+          <span data-i18n="gapMute">bars, mute</span>
+          <select id="muteBars" aria-label="Mute bars">
+            <option value="0" selected>0 (Off)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcut-bar">
+      <span><kbd>Space</kbd> <span data-i18n="scPlay">Start / Stop</span></span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="scBpm">±1 BPM (Shift ±5)</span></span>
+      <span><kbd>T</kbd> <span data-i18n="scTap">Tap Tempo</span></span>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div class="card info-card">
+      <h2 data-i18n="fitTitle">Who this web metronome is for</h2>
+      <ul>
+        <li data-i18n="fit1">Desk practice on laptop or desktop when you want a clean beat in 2 seconds without banner ads or popups.</li>
+        <li data-i18n="fit2">Internal rhythm drills using the silent-bar trainer (for example, 3 bars on + 1 bar muted) or custom beat accents.</li>
+        <li data-i18n="fit3">180 BPM cadence pacing for indoor slow jogging without installing an app.</li>
+      </ul>
+    </div>
+    <div class="card info-card">
+      <h2 data-i18n="limitTitle">Honest browser limits</h2>
+      <ul>
+        <li data-i18n="lim1">Mobile browsers pause Web Audio when the screen locks or switches apps.</li>
+        <li data-i18n="lim2">This page does not include a microphone tuner or PDF/MusicXML score reader.</li>
+        <li data-i18n="lim3">No cloud sync or saved setlists — your browser resets to defaults on reload.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h2 data-i18n="ctaTitle">Need offline iPhone/iPad practice, tuner &amp; BPM score scroll?</h2>
+      <p data-i18n="ctaDesc">TempoVela 1.5 pairs the same zero-ad metronome (free subdivisions &amp; silent bars) with a guitar/xiao/guqin/pipa tuner and hands-free PDF/MusicXML auto-scroll synced to your BPM. Free core, no account, optional one-time Pro.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn cta-btn-white" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener" data-i18n="ctaStore">Download TempoVela (iOS) ↗</a>
+      <a class="cta-btn cta-btn-ghost" href="/en/tempovela/" id="ctaDetails" data-i18n="ctaMore">See Features</a>
+    </div>
+  </section>
+
+  <section class="card faq" style="margin-top:18px">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <details open>
+      <summary data-i18n="q1">Why does this online metronome stay steady without drifting?</summary>
+      <p data-i18n="a1">Instead of triggering sounds inside JavaScript setInterval (which jitters when tabs render), it schedules each click ahead of time on the Web Audio API hardware clock using a 100 ms lookahead window.</p>
+    </details>
+    <details>
+      <summary data-i18n="q2">How do I use the silent-bar gap trainer?</summary>
+      <p data-i18n="a2">Set "Play" to 3 bars and "Mute" to 1 bar. The clicks stop on bar 4 while the beat indicator keeps counting. If you land right on beat 1 of bar 5 when the sound returns, your internal pulse held steady.</p>
+    </details>
+    <details>
+      <summary data-i18n="q3">Can I mute or move the downbeat accent?</summary>
+      <p data-i18n="a3">Yes. Tap any beat box above the BPM slider to cycle it between Accent (high pitch), Normal, and Muted.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2027 Moretea Lab · Built for musicians who hate popups</span>
+    <div class="footer-links">
+      <a href="/en/">Home</a>
+      <a href="/tempovela/">TempoVela 中文</a>
+      <a href="/en/tempovela/">TempoVela EN</a>
+      <a href="/guides/xiao-erhu-pitch-metronome-practice/">Xiao &amp; Erhu Guide</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const i18n = {
+    en: {
+      navApp:'TempoVela iOS', navGuide:'App Comparison',
+      badge:'Zero Ads · Zero Login · 100% Local Web Audio',
+      h1:'Ad-Free Online Metronome & Silent-Bar Trainer',
+      lead:'Hardware-clock Web Audio lookahead timing with free subdivisions, tap tempo, toggleable beat accents, 180 BPM slow-jogging preset, and silent-bar gap training. Nothing to install or sign up for.',
+      start:'Start', stop:'Stop', tap:'Tap Tempo',
+      p60:'Long Tone', p180:'Jogging',
+      lblMeter:'Time Signature (tap beats above to mute/accent)',
+      lblSubdiv:'Subdivision (Free)',
+      sub1:'Quarter (1/4)', sub2:'Eighth (1/8)', sub3:'Triplet (1/8T)', sub4:'Sixteenth (1/16)',
+      lblTimbre:'Click Sound', tWood:'Woodblock', tClassic:'Classic Click', tRim:'Rimshot', tSine:'Soft Sine',
+      lblGap:'Silent-Bar Gap Trainer', gapPlay:'Play', gapMute:'bars, mute',
+      scPlay:'Start / Stop', scBpm:'±1 BPM (Shift ±5)', scTap:'Tap Tempo',
+      fitTitle:'Who this web metronome is for',
+      fit1:'Desk practice on laptop or desktop when you want a clean beat in 2 seconds without banner ads or popups.',
+      fit2:'Internal rhythm drills using the silent-bar trainer (for example, 3 bars on + 1 bar muted) or custom beat accents.',
+      fit3:'180 BPM cadence pacing for indoor slow jogging without installing an app.',
+      limitTitle:'Honest browser limits',
+      lim1:'Mobile browsers pause Web Audio when the screen locks or switches apps.',
+      lim2:'This page does not include a microphone tuner or PDF/MusicXML score reader.',
+      lim3:'No cloud sync or saved setlists — your browser resets to defaults on reload.',
+      ctaTitle:'Need offline iPhone/iPad practice, tuner & BPM score scroll?',
+      ctaDesc:'TempoVela 1.5 pairs the same zero-ad metronome (free subdivisions & silent bars) with a guitar/xiao/guqin/pipa tuner and hands-free PDF/MusicXML auto-scroll synced to your BPM. Free core, no account, optional one-time Pro.',
+      ctaStore:'Download TempoVela (iOS) ↗', ctaMore:'See Features',
+      faqTitle:'Frequently Asked Questions',
+      q1:'Why does this online metronome stay steady without drifting?',
+      a1:'Instead of triggering sounds inside JavaScript setInterval (which jitters when tabs render), it schedules each click ahead of time on the Web Audio API hardware clock using a 100 ms lookahead window.',
+      q2:'How do I use the silent-bar gap trainer?',
+      a2:'Set "Play" to 3 bars and "Mute" to 1 bar. The clicks stop on bar 4 while the beat indicator keeps counting. If you land right on beat 1 of bar 5 when the sound returns, your internal pulse held steady.',
+      q3:'Can I mute or move the downbeat accent?',
+      a3:'Yes. Tap any beat box above the BPM slider to cycle it between Accent (high pitch), Normal, and Muted.',
+      ready:'Ready', barSound:'Sound Bar', barSilent:'Silent Bar',
+      stAcc:'ACC', stNorm:'MID', stMute:'OFF'
+    },
+    zh: {
+      navApp:'TempoVela 官网', navGuide:'节拍器横评',
+      badge:'零广告 · 免登录 · 100% 本地 Web Audio 音频时钟',
+      h1:'无广告在线节拍器 & 静音拍（空拍）训练器',
+      lead:'基于浏览器 Web Audio 硬件时钟提前调度，零漂移、无弹窗、免登录。细拍（八分/三连音/十六分）、自由重音、测速与静音拍训练全部免费开放，附 180 BPM 超慢跑一键预设。',
+      start:'开始', stop:'停止', tap:'手动测速',
+      p60:'洞箫长音', p180:'超慢跑',
+      lblMeter:'拍号（点击上方拍点可切换 重音 / 普通 / 静音）',
+      lblSubdiv:'细拍划分（免费）',
+      sub1:'四分音符 (1/4)', sub2:'八分音符 (1/8)', sub3:'三连音 (1/8T)', sub4:'十六分音符 (1/16)',
+      lblTimbre:'节拍音色', tWood:'响木 / 木鱼', tClassic:'经典电子音', tRim:'轻敲边音', tSine:'柔和纯音',
+      lblGap:'静音拍（空拍）训练', gapPlay:'发声', gapMute:'小节，静音',
+      scPlay:'开始 / 停止', scBpm:'±1 BPM（按住 Shift ±5）', scTap:'手动测速',
+      fitTitle:'适合什么场景用这个网页版',
+      fit1:'在电脑前练琴、打谱，想 2 秒开一个干净无弹窗的节拍器。',
+      fit2:'做内节奏稳定度训练（例如响 3 小节 + 静音 1 小节），或自定义强弱拍。',
+      fit3:'室内超慢跑需要 180 BPM 步频伴奏，不想专门装 App。',
+      limitTitle:'坦白说明网页版的边界',
+      lim1:'手机浏览器锁屏或切后台时，系统会暂停网页音频。',
+      lim2:'当前网页不包含麦克风调音器，也不支持导入乐谱跟拍。',
+      lim3:'无云端同步与曲单存档，刷新页面即恢复默认参数。',
+      ctaTitle:'需要 iPhone / iPad 离线后台运行、调音器与 PDF/MusicXML 滚屏跟谱？',
+      ctaDesc:'TempoVela 1.5 把同款零广告节拍器（细拍与静音拍免费）与吉他/洞箫/古琴/琵琶调音器、按 BPM 同步自动滚屏的乐谱库合在一屏。免登录无广告，核心练琴功能免费，Pro 为可选一次性买断。',
+      ctaStore:'前往 App Store 下载 TempoVela ↗', ctaMore:'查看功能详情',
+      faqTitle:'常见问题',
+      q1:'为什么这个在线节拍器不会越打越飘？',
+      a1:'普通网页用 JavaScript setInterval 直接发声，页面渲染一卡就会丢拍。本工具使用 Web Audio API 硬件音频时钟 + 100ms 预调度窗口，把每一拍精确钉在音频采样时间线上。',
+      q2:'静音拍（空拍）训练怎么练最有效？',
+      a2:'把「发声」设为 3 小节、「静音」设为 1 小节。第 4 小节停声但节拍灯继续走；等第 5 小节第 1 拍声音回来时，如果正好和你手里的拍子重合，说明内节奏稳住了。',
+      q3:'可以关掉第一拍重音吗？',
+      a3:'可以。直接点击 BPM 上方的任意拍点方块，就能在「重音 / 普通 / 静音」三种状态之间循环切换。',
+      ready:'就绪', barSound:'发声小节', barSilent:'静音小节',
+      stAcc:'强', stNorm:'中', stMute:'静'
+    }
+  };
+
+  let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  let bpm = 90;
+  let beatsPerBar = 4;
+  let subdiv = 1;
+  let timbre = 'wood';
+  let playBars = 3;
+  let muteBars = 0;
+  let beatStates = [2, 1, 1, 1]; // 2=accent, 1=normal, 0=mute
+
+  let audioCtx = null;
+  let isRunning = false;
+  let timerId = null;
+  let nextNoteTime = 0;
+  let currentSubStep = 0;
+  let barCounter = 0;
+  let tapTimes = [];
+
+  const bpmDisplay = document.getElementById('bpmDisplay');
+  const tempoMark = document.getElementById('tempoMark');
+  const bpmSlider = document.getElementById('bpmSlider');
+  const beatStrip = document.getElementById('beatStrip');
+  const barStatus = document.getElementById('barStatus');
+  const startBtn = document.getElementById('startBtn');
+  const tapBtn = document.getElementById('tapBtn');
+  const meterSelect = document.getElementById('meterSelect');
+  const subdivSelect = document.getElementById('subdivSelect');
+  const timbreSelect = document.getElementById('timbreSelect');
+  const playBarsEl = document.getElementById('playBars');
+  const muteBarsEl = document.getElementById('muteBars');
+  const ctaDetails = document.getElementById('ctaDetails');
+
+  function getTempoMarking(v){
+    if(v < 45) return 'Grave';
+    if(v < 60) return 'Largo';
+    if(v < 76) return 'Adagio';
+    if(v < 108) return 'Andante';
+    if(v < 120) return 'Moderato';
+    if(v < 156) return 'Allegro';
+    if(v < 184) return 'Vivace';
+    return 'Presto';
+  }
+
+  function applyLang(){
+    const dict = i18n[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if(dict[k]) el.textContent = dict[k];
+    });
+    startBtn.textContent = isRunning ? dict.stop : dict.start;
+    tapBtn.textContent = dict.tap;
+    ctaDetails.href = lang === 'zh' ? '/tempovela/' : '/en/tempovela/';
+    renderBeats();
+    if(!isRunning) updateBarStatus(false, false, 0);
+  }
+
+  function renderBeats(){
+    const dict = i18n[lang];
+    beatStrip.innerHTML = '';
+    for(let i = 0; i < beatsPerBar; i++){
+      const st = beatStates[i] ?? 1;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'beat-dot' + (st === 2 ? ' accent' : st === 0 ? ' muted' : '');
+      btn.dataset.idx = i;
+      const lbl = st === 2 ? dict.stAcc : st === 1 ? dict.stNorm : dict.stMute;
+      btn.innerHTML = `<span>${i+1}</span><small>${lbl}</small>`;
+      btn.addEventListener('click', () => {
+        beatStates[i] = (beatStates[i] + 2) % 3; // 2->1->0->2
+        renderBeats();
+      });
+      beatStrip.appendChild(btn);
+    }
+  }
+
+  function setBpm(v){
+    bpm = Math.max(20, Math.min(300, Math.round(v)));
+    bpmDisplay.textContent = bpm;
+    bpmSlider.value = bpm;
+    tempoMark.textContent = getTempoMarking(bpm);
+    document.querySelectorAll('[data-preset]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.preset) === bpm);
+    });
+  }
+
+  function updateBarStatus(running, silent, cycleIdx){
+    const dict = i18n[lang];
+    const meterText = meterSelect.options[meterSelect.selectedIndex].text;
+    if(!running){
+      barStatus.className = 'bar-pill';
+      barStatus.textContent = `${dict.ready} · ${meterText}`;
+      return;
+    }
+    if(muteBars === 0){
+      barStatus.className = 'bar-pill playing';
+      barStatus.textContent = `${dict.barSound} #${barCounter + 1} · ${meterText}`;
+    } else if(silent){
+      barStatus.className = 'bar-pill silent';
+      barStatus.textContent = `${dict.barSilent} ${cycleIdx - playBars + 1}/${muteBars}`;
+    } else {
+      barStatus.className = 'bar-pill playing';
+      barStatus.textContent = `${dict.barSound} ${cycleIdx + 1}/${playBars}`;
+    }
+  }
+
+  function playClick(time, level){
+    if(!audioCtx || level === 0) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    let freq = 880, dur = 0.035, type = 'triangle', peak = 0.45;
+    if(timbre === 'wood'){
+      type = 'sine';
+      freq = level === 2 ? 1280 : level === 1 ? 860 : 620;
+      dur = 0.028;
+      peak = level === 2 ? 0.6 : level === 1 ? 0.42 : 0.22;
+    } else if(timbre === 'classic'){
+      type = 'square';
+      freq = level === 2 ? 1500 : level === 1 ? 1000 : 750;
+      dur = 0.022;
+      peak = level === 2 ? 0.25 : level === 1 ? 0.17 : 0.1;
+    } else if(timbre === 'rim'){
+      type = 'triangle';
+      freq = level === 2 ? 1900 : level === 1 ? 1320 : 960;
+      dur = 0.018;
+      peak = level === 2 ? 0.55 : level === 1 ? 0.35 : 0.18;
+    } else {
+      type = 'sine';
+      freq = level === 2 ? 980 : level === 1 ? 660 : 520;
+      dur = 0.05;
+      peak = level === 2 ? 0.5 : level === 1 ? 0.34 : 0.18;
+    }
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(peak, time + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + dur + 0.005);
+  }
+
+  function scheduleStep(stepIndex, time){
+    const beatIdx = Math.floor(stepIndex / subdiv);
+    const isMainBeat = (stepIndex % subdiv) === 0;
+    const totalCycle = playBars + muteBars;
+    const cycleIdx = totalCycle > 0 ? (barCounter % totalCycle) : 0;
+    const isSilentBar = muteBars > 0 && cycleIdx >= playBars;
+
+    if(!isSilentBar){
+      const st = beatStates[beatIdx] ?? 1;
+      if(isMainBeat){
+        if(st > 0) playClick(time, st);
+      } else {
+        if(st > 0) playClick(time, 0.5);
+      }
+    }
+
+    if(isMainBeat){
+      const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+      const capturedBarSilent = isSilentBar;
+      const capturedCycleIdx = cycleIdx;
+      setTimeout(() => {
+        if(!isRunning) return;
+        const dots = beatStrip.querySelectorAll('.beat-dot');
+        dots.forEach((d, idx) => {
+          d.classList.toggle('active', idx === beatIdx);
+          d.classList.toggle('silent-now', idx === beatIdx && capturedBarSilent);
+        });
+        updateBarStatus(true, capturedBarSilent, capturedCycleIdx);
+      }, delayMs);
+    }
+  }
+
+  function scheduler(){
+    const lookaheadSec = 0.1;
+    while(nextNoteTime < audioCtx.currentTime + lookaheadSec){
+      scheduleStep(currentSubStep, nextNoteTime);
+      const secondsPerBeat = 60.0 / bpm;
+      nextNoteTime += secondsPerBeat / subdiv;
+      currentSubStep++;
+      if(currentSubStep >= beatsPerBar * subdiv){
+        currentSubStep = 0;
+        barCounter++;
+      }
+    }
+  }
+
+  function toggleStart(){
+    const dict = i18n[lang];
+    if(isRunning){
+      isRunning = false;
+      clearInterval(timerId);
+      timerId = null;
+      startBtn.classList.remove('running');
+      startBtn.textContent = dict.start;
+      beatStrip.querySelectorAll('.beat-dot').forEach(d => d.classList.remove('active','silent-now'));
+      updateBarStatus(false, false, 0);
+      return;
+    }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!audioCtx) audioCtx = new Ctx();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    isRunning = true;
+    currentSubStep = 0;
+    barCounter = 0;
+    nextNoteTime = audioCtx.currentTime + 0.05;
+    startBtn.classList.add('running');
+    startBtn.textContent = dict.stop;
+    timerId = setInterval(scheduler, 25);
+  }
+
+  function handleTap(){
+    const now = performance.now();
+    if(tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2200) tapTimes = [];
+    tapTimes.push(now);
+    if(tapTimes.length > 5) tapTimes.shift();
+    if(tapTimes.length >= 2){
+      let sum = 0;
+      for(let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i-1];
+      const avgMs = sum / (tapTimes.length - 1);
+      if(avgMs > 180) setBpm(60000 / avgMs);
+    }
+  }
+
+  startBtn.addEventListener('click', toggleStart);
+  tapBtn.addEventListener('click', handleTap);
+  bpmSlider.addEventListener('input', e => setBpm(Number(e.target.value)));
+  document.getElementById('minus5').addEventListener('click', () => setBpm(bpm - 5));
+  document.getElementById('minus1').addEventListener('click', () => setBpm(bpm - 1));
+  document.getElementById('plus1').addEventListener('click', () => setBpm(bpm + 1));
+  document.getElementById('plus5').addEventListener('click', () => setBpm(bpm + 5));
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => setBpm(Number(b.dataset.preset))));
+  meterSelect.addEventListener('change', e => {
+    beatsPerBar = Number(e.target.value);
+    beatStates = Array.from({length: beatsPerBar}, (_, i) => i === 0 ? 2 : 1);
+    currentSubStep = 0;
+    renderBeats();
+    if(!isRunning) updateBarStatus(false, false, 0);
+  });
+  subdivSelect.addEventListener('change', e => { subdiv = Number(e.target.value); currentSubStep = 0; });
+  timbreSelect.addEventListener('change', e => { timbre = e.target.value; });
+  playBarsEl.addEventListener('change', e => { playBars = Number(e.target.value); });
+  muteBarsEl.addEventListener('change', e => { muteBars = Number(e.target.value); });
+  document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; applyLang(); });
+  document.getElementById('langZh').addEventListener('click', () => { lang = 'zh'; applyLang(); });
+
+  document.addEventListener('keydown', e => {
+    if(e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if(e.code === 'Space'){ e.preventDefault(); toggleStart(); }
+    else if(e.code === 'ArrowUp'){ e.preventDefault(); setBpm(bpm + (e.shiftKey ? 5 : 1)); }
+    else if(e.code === 'ArrowDown'){ e.preventDefault(); setBpm(bpm - (e.shiftKey ? 5 : 1)); }
+    else if(e.key === 't' || e.key === 'T'){ handleTap(); }
+  });
+
+  setBpm(90);
+  applyLang();
+})();
+</script>
+</body>
+</html>
