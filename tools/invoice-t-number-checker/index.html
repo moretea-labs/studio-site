@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>無料インボイスT番号チェック・8%/10%按分計算・勘定科目早見表（令和8年分確定申告）| ShinkokuSnap · Moretea Lab</title>
+<meta name="description" content="登録不要・完全ローカル動作のインボイス（適格請求書）T番号チェックディジット検証、8%/10%混在レシート按分計算、日/中/英3言語の勘定科目早見表＆freee・弥生・マネーフォワードCSV準備ガイド。2026年分（令和8年分）確定申告対応。">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/invoice-t-number-checker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moretea Lab">
+<meta property="og:title" content="無料インボイスT番号チェック・8%/10%按分計算・勘定科目早見表（令和8年分確定申告）">
+<meta property="og:description" content="ログイン不要・ブラウザ完結でT+13桁インボイス番号のチェックディジット検証、軽減税率8%・標準10%混在レシート按分、勘定科目検索まで即完了。">
+<meta property="og:url" content="https://moretea-lab.tech/tools/invoice-t-number-checker/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"インボイスT番号チェック・8%/10%按分計算・勘定科目早見表 (ShinkokuSnap Free Tool)","url":"https://moretea-lab.tech/tools/invoice-t-number-checker/","applicationCategory":"FinanceApplication","operatingSystem":"Any (Browser-local)","inLanguage":["ja","zh-CN","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"Zero-signup, 100% browser-local Japan Qualified Invoice (T + 13 digits) check-digit validator, mixed 8%/10% receipt tax splitter, and trilingual JP/ZH/EN accounting category lookup for FY2026 Kakutei Shinkoku.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Invoice T-Number Checker & FY2026 Tax Tool","item":"https://moretea-lab.tech/tools/invoice-t-number-checker/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"インボイス登録番号（T+13桁）のチェックディジットはどう検証しますか？","acceptedAnswer":{"@type":"Answer","text":"国税庁の法人番号算出式（モジュラス9）に基づき、Tの後ろ13桁のうち右から12桁に重み1と2を交互に掛けて合計し、9 − (合計 mod 9) が先頭1桁と一致するかをローカルで即時判定します。なお個人事業主の登録番号は法人番号とは別採番のため、最終確認は国税庁インボイス公表サイトで行ってください。"}},{"@type":"Question","name":"2026年分（令和8年分）の確定申告期間はいつですか？","acceptedAnswer":{"@type":"Answer","text":"令和8年分（2026年分）の所得税確定申告期間は2027年2月16日（火）〜3月15日（月）、個人事業主の消費税確定申告は2027年3月31日（水）までです。"}},{"@type":"Question","name":"入力した領収書金額やT番号は外部サーバーに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。本ツールは100%ブラウザ内のJavaScriptのみで計算するため、入力データが外部サーバーへ送信・保存されることは一切ありません。"}}]}</script>
+<style>
+:root{--bg:#F7F3EE;--surface:#FFFFFF;--surface-soft:#FBF9F6;--ink:#1D211E;--muted:#5B625D;--border:#E4DDD3;--accent:#23553D;--accent-soft:#E8F2EC;--warn:#9A4B16;--warn-bg:#FDF2E8;--err:#9E2A2B;--err-bg:#FBEAEA;--ok:#1D6B44;--ok-bg:#E6F4EC;--shadow:0 10px 28px rgba(29,33,30,.06)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","PingFang SC","SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.header{border-bottom:1px solid var(--border);background:rgba(247,243,238,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.brand span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.lang-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--accent);color:#fff}
+.hero{padding:34px 0 18px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:clamp(24px,3.6vw,36px);line-height:1.22;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:780px;font-size:15.5px}
+.countdown-bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.pill{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.pill strong{color:var(--accent);font-size:14.5px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+@media (max-width:820px){.grid-2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:19px;line-height:1.3}
+.card .sub{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input[type="text"],input[type="number"],select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:var(--surface-soft);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--surface);color:var(--accent)}
+.btn.ghost{border-color:var(--border);background:var(--surface-soft);color:var(--ink);font-weight:600;font-size:12.5px;padding:6px 10px}
+.result{margin-top:14px;padding:13px 14px;border-radius:12px;font-size:13.5px;border:1px solid var(--border);background:var(--surface-soft)}
+.result.ok{background:var(--ok-bg);border-color:#B8DFC8;color:var(--ok)}
+.result.warn{background:var(--warn-bg);border-color:#F0CBA8;color:var(--warn)}
+.result.err{background:var(--err-bg);border-color:#EBC0C0;color:var(--err)}
+.kv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.kv{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.kv span{display:block;font-size:11.5px;color:var(--muted)}
+.kv strong{font-size:16px;color:var(--ink)}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-soft);font-weight:700;font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.section{margin:26px 0}
+.cta-box{background:linear-gradient(135deg,#1E4833,#2B6448);color:#fff;border-radius:18px;padding:24px;margin:28px 0}
+.cta-box h2{margin:0 0 8px;font-size:21px}
+.cta-box p{margin:0 0 14px;opacity:.92;font-size:14.5px;max-width:740px}
+.cta-box .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;opacity:.95}
+.cta-box .chip{background:rgba(255,255,255,.16);padding:5px 11px;border-radius:999px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);padding:20px 0 34px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="wrap header-inner">
+  <a class="brand" href="/en/">moretea<span>.</span>lab</a>
+  <nav class="nav" aria-label="Navigation">
+   <a href="/tools/" data-i18n="nav_tools">無料ツール一覧</a>
+   <a href="#t-checker" data-i18n="nav_t">T番号検証</a>
+   <a href="#tax-split" data-i18n="nav_split">8%/10%按分</a>
+   <a href="#account-lookup" data-i18n="nav_acc">勘定科目表</a>
+   <a href="#comparison" data-i18n="nav_cmp">会計ソフト比較</a>
+   <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="zh">中文</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <span class="badge" data-i18n="hero_badge">ShinkokuSnap 無料ローカルツール · 令和8年分（2026年）確定申告対応</span>
+  <h1 data-i18n="hero_title">インボイスT番号チェック・8%/10%按分計算・勘定科目早見表</h1>
+  <p data-i18n="hero_desc">ログイン不要・100%ブラウザ内完結。個人事業主・フリーランス・在日外国人の確定申告作業で詰まりやすい「T+13桁インボイス番号のチェックディジット検証」「8%軽減税率・10%標準税率の混在レシート按分」「freee / 弥生 / マネーフォワード向け勘定科目＆税区分」を1画面で即計算します。</p>
+  <div class="countdown-bar">
+   <div class="pill"><span data-i18n="cd_income_label">所得税 確定申告期限（2027/03/15）</span><strong id="cd-income">--</strong></div>
+   <div class="pill"><span data-i18n="cd_vat_label">消費税 確定申告期限（2027/03/31）</span><strong id="cd-vat">--</strong></div>
+   <div class="pill"><span data-i18n="cd_privacy">プライバシー</span><strong data-i18n="cd_local">外部送信ゼロ・完全ローカル</strong></div>
+  </div>
+ </section>
+
+ <section class="grid-2">
+  <article class="card" id="t-checker">
+   <h2 data-i18n="t_title">1. インボイスT番号チェック（T+13桁）</h2>
+   <p class="sub" data-i18n="t_sub">国税庁法人番号チェックディジット（モジュラス9）を即時検証。全角・ハイフン・空白も自動正規化します。</p>
+   <label for="t-input" data-i18n="t_label">適格請求書発行事業者登録番号</label>
+   <input id="t-input" type="text" placeholder="例: T7000012050002 または 7000012050002" autocomplete="off">
+   <div class="btn-row">
+    <button type="button" class="btn" id="btn-check-t" data-i18n="t_btn">今すぐ検証</button>
+    <button type="button" class="btn ghost" data-sample="T7000012050002">国税庁 (T7000012050002)</button>
+    <button type="button" class="btn ghost" data-sample="T1180301018771">トヨタ (T1180301018771)</button>
+    <button type="button" class="btn ghost" data-sample="T9999999999999">誤り例</button>
+   </div>
+   <div id="t-result" class="result" aria-live="polite" data-i18n="t_placeholder">T番号を入力して「今すぐ検証」を押してください。</div>
+  </article>
+
+  <article class="card" id="tax-split">
+   <h2 data-i18n="s_title">2. 8% / 10% 混在レシート按分計算機</h2>
+   <p class="sub" data-i18n="s_sub">スーパー・コンビニ等の8%軽減税率と10%標準税率が混在する税込レシートから税抜額・消費税額と仕訳行を即時算出。</p>
+   <div class="row">
+    <div>
+     <label for="total-gross" data-i18n="s_total">レシート税込合計（円）</label>
+     <input id="total-gross" type="number" min="0" step="1" value="3280">
+    </div>
+    <div>
+     <label for="reduced-gross" data-i18n="s_reduced">うち 8%対象（税込・円）</label>
+     <input id="reduced-gross" type="number" min="0" step="1" value="1080">
+    </div>
+   </div>
+   <div class="row">
+    <div>
+     <label for="rounding-mode" data-i18n="s_round">端数処理（消費税）</label>
+     <select id="rounding-mode">
+      <option value="floor">切り捨て（一般的）</option>
+      <option value="round">四捨五入</option>
+      <option value="ceil">切り上げ</option>
+     </select>
+    </div>
+    <div>
+     <label for="invoice-status" data-i18n="s_inv">インボイス対応区分</label>
+     <select id="invoice-status">
+      <option value="100">適格請求書あり（100%控除）</option>
+      <option value="80">経過措置 80%控除（〜2026/09/30）</option>
+      <option value="50">経過措置 50%控除（2026/10/01〜）</option>
+     </select>
+    </div>
+   </div>
+   <div class="kv-grid" id="split-kpis">
+    <div class="kv"><span data-i18n="s_k10">10%対象（税込 / 税額）</span><strong id="out-10">--</strong></div>
+    <div class="kv"><span data-i18n="s_k8">8%対象（税込 / 税額）</span><strong id="out-8">--</strong></div>
+    <div class="kv"><span data-i18n="s_knet">税抜合計 / 消費税合計</span><strong id="out-net">--</strong></div>
+    <div class="kv"><span data-i18n="s_kded">仕入税額控除見込額</span><strong id="out-ded">--</strong></div>
+   </div>
+   <div class="btn-row">
+    <button type="button" class="btn sec" id="btn-copy-csv" data-i18n="s_copy">freee / 弥生用仕訳メモをコピー</button>
+    <span id="copy-status" style="font-size:12.5px;color:var(--ok);align-self:center"></span>
+   </div>
+  </article>
+ </section>
+
+ <section class="card section" id="account-lookup">
+  <h2 data-i18n="a_title">3. 日/中/英 3言語 勘定科目＆税区分早見表（個人事業主・フリーランス）</h2>
+  <p class="sub" data-i18n="a_sub">店舗名・サービス名・日本語・中国語・英語のいずれでも検索できます（例：Amazon、Suica、AWS、家賃、通信費、カフェ）。</p>
+  <input id="acc-search" type="text" placeholder="キーワード検索：Amazon / Suica / AWS / 家賃 / 交通 / coffee ..." autocomplete="off">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th data-i18n="th_ex">よくある支払先・用途</th>
+      <th data-i18n="th_ja">勘定科目（日本語）</th>
+      <th data-i18n="th_zh">中文对照 / English</th>
+      <th data-i18n="th_tax">標準的な税区分</th>
+      <th data-i18n="th_note">実務メモ（家事按分・注意点）</th>
+     </tr>
+    </thead>
+    <tbody id="acc-tbody"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="card section" id="comparison">
+  <h2 data-i18n="c_title">4. 令和8年分（2026年）確定申告：領収書整理ワークフロー比較</h2>
+  <p class="sub" data-i18n="c_sub">「いきなり年額サブスクに入る前に、1年分の領収書・Amazon/楽天明細・インボイスT番号をローカルで整理してCSV化したい」場合の選択肢比較。</p>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>ツール / 方法</th>
+      <th>データ保存場所</th>
+      <th>料金体系</th>
+      <th>インボイスT番号検証・3言語対応</th>
+      <th>freee / 弥生 / MF連携</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td><strong>ShinkokuSnap（申告スナップ）</strong><br><span class="tag">ローカルファースト整理</span></td>
+      <td>100%ブラウザ内ローカル（IndexedDB）</td>
+      <td>無料枠あり＋確定申告シーズン買い切り（年額縛りなし）</td>
+      <td>T+13桁チェックディジット＋8%/10%按分＋日/中/英 3言語</td>
+      <td>freee・弥生・マネーフォワード互換CSVワンクリック出力</td>
+     </tr>
+     <tr>
+      <td><strong>freee会計 / マネーフォワード / 弥生</strong></td>
+      <td>クラウドサーバー（要アカウント）</td>
+      <td>年額サブスクリプション（約¥11,000〜¥24,000/年）</td>
+      <td>日本語中心・銀行/クレカ自動連携に強い</td>
+      <td>最終申告（青色申告決算書・e-Tax）の本丸</td>
+     </tr>
+     <tr>
+      <td><strong>Excel / Googleスプレッドシート手入力</strong></td>
+      <td>ローカルまたはクラウド</td>
+      <td>無料</td>
+      <td>チェック式・勘定科目マスタを自作する必要あり</td>
+      <td>列順・日付形式（YYYY/MM/DD）の手動整形が必要</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="cta-box">
+  <h2 data-i18n="cta_title">1年分の領収書・CSVをまとめて整理するなら ShinkokuSnap</h2>
+  <p data-i18n="cta_desc">ShinkokuSnap（申告スナップ）は、freee会計・弥生会計・マネーフォワードへ取り込む「前処理」に特化したローカルファースト確定申告ワークベンチです。領収書データを外部クラウドに預けず、T番号検証・勘定科目推定・CSV一括出力まで完結できます。</p>
+  <div class="meta">
+   <span class="chip">完全ローカル保存（IndexedDB）</span>
+   <span class="chip">日本語 / 简体中文 / English</span>
+   <span class="chip">freee・弥生・MF互換CSV</span>
+   <span class="chip">令和8年分（2026年）対応</span>
+  </div>
+ </section>
+
+ <section class="section" aria-label="FAQ">
+  <h2 style="font-size:19px;margin:0 0 12px" data-i18n="faq_title">よくある質問（FAQ）</h2>
+  <details>
+   <summary>インボイスT番号のチェックディジット検証だけで登録有無まで分かりますか？</summary>
+   <p>本ツールは法人番号のチェックディジット（モジュラス9）による入力ミス検知をローカルで即時実行します。実際に適格請求書発行事業者として登録・有効（失効していないか）であるかの最終確認は、国税庁「適格請求書発行事業者公表サイト」でご確認ください。</p>
+  </details>
+  <details>
+   <summary>2026年10月1日からのインボイス経過措置はどう変わりますか？</summary>
+   <p>免税事業者等からの課税仕入れに係る経過措置は、2023年10月1日〜2026年9月30日が「80%控除」、2026年10月1日〜2029年9月30日が「50%控除」となります。2026年分（令和8年分）の確定申告では9月末以前と10月以降で控除割合が切り替わるため、取引日ごとの区分管理が重要です。</p>
+  </details>
+  <details>
+   <summary>在日中国人・英語話者のフリーランスでも使えますか？</summary>
+   <p>はい。右上の言語切替（日本語 / 中文 / EN）で画面表示と勘定科目早見表を切り替えられます。日本の勘定科目（消耗品費・旅費交通費・通信費など）と中国語・英語の対照を確認しながら仕訳できます。</p>
+  </details>
+ </section>
+</main>
+
+<footer class="wrap footer">
+ <div>© 2027 Moretea Lab · <a href="/tools/">Free Browser-Local Tools</a></div>
+ <div><a href="/en/avela/">Avela</a> · <a href="/en/tempovela/">TempoVela</a> · <a href="/en/leafspan/">Leafspan</a> · <a href="/shenbaobao/">腎宝宝</a></div>
+</footer>
+
+<script>
+(function(){
+  const ACCOUNTS = [
+    { ex:"Amazon / 楽天 / 文房具 / 10万円未満PC周辺機器", ja:"消耗品費", zh:"消耗品费 / Supplies", tax:"課税仕入 10%", note:"1点10万円未満が目安（青色特例は30万円未満）", kw:"amazon rakuten 消耗品 pc cable 文具 supplies" },
+    { ex:"Suica / PASMO / JR / タクシー / 飛行機 / ホテル", ja:"旅費交通費", zh:"差旅交通费 / Travel & Transport", tax:"課税仕入 10%", note:"ICカードチャージ時または利用時に統一して計上", kw:"suica pasmo jr train taxi hotel flight 交通 差旅" },
+    { ex:"携帯料金 / 光回線 / AWS / Vercel / ChatGPT / SaaS", ja:"通信費", zh:"通信与云服务费 / Telecom & Cloud", tax:"課税仕入 10%（国外事業者はリバースチャージ等確認）", note:"自宅兼用回線は業務使用割合で家事按分", kw:"aws vercel cloud phone internet wifi saas chatgpt 通信 宽带" },
+    { ex:"自宅兼事務所の家賃 / コワーキングスペース", ja:"地代家賃", zh:"房租与办公场地 / Rent", tax:"居住用は非課税 / 事務所・コワーキングは課税10%", note:"自宅兼事務所は面積比・時間比で家事按分", kw:"rent coworking office 家賃 房租 共享办公" },
+    { ex:"電気代 / ガス代 / 水道代（自宅兼事務所）", ja:"水道光熱費", zh:"水电燃气费 / Utilities", tax:"課税仕入 10%", note:"業務スペース・稼働時間に応じた合理的な按分率を記録", kw:"electricity gas water 電気 水道 ガス 水电" },
+    { ex:"取引先との打合せカフェ・飲食（スタバ等）", ja:"会議費", zh:"会议费 / Meeting Expenses", tax:"店内10% / テイクアウト8%", note:"相手先氏名・人数・打合せ内容をレシート裏やメモに記録", kw:"starbucks cafe coffee meeting スタバ 咖啡 会议" },
+    { ex:"取引先への贈答・会食（親睦目的）", ja:"接待交際費", zh:"业务招待费 / Entertainment", tax:"課税仕入 10%（飲食持帰りは8%）", note:"個人事業主は上限なしだが事業関連性の説明が必須", kw:"dinner gift client 接待 交際 聚餐 礼品" },
+    { ex:"技術書 / 専門書 / 新聞（定期購読）", ja:"新聞図書費", zh:"书报资料费 / Books & Publications", tax:"書籍10% / 週2回以上発行の定期購読新聞は8%", note:"Kindle等の電子書籍も対象（10%）", kw:"book kindle tech 新聞 図書 书籍" },
+    { ex:"デザイン外注 / エンジニア業務委託 / 翻訳依頼", ja:"外注工賃", zh:"外包劳务费 / Outsourcing", tax:"課税仕入 10%", note:"相手が個人の場合、源泉徴収対象業務か確認", kw:"freelance design dev outsource 外注 外包" },
+    { ex:"Google広告 / Apple Ads / X広告 / 名刺印刷", ja:"広告宣伝費", zh:"广告宣传费 / Advertising", tax:"課税仕入 10%", note:"海外プラットフォーム広告のインボイス登録有無を確認", kw:"google ads apple ads x ads marketing 広告 广告" },
+    { ex:"振込手数料 / 税理士報酬 / freee・弥生利用料", ja:"支払手数料", zh:"手续费与专业服务 / Fees & Commissions", tax:"課税仕入 10%", note:"会計ソフト月額は通信費または支払手数料で継続適用", kw:"bank fee stripe freee yayoi 手数料 税理士" }
+  ];
+
+  const I18N = {
+    ja: {
+      nav_tools:"無料ツール一覧", nav_t:"T番号検証", nav_split:"8%/10%按分", nav_acc:"勘定科目表", nav_cmp:"会計ソフト比較",
+      hero_badge:"ShinkokuSnap 無料ローカルツール · 令和8年分（2026年）確定申告対応",
+      hero_title:"インボイスT番号チェック・8%/10%按分計算・勘定科目早見表",
+      hero_desc:"ログイン不要・100%ブラウザ内完結。個人事業主・フリーランス・在日外国人の確定申告作業で詰まりやすい「T+13桁インボイス番号のチェックディジット検証」「8%軽減税率・10%標準税率の混在レシート按分」「freee / 弥生 / マネーフォワード向け勘定科目＆税区分」を1画面で即計算します。",
+      cd_income_label:"所得税 確定申告期限（2027/03/15）", cd_vat_label:"消費税 確定申告期限（2027/03/31）", cd_privacy:"プライバシー", cd_local:"外部送信ゼロ・完全ローカル",
+      t_title:"1. インボイスT番号チェック（T+13桁）", t_sub:"国税庁法人番号チェックディジット（モジュラス9）を即時検証。全角・ハイフン・空白も自動正規化します。",
+      t_label:"適格請求書発行事業者登録番号", t_btn:"今すぐ検証", t_placeholder:"T番号を入力して「今すぐ検証」を押してください。",
+      s_title:"2. 8% / 10% 混在レシート按分計算機", s_sub:"スーパー・コンビニ等の8%軽減税率と10%標準税率が混在する税込レシートから税抜額・消費税額と仕訳行を即時算出。",
+      s_total:"レシート税込合計（円）", s_reduced:"うち 8%対象（税込・円）", s_round:"端数処理（消費税）", s_inv:"インボイス対応区分",
+      s_k10:"10%対象（税込 / 税額）", s_k8:"8%対象（税込 / 税額）", s_knet:"税抜合計 / 消費税合計", s_kded:"仕入税額控除見込額", s_copy:"freee / 弥生用仕訳メモをコピー",
+      a_title:"3. 日/中/英 3言語 勘定科目＆税区分早見表（個人事業主・フリーランス）", a_sub:"店舗名・サービス名・日本語・中国語・英語のいずれでも検索できます（例：Amazon、Suica、AWS、家賃、通信費、カフェ）。",
+      th_ex:"よくある支払先・用途", th_ja:"勘定科目（日本語）", th_zh:"中文对照 / English", th_tax:"標準的な税区分", th_note:"実務メモ（家事按分・注意点）",
+      c_title:"4. 令和8年分（2026年）確定申告：領収書整理ワークフロー比較", c_sub:"「いきなり年額サブスクに入る前に、1年分の領収書・Amazon/楽天明細・インボイスT番号をローカルで整理してCSV化したい」場合の選択肢比較。",
+      cta_title:"1年分の領収書・CSVをまとめて整理するなら ShinkokuSnap", cta_desc:"ShinkokuSnap（申告スナップ）は、freee会計・弥生会計・マネーフォワードへ取り込む「前処理」に特化したローカルファースト確定申告ワークベンチです。領収書データを外部クラウドに預けず、T番号検証・勘定科目推定・CSV一括出力まで完結できます。",
+      faq_title:"よくある質問（FAQ）"
+    },
+    zh: {
+      nav_tools:"全部免费工具", nav_t:"T号校验", nav_split:"8%/10%拆分", nav_acc:"勘定科目表", nav_cmp:"软件对比",
+      hero_badge:"ShinkokuSnap 免费本地工具 · 日本2026年分（令和8年分）确定申告",
+      hero_title:"日本 Invoice T号校验 · 8%/10%混合小票拆分 · 中日英勘定科目速查",
+      hero_desc:"免登录、100% 浏览器本地计算。专为在日个人事业主、自由职业者与副业人群打造：一键校验国税厅 T+13位适格请求书编号、拆分 8% 轻减税率与 10% 标准税率混合小票，并速查 freee / 弥生 / MoneyForward 对应勘定科目。",
+      cd_income_label:"所得税确定申告截止（2027/03/15）", cd_vat_label:"消费税确定申告截止（2027/03/31）", cd_privacy:"数据隐私", cd_local:"零上传 · 纯本地计算",
+      t_title:"1. Invoice T号校验（T+13位）", t_sub:"基于日本国税厅法人编号模9校验算法即时校验，自动清理全角字符、空格与连字符。",
+      t_label:"适格请求书发行事业者登录编号（T番号）", t_btn:"立即校验", t_placeholder:"输入 T+13位编号后点击「立即校验」。",
+      s_title:"2. 8% / 10% 混合小票税金拆分器", s_sub:"输入含税总额与 8% 轻减税率金额，自动计算 10%/8% 税额、未税金额及经过措施（80%/50%）可抵扣进项税。",
+      s_total:"小票含税总额（日元）", s_reduced:"其中 8% 轻减税率含税额（日元）", s_round:"消费税尾数处理", s_inv:"Invoice 抵扣比例",
+      s_k10:"10%部分（含税 / 税额）", s_k8:"8%部分（含税 / 税额）", s_knet:"未税合计 / 消费税合计", s_kded:"预计可抵扣进项税", s_copy:"复制 freee / 弥生记账摘要",
+      a_title:"3. 日/中/英 三语勘定科目与税区分速查表", a_sub:"支持搜索店铺名、中文、日文或英文关键词（如 Amazon、Suica、AWS、房租、咖啡）。",
+      th_ex:"常见商户与用途", th_ja:"日文勘定科目", th_zh:"中文对照 / English", th_tax:"常见税区分", th_note:"实务备注（家事按分等）",
+      c_title:"4. 2026年分日本确定申告：小票整理方案对比", c_sub:"在购买年费云会计软件之前，先把一年份的领收书、Amazon/乐天账单与 T号在本地整理成标准 CSV。",
+      cta_title:"批量整理一整年领收书与 CSV？试试 ShinkokuSnap", cta_desc:"ShinkokuSnap 专注日本确定申告的本地预处理：数据仅保存在浏览器本地（IndexedDB），支持三语勘定科目智能推荐、T号校验与 freee / 弥生 / MoneyForward 一键 CSV 导出。",
+      faq_title:"常见问题（FAQ）"
+    },
+    en: {
+      nav_tools:"All Free Tools", nav_t:"T-Number Check", nav_split:"8%/10% Split", nav_acc:"Account Codes", nav_cmp:"Comparison",
+      hero_badge:"ShinkokuSnap Free Local Tool · Japan FY2026 Kakutei Shinkoku",
+      hero_title:"Japan Invoice T-Number Checker, 8%/10% Tax Splitter & Account Code Lookup",
+      hero_desc:"Zero signup, 100% browser-local. Built for Japan sole proprietors (Kojin Jigyonushi) and foreign freelancers preparing FY2026 Kakutei Shinkoku: validate NTA T+13 invoice check digits, split mixed 8%/10% receipts, and look up JP/ZH/EN accounting categories for freee, Yayoi, and MoneyForward.",
+      cd_income_label:"Income Tax Deadline (2027-03-15)", cd_vat_label:"Consumption Tax Deadline (2027-03-31)", cd_privacy:"Privacy", cd_local:"100% Client-Side, Zero Uploads",
+      t_title:"1. Qualified Invoice T-Number Validator (T + 13 Digits)", t_sub:"Validates Japan NTA corporate number check digit (Modulus 9) locally. Auto-normalizes full-width digits and hyphens.",
+      t_label:"Qualified Invoice Issuer Number (T-Number)", t_btn:"Validate Now", t_placeholder:"Enter a T+13 digit number and click Validate Now.",
+      s_title:"2. Mixed 8% / 10% Receipt Tax Splitter", s_sub:"Split Japanese receipts mixing 8% reduced-rate food and 10% standard-rate items, with 80%/50% transitional deduction support.",
+      s_total:"Receipt Gross Total (JPY)", s_reduced:"8% Reduced-Rate Gross (JPY)", s_round:"Tax Rounding", s_inv:"Invoice Deduction Tier",
+      s_k10:"10% Portion (Gross / Tax)", s_k8:"8% Portion (Gross / Tax)", s_knet:"Net Subtotal / Total Tax", s_kded:"Est. Deductible Input Tax", s_copy:"Copy freee / Yayoi Journal Memo",
+      a_title:"3. Trilingual JP / ZH / EN Accounting Category Lookup", a_sub:"Search by vendor or keyword in Japanese, Chinese, or English (e.g., Amazon, Suica, AWS, rent, coffee).",
+      th_ex:"Common Vendors & Uses", th_ja:"Japanese Category", th_zh:"Chinese / English", th_tax:"Typical Tax Class", th_note:"Practical Notes (Home-office split, etc.)",
+      c_title:"4. FY2026 Japan Tax Prep: Receipt-to-CSV Workflow Comparison", c_sub:"Compare local-first receipt prep before importing clean CSVs into freee, Yayoi, or MoneyForward.",
+      cta_title:"Need to batch-clean a full year of Japanese receipts? Try ShinkokuSnap", cta_desc:"ShinkokuSnap is a local-first workbench for Japan FY2026 Kakutei Shinkoku: keep receipts inside your browser (IndexedDB), auto-suggest trilingual categories, validate T-numbers, and export freee/Yayoi-compatible CSVs.",
+      faq_title:"Frequently Asked Questions"
+    }
+  };
+
+  let curLang = "ja";
+
+  function updateCountdowns(){
+    const now = new Date();
+    const diffDays = (iso) => Math.ceil((new Date(iso + "T23:59:59+09:00") - now) / 86400000);
+    const dInc = diffDays("2027-03-15");
+    const dVat = diffDays("2027-03-31");
+    const fmt = (d) => curLang === "ja" ? (d >= 0 ? `残り ${d} 日` : "期限経過") : curLang === "zh" ? (d >= 0 ? `剩余 ${d} 天` : "已过截止日") : (d >= 0 ? `${d} days left` : "Past due");
+    document.getElementById("cd-income").textContent = fmt(dInc);
+    document.getElementById("cd-vat").textContent = fmt(dVat);
+  }
+
+  function normalizeT(raw){
+    return String(raw || "")
+      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+      .replace(/[\s\-ー－_]/g, "")
+      .toUpperCase();
+  }
+
+  function validateT(raw){
+    const norm = normalizeT(raw);
+    const digits = norm.startsWith("T") ? norm.slice(1) : norm;
+    const el = document.getElementById("t-result");
+    if (!/^\d{13}$/.test(digits)){
+      el.className = "result err";
+      el.textContent = curLang === "ja"
+        ? `形式エラー：T＋半角数字13桁で入力してください（現在の数字桁数: ${digits.replace(/\D/g,"").length}桁）。`
+        : curLang === "zh"
+        ? `格式错误：请输入 T + 13位半角数字（当前识别数字位数：${digits.replace(/\D/g,"").length}位）。`
+        : `Invalid format: expected T + 13 digits (detected ${digits.replace(/\D/g,"").length} digits).`;
+      return;
+    }
+    const given = Number(digits[0]);
+    const base = digits.slice(1);
+    let sum = 0;
+    for (let i = 0; i < 12; i++){
+      const d = Number(base[11 - i]);
+      const w = (i % 2 === 0) ? 1 : 2;
+      sum += d * w;
+    }
+    const expected = 9 - (sum % 9);
+    const formatted = "T" + digits;
+    if (given === expected){
+      el.className = "result ok";
+      el.innerHTML = (curLang === "ja"
+        ? `<strong>チェックディジット正常（法人番号形式）</strong>：<code>${formatted}</code>（先頭桁 ${given} = 算出値 ${expected}）。<br>※有効な適格請求書発行事業者かどうかの最終確認は <a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁インボイス公表サイト</a> で照合してください。`
+        : curLang === "zh"
+        ? `<strong>校验位通过（法人编号算法）</strong>：<code>${formatted}</code>（首位 ${given} = 理论值 ${expected}）。<br>※是否仍为有效登录事业者，请以 <a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">日本国税厅 Invoice 公表网站</a> 查询为准。`
+        : `<strong>Valid NTA Corporate Check Digit</strong>: <code>${formatted}</code> (leading digit ${given} matches modulus-9 expected ${expected}).<br>Verify active registration status on the <a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">NTA Invoice Registry</a>.`);
+    } else {
+      el.className = "result warn";
+      el.innerHTML = (curLang === "ja"
+        ? `<strong>法人番号チェックディジット不一致</strong>：<code>${formatted}</code>（先頭桁 ${given}、法人番号計算上の期待値は ${expected}）。<br>打ち間違いの可能性があります。なお個人事業主の登録番号は法人番号と別体系のため、<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁公表サイト</a> で直接ご確認ください。`
+        : curLang === "zh"
+        ? `<strong>法人编号校验位不匹配</strong>：<code>${formatted}</code>（首位 ${given}，按法人编号算法应为 ${expected}）。<br>可能存在输入笔误；若对方为个人事业主（非法人编号体系），请直接前往 <a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税厅公表网站</a> 核对。`
+        : `<strong>Corporate Check Digit Mismatch</strong>: <code>${formatted}</code> (leading digit ${given}, corporate algorithm expects ${expected}).<br>Check for typos, or if the vendor is a sole proprietor (non-corporate sequence), verify on the <a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">NTA Invoice Registry</a>.`);
+    }
+  }
+
+  function applyRound(val, mode){
+    if (mode === "round") return Math.round(val);
+    if (mode === "ceil") return Math.ceil(val);
+    return Math.floor(val);
+  }
+
+  function computeSplit(){
+    const total = Math.max(0, Number(document.getElementById("total-gross").value) || 0);
+    const g8 = Math.min(total, Math.max(0, Number(document.getElementById("reduced-gross").value) || 0));
+    const g10 = Math.max(0, total - g8);
+    const mode = document.getElementById("rounding-mode").value;
+    const tier = Number(document.getElementById("invoice-status").value) / 100;
+    const tax10 = applyRound(g10 * 10 / 110, mode);
+    const tax8 = applyRound(g8 * 8 / 108, mode);
+    const totalTax = tax10 + tax8;
+    const net = total - totalTax;
+    const ded = applyRound(totalTax * tier, mode);
+    const yen = (n) => "¥" + n.toLocaleString("ja-JP");
+    document.getElementById("out-10").textContent = `${yen(g10)} / ${yen(tax10)}`;
+    document.getElementById("out-8").textContent = `${yen(g8)} / ${yen(tax8)}`;
+    document.getElementById("out-net").textContent = `${yen(net)} / ${yen(totalTax)}`;
+    document.getElementById("out-ded").textContent = `${yen(ded)} (${Math.round(tier*100)}%)`;
+    return { total, g10, tax10, g8, tax8, net, totalTax, ded, tierPct: Math.round(tier*100) };
+  }
+
+  function renderAccounts(q){
+    const query = (q || "").trim().toLowerCase();
+    const rows = ACCOUNTS.filter(a => !query || `${a.ex} ${a.ja} ${a.zh} ${a.tax} ${a.note} ${a.kw}`.toLowerCase().includes(query));
+    const tbody = document.getElementById("acc-tbody");
+    tbody.innerHTML = rows.map(a => `<tr><td>${a.ex}</td><td><strong>${a.ja}</strong></td><td>${a.zh}</td><td><span class="tag">${a.tax}</span></td><td>${a.note}</td></tr>`).join("") ||
+      `<tr><td colspan="5" style="color:var(--muted)">一致する項目がありません / No matching category.</td></tr>`;
+  }
+
+  function setLang(lang){
+    curLang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    const dict = I18N[lang] || I18N.ja;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    updateCountdowns();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  document.getElementById("btn-check-t").addEventListener("click", () => validateT(document.getElementById("t-input").value));
+  document.getElementById("t-input").addEventListener("keydown", (e) => { if (e.key === "Enter") validateT(e.target.value); });
+  document.querySelectorAll("[data-sample]").forEach(btn => btn.addEventListener("click", () => {
+    document.getElementById("t-input").value = btn.getAttribute("data-sample");
+    validateT(btn.getAttribute("data-sample"));
+  }));
+  ["total-gross","reduced-gross","rounding-mode","invoice-status"].forEach(id => {
+    document.getElementById(id).addEventListener("input", computeSplit);
+    document.getElementById(id).addEventListener("change", computeSplit);
+  });
+  document.getElementById("btn-copy-csv").addEventListener("click", () => {
+    const r = computeSplit();
+    const memo = `税込合計: ¥${r.total} | 10%対象: ¥${r.g10} (税¥${r.tax10}) | 8%軽減対象: ¥${r.g8} (税¥${r.tax8}) | 税抜合計: ¥${r.net} | 控除見込(${r.tierPct}%): ¥${r.ded}`;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(memo).then(() => {
+        document.getElementById("copy-status").textContent = curLang === "ja" ? "コピーしました" : curLang === "zh" ? "已复制" : "Copied";
+        setTimeout(() => { document.getElementById("copy-status").textContent = ""; }, 2200);
+      });
+    }
+  });
+  document.getElementById("acc-search").addEventListener("input", (e) => renderAccounts(e.target.value));
+
+  updateCountdowns();
+  computeSplit();
+  renderAccounts("");
+})();
+</script>
+</body>
+</html>
