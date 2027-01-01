@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F8FC">
+<title>Free Peritoneal Dialysis (PD) Ultrafiltration &amp; Fluid Balance Calculator — Printable Clinic Log · Renavela</title>
+<meta name="description" content="Free, no-login peritoneal dialysis ultrafiltration (UF) calculator and printable CAPD/APD daily fluid balance log. Browser-local only: compute net UF per exchange, 24h urine output, fluid balance, CSV export, and A4/Letter clinic printout.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/pd-uf-log-calculator/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/tools/pd-uf-log-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/tools/pd-clinic-log/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/tools/pd-uf-log-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renavela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Peritoneal Dialysis Ultrafiltration &amp; Fluid Balance Calculator">
+<meta property="og:description" content="Browser-local CAPD/APD exchange log and UF calculator. No sign-up, zero cloud upload, instant CSV export and printable clinic sheet.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/pd-uf-log-calculator/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Peritoneal Dialysis (PD) Ultrafiltration & Fluid Balance Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/pd-uf-log-calculator/","description":"Free, no-login, browser-local CAPD and APD exchange calculator for net ultrafiltration, daily fluid balance, CSV export, and printable clinic log.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Renavela","item":"https://moretea-lab.tech/en/shenbaobao/"},{"@type":"ListItem","position":4,"name":"PD Ultrafiltration & Fluid Balance Calculator","item":"https://moretea-lab.tech/tools/pd-uf-log-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate net ultrafiltration (UF) for a PD exchange?","acceptedAnswer":{"@type":"Answer","text":"Net ultrafiltration (UF) for a single peritoneal dialysis exchange equals Drain Volume minus Fill (Infusion) Volume in milliliters (mL). A positive number means net fluid was removed; a negative number means fluid was absorbed."}},{"@type":"Question","name":"How is daily net fluid balance estimated?","acceptedAnswer":{"@type":"Answer","text":"A common tracking estimate is Fluid Intake minus (Total Daily Net UF + 24-Hour Urine Output). Always confirm personal fluid targets and whether to include initial drains with your nephrologist or PD nurse."}},{"@type":"Question","name":"Is my dialysis log uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. All numbers stay inside your browser's local storage on this device. You can export a CSV or print to PDF/paper directly without creating an account."}}]}</script>
+<style>
+:root{--bg:#F6F8FC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#0D9488;--accent-soft:#CCFBF1;--pos:#047857;--neg:#B91C1C;--warn:#B45309;--warn-bg:#FEF3C7;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.nav{display:flex;gap:14px;font-size:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#F8FAFC}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#0F766E}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn-danger{color:var(--neg);border-color:#FECACA}
+.btn-danger:hover{background:#FEF2F2}
+main{padding:24px 0 48px}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+.hero p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{background:var(--accent-soft);color:#115E59;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mode-tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mode-tab{border:0;background:#fff;color:var(--muted);padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.mode-tab.active{background:var(--accent);color:#fff}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.field input,.field select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi .val.pos{color:var(--pos)}
+.kpi .val.neg{color:var(--neg)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+th{background:#F8FAFC;font-weight:600;color:#334155;font-size:13px}
+td input,td select{width:100%;min-width:68px;border:1px solid transparent;border-radius:6px;padding:5px 6px;font-size:14px;text-align:center;background:transparent;color:var(--ink)}
+td input:focus,td select:focus{outline:none;border-color:var(--accent);background:#F0FDFA}
+td.uf-cell{font-weight:700;font-variant-numeric:tabular-nums}
+td.uf-cell.pos{color:var(--pos)}
+td.uf-cell.neg{color:var(--neg)}
+.disclaimer{background:var(--warn-bg);border:1px solid #FDE68A;color:#78350F;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+.faq h2{font-size:20px;margin:0 0 12px}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.faq p{margin:0;color:var(--muted);font-size:14px}
+.cta-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#F0FDFA 0%,#EFF6FF 100%);border:1px solid #99F6E4}
+.cta-box h2{margin:0 0 4px;font-size:19px}
+.cta-box p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.print-only{display:none}
+@media print{
+  header.topbar,.no-print,.cta-box,.faq{display:none!important}
+  body{background:#fff}
+  .wrap{max-width:100%;padding:0}
+  .card{border:0;padding:0;margin-bottom:12px}
+  .print-only{display:block;font-size:12px;color:#475569;margin-bottom:10px}
+  table{min-width:0;font-size:12px}
+  td input,td select{border:0;padding:2px;font-size:12px}
+  .kpi{border:1px solid #CBD5E1;padding:8px 10px}
+  .disclaimer{border:1px solid #CBD5E1;background:#fff;color:#334155}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-inner">
+  <a class="brand" href="/en/shenbaobao/">Renavela · Moretea Lab</a>
+  <nav class="nav">
+   <a href="/tools/">All Tools</a>
+   <a href="/tools/egfr-creatinine-converter/">eGFR Converter</a>
+   <a href="/guides/peritoneal-dialysis-fluid-balance-log-app/">PD Guide</a>
+   <a href="/tools/pd-clinic-log/">中文版</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <h1>Peritoneal Dialysis (PD) Ultrafiltration &amp; Fluid Balance Calculator</h1>
+  <p>Calculate net ultrafiltration (UF) for every CAPD or APD exchange, estimate 24-hour fluid balance, export a CSV, or print a clean clinic summary sheet—all locally in your browser.</p>
+  <div class="badges">
+   <span class="badge">Free &amp; No Sign-Up</span>
+   <span class="badge">100% Browser-Local Privacy</span>
+   <span class="badge">CAPD &amp; APD Support</span>
+   <span class="badge">CSV Export &amp; A4/Letter Print</span>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="print-only" id="printHeader">Renavela Peritoneal Dialysis Daily Log — Printed for clinic review</div>
+  <div class="toolbar no-print">
+   <div class="toolbar-group">
+    <div class="mode-tabs" role="tablist" aria-label="Dialysis mode">
+     <button type="button" class="mode-tab active" data-mode="CAPD" id="tabCAPD">CAPD (Manual)</button>
+     <button type="button" class="mode-tab" data-mode="APD" id="tabAPD">APD (Cycler)</button>
+    </div>
+    <button type="button" class="btn btn-sm" id="addRowBtn">+ Add Exchange</button>
+    <button type="button" class="btn btn-sm" id="sampleBtn">Load Sample</button>
+   </div>
+   <div class="toolbar-group">
+    <button type="button" class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+    <button type="button" class="btn btn-primary btn-sm" id="printBtn">Print / Save PDF</button>
+    <button type="button" class="btn btn-danger btn-sm" id="clearBtn">Clear</button>
+   </div>
+  </div>
+
+  <div class="meta-grid">
+   <div class="field">
+    <label for="logDate">Date</label>
+    <input type="date" id="logDate">
+   </div>
+   <div class="field">
+    <label for="weightVal">Morning Weight (kg)</label>
+    <input type="number" id="weightVal" step="0.1" placeholder="e.g. 68.5">
+   </div>
+   <div class="field">
+    <label for="dryWeightVal">Target Dry Weight (kg)</label>
+    <input type="number" id="dryWeightVal" step="0.1" placeholder="e.g. 68.0">
+   </div>
+   <div class="field">
+    <label for="bpVal">Blood Pressure (mmHg)</label>
+    <input type="text" id="bpVal" placeholder="e.g. 124/78">
+   </div>
+   <div class="field">
+    <label for="urineVal">24h Urine Output (mL)</label>
+    <input type="number" id="urineVal" step="10" min="0" placeholder="0">
+   </div>
+   <div class="field">
+    <label for="intakeVal">24h Fluid Intake (mL)</label>
+    <input type="number" id="intakeVal" step="10" min="0" placeholder="e.g. 1200">
+   </div>
+  </div>
+
+  <div class="summary-grid">
+   <div class="kpi">
+    <div class="label">Total Daily Net UF</div>
+    <div class="val" id="totalUf">0 mL</div>
+    <div class="sub" id="totalFillDrain">Fill 0 · Drain 0 mL</div>
+   </div>
+   <div class="kpi">
+    <div class="label">Total Output (UF + Urine)</div>
+    <div class="val" id="totalOutput">0 mL</div>
+    <div class="sub" id="urineSub">Urine: 0 mL</div>
+   </div>
+   <div class="kpi">
+    <div class="label">Est. Net Fluid Balance</div>
+    <div class="val" id="fluidBalance">0 mL</div>
+    <div class="sub" id="balanceNote">Intake − (UF + Urine)</div>
+   </div>
+   <div class="kpi">
+    <div class="label">Weight vs. Dry Target</div>
+    <div class="val" id="weightDiff">—</div>
+    <div class="sub">Positive = above target</div>
+   </div>
+  </div>
+
+  <div class="table-wrap">
+   <table aria-label="Peritoneal dialysis exchange log">
+    <thead>
+     <tr>
+      <th>Exchange</th>
+      <th>Time</th>
+      <th>Solution</th>
+      <th>Fill (mL)</th>
+      <th>Drain (mL)</th>
+      <th>Net UF (mL)</th>
+      <th>Clarity / Notes</th>
+      <th class="no-print">Action</th>
+     </tr>
+    </thead>
+    <tbody id="exchangeBody"></tbody>
+   </table>
+  </div>
+
+  <div class="field" style="margin-top:14px">
+   <label for="clinicNotes">Symptoms / Questions for Clinic Team</label>
+   <input type="text" id="clinicNotes" placeholder="e.g. Mild ankle swelling, clear effluent, exit site clean &amp; dry">
+  </div>
+ </section>
+
+ <div class="disclaimer">
+  <strong>Note:</strong> This calculator is a personal tracking and organization utility—not medical advice or a substitute for guidance from your nephrologist or dialysis nurse. If your effluent looks cloudy, you notice fever, abdominal pain, a significant negative UF, or sudden weight gain, contact your PD clinic immediately.
+ </div>
+
+ <section class="card cta-box">
+  <div>
+   <h2>Track exchanges, labs &amp; medications daily on iPhone</h2>
+   <p><strong>Renavela</strong> keeps CAPD/APD logs, mixed-unit lab trends (µmol/L ↔ mg/dL), blood pressure, weight, and reminders in one calm, ad-free, local-first app.</p>
+  </div>
+  <a class="btn btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">Download Renavela on App Store</a>
+ </section>
+
+ <section class="card faq">
+  <h2>Frequently Asked Questions</h2>
+  <h3>How is net ultrafiltration (UF) calculated?</h3>
+  <p>For each exchange, <code>Net UF = Drain Volume − Fill (Infusion) Volume</code>. Positive UF means excess fluid was removed during that dwell; negative UF means some dialysis solution was absorbed.</p>
+  <h3>What is the difference between CAPD and APD logging?</h3>
+  <p>CAPD logs each manual daytime and overnight exchange individually. APD (cycler) logs typically record the initial drain (if any), total cycler UF from the machine screen, and any daytime last-fill or manual midday exchange.</p>
+  <h3>How is estimated 24-hour fluid balance calculated?</h3>
+  <p><code>Estimated Net Fluid Balance = 24h Fluid Intake − (Total Daily Net UF + 24h Urine Output)</code>. This omits insensible losses (sweat, breathing), so always interpret trends alongside morning weight, blood pressure, and your clinic’s target.</p>
+  <h3>Related tools &amp; guides</h3>
+  <p><a href="/tools/egfr-creatinine-converter/">Creatinine µmol/L ↔ mg/dL &amp; eGFR Converter</a> · <a href="/guides/peritoneal-dialysis-fluid-balance-log-app/">PD Fluid Balance &amp; Lab Log App Guide (2027)</a> · <a href="/tools/pd-clinic-log/">中文版：腹膜透析超滤计算与 A4 复诊记录表</a></p>
+ </section>
+</main>
+
+<footer class="wrap">
+ <span>© 2027 Moretea Lab · Privacy-first health &amp; utility apps</span>
+ <span><a href="/en/shenbaobao/">Renavela</a> · <a href="/shenbaobao/privacy/">Privacy</a> · <a href="/shenbaobao/support/">Support</a> · <a href="/tools/">Free Tools</a></span>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = "renavela_pd_uf_log_v1";
+  const CAPD_DEFAULT = [
+    {label:"Exchange 1", time:"07:30", solution:"1.5%", fill:2000, drain:2250, note:"Clear"},
+    {label:"Exchange 2", time:"12:30", solution:"1.5%", fill:2000, drain:2200, note:"Clear"},
+    {label:"Exchange 3", time:"17:30", solution:"2.5%", fill:2000, drain:2400, note:"Clear"},
+    {label:"Overnight", time:"22:30", solution:"Icodextrin 7.5%", fill:2000, drain:2350, note:"Clear"}
+  ];
+  const APD_DEFAULT = [
+    {label:"Initial Drain", time:"07:00", solution:"Icodextrin 7.5%", fill:0, drain:0, note:"Enter last-fill drain"},
+    {label:"Cycler Total UF", time:"07:05", solution:"1.5% / 2.5%", fill:10000, drain:10900, note:"From cycler summary"},
+    {label:"Daytime Last Fill", time:"07:10", solution:"Icodextrin 7.5%", fill:1500, drain:1500, note:"Adjust after next drain"}
+  ];
+
+  const today = new Date().toISOString().slice(0,10);
+  let state = {
+    mode: "CAPD",
+    date: today,
+    weight: "",
+    dryWeight: "",
+    bp: "",
+    urine: "",
+    intake: "",
+    clinicNotes: "",
+    rows: JSON.parse(JSON.stringify(CAPD_DEFAULT))
+  };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.rows)) state = Object.assign(state, parsed);
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function num(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function signed(n){ return (n > 0 ? "+" : "") + Math.round(n) + " mL"; }
+
+  function renderMeta(){
+    document.getElementById("logDate").value = state.date || today;
+    document.getElementById("weightVal").value = state.weight;
+    document.getElementById("dryWeightVal").value = state.dryWeight;
+    document.getElementById("bpVal").value = state.bp;
+    document.getElementById("urineVal").value = state.urine;
+    document.getElementById("intakeVal").value = state.intake;
+    document.getElementById("clinicNotes").value = state.clinicNotes;
+    document.querySelectorAll(".mode-tab").forEach(btn=>{
+      btn.classList.toggle("active", btn.dataset.mode === state.mode);
+    });
+    document.getElementById("printHeader").textContent =
+      `Renavela PD Daily Log (${state.mode}) · Date: ${state.date || today} · Weight: ${state.weight || "—"} kg · BP: ${state.bp || "—"}`;
+  }
+
+  function renderTable(){
+    const tbody = document.getElementById("exchangeBody");
+    tbody.innerHTML = "";
+    state.rows.forEach((row, idx)=>{
+      const tr = document.createElement("tr");
+      const uf = num(row.drain) - num(row.fill);
+      const ufCls = uf > 0 ? "pos" : (uf < 0 ? "neg" : "");
+      const opts = ["1.5%","2.5%","4.25%","Icodextrin 7.5%","1.5% / 2.5%","Other"];
+      const selectHtml = `<select data-k="solution" data-i="${idx}">` +
+        opts.map(o=>`<option value="${o}"${row.solution===o?" selected":""}>${o}</option>`).join("") +
+        `</select>`;
+      tr.innerHTML = `
+        <td><input type="text" data-k="label" data-i="${idx}" value="${escapeAttr(row.label)}"></td>
+        <td><input type="text" data-k="time" data-i="${idx}" value="${escapeAttr(row.time)}" placeholder="HH:MM"></td>
+        <td>${selectHtml}</td>
+        <td><input type="number" data-k="fill" data-i="${idx}" value="${row.fill}" step="50"></td>
+        <td><input type="number" data-k="drain" data-i="${idx}" value="${row.drain}" step="50"></td>
+        <td class="uf-cell ${ufCls}">${signed(uf)}</td>
+        <td><input type="text" data-k="note" data-i="${idx}" value="${escapeAttr(row.note)}" placeholder="Clear"></td>
+        <td class="no-print"><button type="button" class="btn btn-sm btn-danger" data-del="${idx}">Remove</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    updateSummary();
+  }
+
+  function escapeAttr(s){
+    return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function updateSummary(){
+    let totalFill = 0, totalDrain = 0;
+    state.rows.forEach(r=>{ totalFill += num(r.fill); totalDrain += num(r.drain); });
+    const uf = totalDrain - totalFill;
+    const urine = num(state.urine);
+    const intake = num(state.intake);
+    const totalOut = uf + urine;
+    const bal = intake - totalOut;
+
+    const ufEl = document.getElementById("totalUf");
+    ufEl.textContent = signed(uf);
+    ufEl.className = "val " + (uf > 0 ? "pos" : (uf < 0 ? "neg" : ""));
+    document.getElementById("totalFillDrain").textContent = `Fill ${Math.round(totalFill)} · Drain ${Math.round(totalDrain)} mL`;
+
+    document.getElementById("totalOutput").textContent = `${Math.round(totalOut)} mL`;
+    document.getElementById("urineSub").textContent = `Urine: ${Math.round(urine)} mL`;
+
+    const balEl = document.getElementById("fluidBalance");
+    balEl.textContent = signed(bal);
+    balEl.className = "val " + (bal <= 0 ? "pos" : "neg");
+    document.getElementById("balanceNote").textContent = state.intake === "" ? "Enter 24h fluid intake" : "Intake − (UF + Urine)";
+
+    const wEl = document.getElementById("weightDiff");
+    if(state.weight !== "" && state.dryWeight !== ""){
+      const diff = num(state.weight) - num(state.dryWeight);
+      wEl.textContent = (diff > 0 ? "+" : "") + diff.toFixed(1) + " kg";
+      wEl.className = "val " + (Math.abs(diff) <= 0.5 ? "pos" : (diff > 0.5 ? "neg" : ""));
+    }else{
+      wEl.textContent = "—";
+      wEl.className = "val";
+    }
+    document.getElementById("printHeader").textContent =
+      `Renavela PD Daily Log (${state.mode}) · Date: ${state.date || today} · Weight: ${state.weight || "—"} kg · BP: ${state.bp || "—"}`;
+  }
+
+  document.getElementById("exchangeBody").addEventListener("input", e=>{
+    const el = e.target;
+    const idx = parseInt(el.dataset.i, 10);
+    const k = el.dataset.k;
+    if(isNaN(idx) || !k) return;
+    state.rows[idx][k] = (k==="fill"||k==="drain") ? el.value : el.value;
+    if(k==="fill"||k==="drain"){
+      const uf = num(state.rows[idx].drain) - num(state.rows[idx].fill);
+      const cell = el.closest("tr").querySelector(".uf-cell");
+      cell.textContent = signed(uf);
+      cell.className = "uf-cell " + (uf > 0 ? "pos" : (uf < 0 ? "neg" : ""));
+    }
+    updateSummary();
+    save();
+  });
+
+  document.getElementById("exchangeBody").addEventListener("click", e=>{
+    if(e.target.dataset.del !== undefined){
+      const idx = parseInt(e.target.dataset.del, 10);
+      if(!isNaN(idx) && state.rows.length > 1){
+        state.rows.splice(idx, 1);
+        renderTable();
+        save();
+      }
+    }
+  });
+
+  [["logDate","date"],["weightVal","weight"],["dryWeightVal","dryWeight"],["bpVal","bp"],["urineVal","urine"],["intakeVal","intake"],["clinicNotes","clinicNotes"]].forEach(([id,k])=>{
+    document.getElementById(id).addEventListener("input", e=>{
+      state[k] = e.target.value;
+      updateSummary();
+      save();
+    });
+  });
+
+  document.querySelectorAll(".mode-tab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active", b===btn));
+      updateSummary();
+      save();
+    });
+  });
+
+  document.getElementById("addRowBtn").addEventListener("click", ()=>{
+    state.rows.push({label:`Exchange ${state.rows.length+1}`, time:"", solution:"1.5%", fill:2000, drain:2200, note:"Clear"});
+    renderTable();
+    save();
+  });
+
+  document.getElementById("sampleBtn").addEventListener("click", ()=>{
+    const preset = state.mode === "APD" ? APD_DEFAULT : CAPD_DEFAULT;
+    state.rows = JSON.parse(JSON.stringify(preset));
+    state.weight = "68.5"; state.dryWeight = "68.0"; state.bp = "124/78"; state.urine = "600"; state.intake = "1300";
+    renderMeta();
+    renderTable();
+    save();
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", ()=>{
+    if(!confirm("Clear all entries stored in this browser?")) return;
+    state.rows = [{label:"Exchange 1", time:"", solution:"1.5%", fill:0, drain:0, note:""}];
+    state.weight = ""; state.dryWeight = ""; state.bp = ""; state.urine = ""; state.intake = ""; state.clinicNotes = "";
+    renderMeta();
+    renderTable();
+    save();
+  });
+
+  document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
+    const lines = [["Date","Mode","Exchange","Time","Solution","Fill_mL","Drain_mL","Net_UF_mL","Notes"].join(",")];
+    state.rows.forEach(r=>{
+      const uf = Math.round(num(r.drain) - num(r.fill));
+      lines.push([state.date, state.mode, r.label, r.time, r.solution, r.fill, r.drain, uf, r.note].map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(","));
+    });
+    const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `pd-uf-log-${state.date || today}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("printBtn").addEventListener("click", ()=>window.print());
+
+  load();
+  renderMeta();
+  renderTable();
+})();
+</script>
+</body>
+</html>
