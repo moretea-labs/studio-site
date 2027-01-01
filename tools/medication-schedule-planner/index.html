@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F8FA">
+<title>Free Printable Medication Schedule, Every-Other-Day Planner &amp; Refill Calculator — Avela · Moretea Lab</title>
+<meta name="description" content="Free zero-signup medication schedule planner for daily, every-other-day (QOD), alternating dose, and cycling meds. Print an A4 caregiver sheet or export .ics.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/medication-schedule-planner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Printable Medication Schedule &amp; Every-Other-Day Planner — Zero Signup">
+<meta property="og:description" content="Plan daily, every-other-day, alternating-dose, weekly, and on/off cycle medications. Calculate pill refill dates, print an A4 caregiver sheet, or export .ics.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/medication-schedule-planner/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-avela-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-avela-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Printable Medication Schedule, Every-Other-Day Planner & Refill Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["en","zh-CN","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/medication-schedule-planner/","description":"Free browser-local medication schedule planner supporting daily multi-slot, every-other-day (QOD), alternating odd/even doses, specific weekdays, on/off cycles, pill supply refill calculation, printable A4 sheets, and .ics calendar export.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Avela","item":"https://moretea-lab.tech/en/avela/"},{"@type":"ListItem","position":3,"name":"Medication Schedule Planner","item":"https://moretea-lab.tech/tools/medication-schedule-planner/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I schedule an every-other-day or alternating-dose medication without losing track?","acceptedAnswer":{"@type":"Answer","text":"Select Every Other Day (QOD) or Alternating Odd/Even Doses, enter your start date and each day's dose (for example 50 mcg on Day A and 25 mcg on Day B), then print the 14-day or 30-day check-off sheet or export an .ics file to Apple or Google Calendar."}},{"@type":"Question","name":"How does the pill supply and refill date calculator work?","acceptedAnswer":{"@type":"Answer","text":"Enter your remaining tablet count and tablets per dose (half-tablets like 0.5 are supported). The calculator simulates your exact dosing calendar day by day—including skipped days in QOD, weekly, or on/off cycles—to find the exact run-out date and a 7-day refill reminder date."}},{"@type":"Question","name":"Is my medication list uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs 100% locally in your browser with zero login, zero tracking, and zero server uploads. Optional local saving uses only your own browser storage."}},{"@type":"Question","name":"When should I use the Avela iOS app instead of this web planner?","acceptedAnswer":{"@type":"Answer","text":"Use this web tool to generate printable A4 caregiver sheets or calendar files on desktop. Use Avela on iPhone if you want Lock Screen Live Activities check-off, automatic pill inventory deduction after every dose, refill alerts, and offline reminders with zero ads."}}]}</script>
+<style>
+:root{
+  --bg:#F7F8FA;--surface:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;
+  --accent:#0F766E;--accent-soft:#F0FDFA;--accent-dark:#115E59;
+  --warn:#B45309;--warn-soft:#FFFBEB;--danger:#B91C1C;--danger-soft:#FEF2F2;
+  --radius:16px;--shadow:0 4px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#F8FAFC}
+.lang-toggle button{border:none;background:transparent;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-toggle button.active{background:var(--ink);color:#fff}
+.nav-link{font-size:13px;font-weight:600;color:var(--muted)}
+main{padding:24px 0 56px}
+.hero{margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid #CCFBF1;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,32px);line-height:1.2;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);font-size:15px;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid rgba(15,118,110,.22);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:#F8FAFC;cursor:pointer;user-select:none}
+.chip input{margin:0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+button.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.btn-primary:hover{background:var(--accent-dark)}
+button.btn:hover{border-color:#CBD5E1}
+button.btn-danger{color:var(--danger);border-color:#FECACA;background:#fff}
+.sub-row{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.hidden{display:none !important}
+.med-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.med-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#FCFDFF;position:relative}
+.med-card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.med-meta{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.refill-pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark)}
+.refill-pill.warn{background:var(--warn-soft);color:var(--warn)}
+.refill-pill.danger{background:var(--danger-soft);color:var(--danger)}
+.del-btn{border:none;background:transparent;color:#94A3B8;cursor:pointer;font-size:16px;padding:2px 6px;border-radius:6px}
+.del-btn:hover{color:var(--danger);background:var(--danger-soft)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.sched{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+table.sched th,table.sched td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+table.sched th{background:#F8FAFC;font-weight:700;color:var(--muted);font-size:12px}
+table.sched tr.today td{background:#F0FDFA}
+.dose-tag{display:inline-block;background:#F1F5F9;border-radius:6px;padding:2px 7px;margin:2px 2px 2px 0;font-size:12px;color:var(--ink)}
+.dose-tag strong{color:var(--accent-dark)}
+.chk-box{display:inline-block;width:15px;height:15px;border:1.5px solid #94A3B8;border-radius:4px;vertical-align:middle}
+.cta-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;background:linear-gradient(135deg,#0F766E 0%,#115E59 100%);color:#fff;border-radius:var(--radius);padding:22px}
+.cta-box h2{margin:0 0 6px;font-size:18px;color:#fff}
+.cta-box p{margin:0;color:rgba(255,255,255,.9);font-size:14px;max-width:56ch}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btn{display:inline-block;padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:700;background:#fff;color:#0F766E}
+.cta-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.faq-list{display:grid;gap:12px}
+.faq-item h3{margin:0 0 4px;font-size:15px}
+.faq-item p{margin:0;font-size:13.5px;color:var(--muted)}
+.disclaimer{font-size:12.5px;color:var(--muted);background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.print-only{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}
+footer .f-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+@media print{
+  header.topbar,.no-print,.cta-box,footer{display:none !important}
+  body{background:#fff;color:#000}
+  main{padding:0}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #CBD5E1;break-inside:avoid;padding:12px;margin-bottom:10px}
+  .print-only{display:block;margin-bottom:10px;font-size:13px}
+  table.sched{font-size:11.5px;min-width:0}
+  table.sched th,table.sched td{padding:5px 6px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/avela/" id="brand-link">Avela <span>·</span> Moretea Lab</a>
+    <div class="top-actions">
+      <a class="nav-link" href="/en/avela/" id="nav-app">Avela App</a>
+      <a class="nav-link" href="/guides/medication-reminder-every-other-day/" id="nav-guide">QOD Guide</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero no-print">
+    <span class="badge" data-i18n="badge">100% Browser-Local · Zero Login · Free A4 Print &amp; .ics Export</span>
+    <h1 data-i18n="h1">Printable Medication Schedule, Every-Other-Day Planner &amp; Refill Calculator</h1>
+    <p class="lead" data-i18n="lead">Build a clear 14-day or 30-day dosing schedule for daily, every-other-day (QOD), alternating odd/even dose, weekly, or on/off cycle medications. Estimate exact pill run-out dates, print a fridge/caregiver sheet, or export .ics reminders—nothing ever leaves your browser.</p>
+  </section>
+
+  <div class="print-only">
+    <strong data-i18n="printTitle">Medication Check-Off Schedule</strong> —
+    <span data-i18n="printPatient">Name: ________________________</span> &nbsp;|&nbsp;
+    <span data-i18n="printUpdated">Generated:</span> <span id="print-date"></span>
+  </div>
+
+  <section class="card no-print">
+    <h2 data-i18n="addTitle">1. Add a Medication</h2>
+    <div class="grid">
+      <label class="field"><span data-i18n="lblName">Medication Name</span><input type="text" id="med-name" placeholder="e.g. Levothyroxine"></label>
+      <label class="field"><span data-i18n="lblDose">Dose (Day A / Standard)</span><input type="text" id="med-dose" placeholder="e.g. 50 mcg (1 tab)"></label>
+      <label class="field"><span data-i18n="lblPattern">Schedule Pattern</span>
+        <select id="med-pattern">
+          <option value="daily" data-i18n="patDaily">Every Day</option>
+          <option value="qod" data-i18n="patQod">Every Other Day (QOD)</option>
+          <option value="alt" data-i18n="patAlt">Alternating Odd/Even Doses</option>
+          <option value="weekly" data-i18n="patWeekly">Specific Days of Week</option>
+          <option value="cycle" data-i18n="patCycle">On / Off Cycle (e.g. 21/7)</option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="lblStart">Start Date</span><input type="date" id="med-start"></label>
+    </div>
+
+    <div id="opt-alt" class="grid sub-row hidden">
+      <label class="field"><span data-i18n="lblDoseB">Alternate Day (Day B) Dose</span><input type="text" id="med-dose-b" placeholder="e.g. 25 mcg (0.5 tab)"></label>
+      <label class="field"><span data-i18n="lblTabsB">Tablets per Dose (Day B)</span><input type="number" id="med-tabs-b" step="0.25" min="0" value="0.5"></label>
+    </div>
+
+    <div id="opt-weekly" class="sub-row hidden">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px" data-i18n="lblWeekdays">Select Days of Week</div>
+      <div class="chips" id="weekday-chips">
+        <label class="chip"><input type="checkbox" value="1" checked><span data-i18n="wd1">Mon</span></label>
+        <label class="chip"><input type="checkbox" value="2"><span data-i18n="wd2">Tue</span></label>
+        <label class="chip"><input type="checkbox" value="3" checked><span data-i18n="wd3">Wed</span></label>
+        <label class="chip"><input type="checkbox" value="4"><span data-i18n="wd4">Thu</span></label>
+        <label class="chip"><input type="checkbox" value="5" checked><span data-i18n="wd5">Fri</span></label>
+        <label class="chip"><input type="checkbox" value="6"><span data-i18n="wd6">Sat</span></label>
+        <label class="chip"><input type="checkbox" value="0"><span data-i18n="wd0">Sun</span></label>
+      </div>
+    </div>
+
+    <div id="opt-cycle" class="grid sub-row hidden">
+      <label class="field"><span data-i18n="lblOnDays">Days ON</span><input type="number" id="med-on" min="1" max="90" value="21"></label>
+      <label class="field"><span data-i18n="lblOffDays">Days OFF</span><input type="number" id="med-off" min="1" max="90" value="7"></label>
+    </div>
+
+    <div class="sub-row">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px" data-i18n="lblSlots">Time Slots</div>
+      <div class="chips" id="slot-chips">
+        <label class="chip"><input type="checkbox" value="morning" checked><span data-i18n="slotMorning">Morning (08:00)</span></label>
+        <label class="chip"><input type="checkbox" value="noon"><span data-i18n="slotNoon">Noon (12:30)</span></label>
+        <label class="chip"><input type="checkbox" value="evening"><span data-i18n="slotEvening">Evening (18:30)</span></label>
+        <label class="chip"><input type="checkbox" value="bedtime"><span data-i18n="slotBedtime">Bedtime (22:00)</span></label>
+      </div>
+    </div>
+
+    <div class="grid sub-row">
+      <label class="field"><span data-i18n="lblStock">Remaining Pills / Tablets (optional)</span><input type="number" id="med-stock" step="0.5" min="0" placeholder="e.g. 30"></label>
+      <label class="field"><span data-i18n="lblTabs">Tablets per Dose (Day A / Standard)</span><input type="number" id="med-tabs" step="0.25" min="0.25" value="1"></label>
+      <label class="field"><span data-i18n="lblNotes">Notes (optional)</span><input type="text" id="med-notes" placeholder="e.g. Before breakfast"></label>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-add" data-i18n="btnAdd">+ Add to Schedule</button>
+      <button type="button" class="btn" id="btn-demo" data-i18n="btnDemo">Load Alternating + Daily Example</button>
+      <button type="button" class="btn btn-danger" id="btn-clear" data-i18n="btnClear">Clear All</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="refillTitle">2. Active Medications &amp; Refill Supply Forecast</h2>
+    <div id="med-list" class="med-list"></div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0" data-i18n="tableTitle">3. Printable Dosing Calendar &amp; Check-Off Sheet</h2>
+      <div class="btn-row no-print" style="margin:0">
+        <select id="horizon-select" aria-label="Days" style="width:auto;padding:7px 10px;font-size:13px">
+          <option value="14" data-i18n="days14">14 Days</option>
+          <option value="30" data-i18n="days30">30 Days</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="btn-print" data-i18n="btnPrint">Print / Save A4 PDF</button>
+        <button type="button" class="btn" id="btn-ics" data-i18n="btnIcs">Export .ics Calendar</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="sched" id="sched-table">
+        <thead>
+          <tr>
+            <th data-i18n="colDate">Date</th>
+            <th data-i18n="colMorning">Morning</th>
+            <th data-i18n="colNoon">Noon</th>
+            <th data-i18n="colEvening">Evening</th>
+            <th data-i18n="colBedtime">Bedtime</th>
+            <th data-i18n="colCheck">Done</th>
+          </tr>
+        </thead>
+        <tbody id="sched-body"></tbody>
+      </table>
+    </div>
+    <p class="disclaimer" data-i18n="disclaimer">Personal organization helper only — not medical advice. Always verify doses, timing, and refill windows against your prescription label, doctor, or pharmacist.</p>
+  </section>
+
+  <section class="cta-box no-print">
+    <div>
+      <h2 data-i18n="ctaTitle">Want Lock Screen check-off &amp; automatic pill stock deduction on iPhone?</h2>
+      <p data-i18n="ctaDesc">Avela handles every-other-day, weekly, half-tablet, and cycling schedules natively with iOS Live Activities, automatic pill-box countdown, and 100% offline privacy — no account, no ads.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" id="cta-store" href="https://apps.apple.com/app/id6775778505" target="_blank" rel="noopener" data-i18n="ctaBtn">Download Avela on App Store ↗</a>
+      <a class="cta-btn ghost" id="cta-more" href="/en/avela/" data-i18n="ctaMore">Explore Avela</a>
+    </div>
+  </section>
+
+  <section class="card no-print" style="margin-top:18px">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3 data-i18n="faq1Q">How do I handle every-other-day or alternating odd/even doses?</h3>
+        <p data-i18n="faq1A">Choose "Every Other Day (QOD)" or "Alternating Odd/Even Doses" and anchor it to your start date. The calendar automatically maps every Day A and Day B dose so you never have to guess whether today is an odd or even dose day.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq2Q">Does the refill calculator work for half-tablets and non-daily schedules?</h3>
+        <p data-i18n="faq2A">Yes. Enter 0.5 for half-tablets and your current remaining count. The calculator steps through your exact future dosing dates (skipping off-days automatically) to compute your exact run-out date and a 7-day early refill date.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq3Q">Is my medication list private?</h3>
+        <p data-i18n="faq3A">Completely. This page runs 100% locally in your browser with no account, no analytics trackers on your entries, and zero server uploads. Clicking "Clear All" wipes your browser storage immediately.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <div class="wrap f-inner">
+    <span>© 2027 Moretea Lab · Avela</span>
+    <nav>
+      <a href="/avela/">一服药 (中文)</a>
+      <a href="/en/avela/">Avela (EN)</a>
+      <a href="/guides/medication-reminder-every-other-day/">隔天吃药指南</a>
+      <a href="/guides/medisafe-alternative-offline-iphone/">Offline Medisafe Alternative</a>
+      <a href="/tools/egfr-creatinine-converter/">eGFR Converter</a>
+      <a href="/tools/ad-free-metronome/">Online Metronome</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'avela_med_planner_v1';
+  const I18N = {
+    en: {
+      badge:'100% Browser-Local · Zero Login · Free A4 Print & .ics Export',
+      h1:'Printable Medication Schedule, Every-Other-Day Planner & Refill Calculator',
+      lead:'Build a clear 14-day or 30-day dosing schedule for daily, every-other-day (QOD), alternating odd/even dose, weekly, or on/off cycle medications. Estimate exact pill run-out dates, print a fridge/caregiver sheet, or export .ics reminders—nothing ever leaves your browser.',
+      printTitle:'Medication Check-Off Schedule',printPatient:'Name: ________________________',printUpdated:'Generated:',
+      addTitle:'1. Add a Medication',lblName:'Medication Name',lblDose:'Dose (Day A / Standard)',lblPattern:'Schedule Pattern',
+      patDaily:'Every Day',patQod:'Every Other Day (QOD)',patAlt:'Alternating Odd/Even Doses',patWeekly:'Specific Days of Week',patCycle:'On / Off Cycle (e.g. 21/7)',
+      lblStart:'Start Date',lblDoseB:'Alternate Day (Day B) Dose',lblTabsB:'Tablets per Dose (Day B)',lblWeekdays:'Select Days of Week',
+      wd1:'Mon',wd2:'Tue',wd3:'Wed',wd4:'Thu',wd5:'Fri',wd6:'Sat',wd0:'Sun',
+      lblOnDays:'Days ON',lblOffDays:'Days OFF',lblSlots:'Time Slots',
+      slotMorning:'Morning (08:00)',slotNoon:'Noon (12:30)',slotEvening:'Evening (18:30)',slotBedtime:'Bedtime (22:00)',
+      lblStock:'Remaining Pills / Tablets (optional)',lblTabs:'Tablets per Dose (Day A / Standard)',lblNotes:'Notes (optional)',
+      btnAdd:'+ Add to Schedule',btnDemo:'Load Alternating + Daily Example',btnClear:'Clear All',
+      refillTitle:'2. Active Medications & Refill Supply Forecast',tableTitle:'3. Printable Dosing Calendar & Check-Off Sheet',
+      days14:'14 Days',days30:'30 Days',btnPrint:'Print / Save A4 PDF',btnIcs:'Export .ics Calendar',
+      colDate:'Date',colMorning:'Morning',colNoon:'Noon',colEvening:'Evening',colBedtime:'Bedtime',colCheck:'Done',
+      disclaimer:'Personal organization helper only — not medical advice. Always verify doses, timing, and refill windows against your prescription label, doctor, or pharmacist.',
+      ctaTitle:'Want Lock Screen check-off & automatic pill stock deduction on iPhone?',
+      ctaDesc:'Avela handles every-other-day, weekly, half-tablet, and cycling schedules natively with iOS Live Activities, automatic pill-box countdown, and 100% offline privacy — no account, no ads.',
+      ctaBtn:'Download Avela on App Store ↗',ctaMore:'Explore Avela',
+      faqTitle:'Frequently Asked Questions',
+      faq1Q:'How do I handle every-other-day or alternating odd/even doses?',
+      faq1A:'Choose "Every Other Day (QOD)" or "Alternating Odd/Even Doses" and anchor it to your start date. The calendar automatically maps every Day A and Day B dose so you never have to guess whether today is an odd or even dose day.',
+      faq2Q:'Does the refill calculator work for half-tablets and non-daily schedules?',
+      faq2A:'Yes. Enter 0.5 for half-tablets and your current remaining count. The calculator steps through your exact future dosing dates (skipping off-days automatically) to compute your exact run-out date and a 7-day early refill date.',
+      faq3Q:'Is my medication list private?',
+      faq3A:'Completely. This page runs 100% locally in your browser with no account, no analytics trackers on your entries, and zero server uploads. Clicking "Clear All" wipes your browser storage immediately.',
+      emptyMeds:'No medications added yet. Add one above or click "Load Alternating + Daily Example" to preview.',
+      runOut:'Runs out',refillBy:'Refill by',daysLeft:'d left',noStock:'Stock not tracked',
+      storeUrl:'https://apps.apple.com/app/id6775778505',appUrl:'/en/avela/',navApp:'Avela App',navGuide:'QOD Guide',
+      dayNames:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    },
+    zh: {
+      badge:'100% 浏览器本地运行 · 无需注册 · 免费 A4 打印与 .ics 日历导出',
+      h1:'免费在线排药表、隔日/交替服药日历与药盒余量计算器',
+      lead:'支持每日多时段、隔天吃药（隔日服药）、单双日交替剂量（如单日1片/双日半片）、按周指定与服停周期（如服21停7）。自动推算精确断药与提前补药日期，一键打印 A4 照护打卡表或导出 .ics 日历提醒，数据不上传服务器。',
+      printTitle:'个人/家属服药打卡计划表',printPatient:'姓名：________________________',printUpdated:'生成日期：',
+      addTitle:'1. 添加药品与服药规则',lblName:'药品名称',lblDose:'单次剂量（单日 / 常规）',lblPattern:'服药周期',
+      patDaily:'每天服用',patQod:'隔日服药（隔天一次）',patAlt:'单双日交替剂量（如 1片 / 半片）',patWeekly:'按星期几服用',patCycle:'服 X 天停 Y 天周期',
+      lblStart:'起始日期（Day A）',lblDoseB:'交替日剂量（Day B）',lblTabsB:'交替日每次片数（支持 0.5）',lblWeekdays:'选择星期几',
+      wd1:'周一',wd2:'周二',wd3:'周三',wd4:'周四',wd5:'周五',wd6:'周六',wd0:'周日',
+      lblOnDays:'连续服药天数',lblOffDays:'停药天数',lblSlots:'服药时段',
+      slotMorning:'早晨 (08:00)',slotNoon:'中午 (12:30)',slotEvening:'傍晚 (18:30)',slotBedtime:'睡前 (22:00)',
+      lblStock:'当前剩余片数（选填，用于算补药日期）',lblTabs:'每次片数（支持半片如 0.5）',lblNotes:'备注（选填，如空腹/饭后）',
+      btnAdd:'+ 加入排药表',btnDemo:'载入隔日+日常示例',btnClear:'清空全部',
+      refillTitle:'2. 当前用药清单与余量断药预测',tableTitle:'3. 可打印排药日历与打卡表',
+      days14:'14 天计划',days30:'30 天计划',btnPrint:'打印 / 存为 A4 PDF',btnIcs:'导出 .ics 日历提醒',
+      colDate:'日期',colMorning:'早晨',colNoon:'中午',colEvening:'傍晚',colBedtime:'睡前',colCheck:'打卡',
+      disclaimer:'本工具仅用于个人日常排药整理与余量估算，不构成医疗建议。具体剂量、频次与复诊补药请以医嘱及药品说明书为准。',
+      ctaTitle:'想在 iPhone 锁屏一键打卡，并自动扣减药盒余量？',
+      ctaDesc:'「一服药 Avela」原生支持隔日排药、半片剂量、锁屏实时活动打卡、药盒余量自动扣减与离线无广告提醒，无需注册账号。',
+      ctaBtn:'App Store 下载一服药 ↗',ctaMore:'了解一服药',
+      faqTitle:'常见问题',
+      faq1Q:'隔天吃药或单双日不同剂量怎么排才不记混？',
+      faq1A:'选择「隔日服药」或「单双日交替剂量」并填好起始日期，系统会自动按日期推演每天该吃的剂量，打印贴在药盒旁或导入手机日历即可防漏服、防重吃。',
+      faq2Q:'半片剂量或非每天吃的药，余量计算准吗？',
+      faq2A:'准确。每次片数支持填 0.5 等小数，计算器会严格按你的隔日、按周或服停周期逐日推算消耗，给出精确断药日期与提前 7 天补药提醒日。',
+      faq3Q:'输入的药品信息会上传隐私吗？',
+      faq3A:'不会。所有计算与导出全部在当前浏览器本地完成，无账号、无服务器上传；点「清空全部」即可立即清除本地缓存。',
+      emptyMeds:'还没有添加药品。可在上方填写，或点击「载入隔日+日常示例」立即预览效果。',
+      runOut:'预计用完',refillBy:'建议补药',daysLeft:'天后用完',noStock:'未填余量',
+      storeUrl:'https://apps.apple.com/cn/app/id6775778505',appUrl:'/avela/',navApp:'一服药 App',navGuide:'隔天吃药指南',
+      dayNames:['周日','周一','周二','周三','周四','周五','周六']
+    },
+    fr: {
+      badge:'100% Local · Sans compte · Impression A4 & Export .ics gratuits',
+      h1:'Planning de médicaments imprimable, prise un jour sur deux & calcul de stock',
+      lead:'Créez un calendrier clair sur 14 ou 30 jours pour vos prises quotidiennes, un jour sur deux, doses alternées (jour A / jour B), jours précis de la semaine ou cycles. Estimez la date de renouvellement et imprimez ou exportez en .ics sans rien envoyer sur un serveur.',
+      printTitle:'Planning de prise de médicaments',printPatient:'Nom : ________________________',printUpdated:'Généré le :',
+      addTitle:'1. Ajouter un médicament',lblName:'Nom du médicament',lblDose:'Dose (Jour A / Standard)',lblPattern:'Rythme de prise',
+      patDaily:'Tous les jours',patQod:'Un jour sur deux',patAlt:'Doses alternées (Jour A / B)',patWeekly:'Jours précis de la semaine',patCycle:'Cycle prise / pause (ex. 21/7)',
+      lblStart:'Date de début',lblDoseB:'Dose du jour alterné (Jour B)',lblTabsB:'Comprimés par prise (Jour B)',lblWeekdays:'Jours de la semaine',
+      wd1:'Lun',wd2:'Mar',wd3:'Mer',wd4:'Jeu',wd5:'Ven',wd6:'Sam',wd0:'Dim',
+      lblOnDays:'Jours de prise',lblOffDays:'Jours de pause',lblSlots:'Moments de la journée',
+      slotMorning:'Matin (08:00)',slotNoon:'Midi (12:30)',slotEvening:'Soir (18:30)',slotBedtime:'Coucher (22:00)',
+      lblStock:'Comprimés restants (optionnel)',lblTabs:'Comprimés par prise (Jour A)',lblNotes:'Notes (optionnel)',
+      btnAdd:'+ Ajouter au planning',btnDemo:'Charger un exemple',btnClear:'Tout effacer',
+      refillTitle:'2. Médicaments actifs & prévision de renouvellement',tableTitle:'3. Calendrier imprimable à cocher',
+      days14:'14 jours',days30:'30 jours',btnPrint:'Imprimer / PDF A4',btnIcs:'Exporter en .ics',
+      colDate:'Date',colMorning:'Matin',colNoon:'Midi',colEvening:'Soir',colBedtime:'Coucher',colCheck:'Fait',
+      disclaimer:'Outil d’organisation personnelle uniquement — ne remplace pas un avis médical. Vérifiez toujours vos doses auprès de votre médecin ou pharmacien.',
+      ctaTitle:'Envie d’un rappel iPhone sur l’écran verrouillé avec décompte automatique du stock ?',
+      ctaDesc:'Avela gère les prises un jour sur deux, demi-comprimés, activités en direct iOS et suivi de stock 100% hors ligne, sans compte et sans publicité.',
+      ctaBtn:'Télécharger Avela sur l’App Store ↗',ctaMore:'Découvrir Avela',
+      faqTitle:'Questions fréquentes',
+      faq1Q:'Comment suivre un traitement un jour sur deux ou à doses alternées ?',
+      faq1A:'Choisissez « Un jour sur deux » ou « Doses alternées » avec votre date de début. Le tableau indique automatiquement chaque dose Jour A et Jour B.',
+      faq2Q:'Le calcul de stock fonctionne-t-il pour les demi-comprimés ?',
+      faq2A:'Oui. Indiquez 0.5 comprimé par prise et votre stock restant : le calculateur simule chaque jour de prise réel pour trouver la date exacte de fin de boîte.',
+      faq3Q:'Mes données restent-elles privées ?',
+      faq3A:'Totalement. Tout fonctionne localement dans votre navigateur sans compte ni envoi vers un serveur.',
+      emptyMeds:'Aucun médicament ajouté. Utilisez le formulaire ci-dessus ou chargez l’exemple.',
+      runOut:'Fin prévue',refillBy:'Renouveler avant',daysLeft:'j restants',noStock:'Stock non suivi',
+      storeUrl:'https://apps.apple.com/fr/app/id6775778505',appUrl:'/en/avela/',navApp:'App Avela',navGuide:'Guide',
+      dayNames:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam']
+    }
+  };
+
+  let lang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  let meds = [];
+
+  function todayISO(){
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function parseISO(s){
+    const [y,m,d] = s.split('-').map(Number);
+    return new Date(y, m-1, d);
+  }
+  function fmtISO(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function diffDays(a, b){
+    return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()) - Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())) / 86400000);
+  }
+
+  function doseForDate(med, dateObj){
+    const start = parseISO(med.start || todayISO());
+    const diff = diffDays(start, dateObj);
+    if (diff < 0) return null;
+    if (med.pattern === 'daily') return { dose: med.dose, tabs: med.tabs };
+    if (med.pattern === 'qod') return diff % 2 === 0 ? { dose: med.dose, tabs: med.tabs } : null;
+    if (med.pattern === 'alt') return diff % 2 === 0 ? { dose: med.dose, tabs: med.tabs } : { dose: med.doseB || med.dose, tabs: med.tabsB };
+    if (med.pattern === 'weekly') return (med.weekdays || []).includes(dateObj.getDay()) ? { dose: med.dose, tabs: med.tabs } : null;
+    if (med.pattern === 'cycle') {
+      const on = Math.max(1, Number(med.onDays)||21);
+      const off = Math.max(1, Number(med.offDays)||7);
+      const pos = diff % (on + off);
+      return pos < on ? { dose: med.dose, tabs: med.tabs } : null;
+    }
+    return null;
+  }
+
+  function calcRefill(med){
+    if (med.stock === null || med.stock === '' || isNaN(Number(med.stock)) || Number(med.stock) <= 0) return null;
+    let rem = Number(med.stock);
+    const base = parseISO(todayISO());
+    const slotCount = Math.max(1, (med.slots || []).length);
+    for (let i = 0; i < 365; i++){
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      const info = doseForDate(med, d);
+      if (info && info.tabs > 0){
+        rem -= info.tabs * slotCount;
+        if (rem <= 0){
+          const refill = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
+          return { daysLeft: i, runOutDate: fmtISO(d), refillDate: fmtISO(refill < base ? base : refill) };
+        }
+      }
+    }
+    return { daysLeft: 365, runOutDate: '> 1 yr', refillDate: '> 1 yr' };
+  }
+
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(meds)); } catch(e){}
+  }
+  function load(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) meds = JSON.parse(raw);
+    } catch(e){}
+    if (!Array.isArray(meds) || meds.length === 0) loadDemo(false);
+  }
+
+  function loadDemo(shouldSave){
+    const t = todayISO();
+    meds = lang === 'zh' ? [
+      { id:'d1', name:'优甲乐（左甲状腺素钠）', dose:'50 mcg (1片)', doseB:'25 mcg (半片)', pattern:'alt', start:t, slots:['morning'], stock:28, tabs:1, tabsB:0.5, notes:'早餐前30分钟空腹' },
+      { id:'d2', name:'维生素 D3', dose:'1 粒', pattern:'weekly', weekdays:[1,3,5], start:t, slots:['noon'], stock:18, tabs:1, notes:'随午餐服用' },
+      { id:'d3', name:'钙片', dose:'600 mg (1片)', pattern:'daily', start:t, slots:['evening'], stock:12, tabs:1, notes:'晚餐后' }
+    ] : (lang === 'fr' ? [
+      { id:'d1', name:'Lévothyroxine', dose:'50 µg (1 cp)', doseB:'25 µg (0.5 cp)', pattern:'alt', start:t, slots:['morning'], stock:28, tabs:1, tabsB:0.5, notes:'À jeun 30 min avant le petit-déjeuner' },
+      { id:'d2', name:'Vitamine D3', dose:'1 gélule', pattern:'weekly', weekdays:[1,3,5], start:t, slots:['noon'], stock:18, tabs:1, notes:'Avec le déjeuner' },
+      { id:'d3', name:'Calcium', dose:'500 mg (1 cp)', pattern:'daily', start:t, slots:['evening'], stock:12, tabs:1, notes:'Au dîner' }
+    ] : [
+      { id:'d1', name:'Levothyroxine', dose:'50 mcg (1 tab)', doseB:'25 mcg (0.5 tab)', pattern:'alt', start:t, slots:['morning'], stock:28, tabs:1, tabsB:0.5, notes:'30 min before breakfast' },
+      { id:'d2', name:'Vitamin D3', dose:'2000 IU (1 cap)', pattern:'weekly', weekdays:[1,3,5], start:t, slots:['noon'], stock:18, tabs:1, notes:'With lunch' },
+      { id:'d3', name:'Calcium Citrate', dose:'500 mg (1 tab)', pattern:'daily', start:t, slots:['evening'], stock:12, tabs:1, notes:'With dinner' }
+    ]);
+    if (shouldSave) save();
+  }
+
+  function applyLang(){
+    const dict = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.getElementById('cta-store').href = dict.storeUrl;
+    document.getElementById('cta-more').href = dict.appUrl;
+    document.getElementById('brand-link').href = dict.appUrl;
+    document.getElementById('nav-app').href = dict.appUrl;
+    document.getElementById('nav-app').textContent = dict.navApp;
+    document.getElementById('nav-guide').textContent = dict.navGuide;
+    document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    render();
+  }
+
+  function esc(s){
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function render(){
+    const dict = I18N[lang];
+    document.getElementById('print-date').textContent = todayISO();
+    const listEl = document.getElementById('med-list');
+    if (meds.length === 0){
+      listEl.innerHTML = '<p style="color:var(--muted);margin:0;font-size:14px">' + esc(dict.emptyMeds) + '</p>';
+    } else {
+      listEl.innerHTML = meds.map((m, idx) => {
+        const ref = calcRefill(m);
+        let pillHtml = '<span class="refill-pill">' + esc(dict.noStock) + '</span>';
+        if (ref){
+          const cls = ref.daysLeft <= 5 ? 'danger' : (ref.daysLeft <= 12 ? 'warn' : '');
+          pillHtml = '<span class="refill-pill ' + cls + '">' + esc(dict.runOut) + ': ' + esc(ref.runOutDate) + ' (' + ref.daysLeft + esc(dict.daysLeft) + ') · ' + esc(dict.refillBy) + ': ' + esc(ref.refillDate) + '</span>';
+        }
+        const patLabel = dict['pat' + m.pattern.charAt(0).toUpperCase() + m.pattern.slice(1)] || m.pattern;
+        const doseDesc = m.pattern === 'alt' ? (m.dose + ' / ' + (m.doseB || m.dose)) : m.dose;
+        return '<div class="med-card"><h3><span>' + esc(m.name) + '</span><button type="button" class="del-btn no-print" data-del="' + idx + '" aria-label="Remove">×</button></h3>'
+          + '<p class="med-meta">' + esc(patLabel) + ' · ' + esc(doseDesc) + (m.notes ? ' · ' + esc(m.notes) : '') + '</p>'
+          + pillHtml + '</div>';
+      }).join('');
+    }
+
+    const days = Number(document.getElementById('horizon-select').value) || 14;
+    const base = parseISO(todayISO());
+    const rows = [];
+    for (let i = 0; i < days; i++){
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      const iso = fmtISO(d);
+      const wd = dict.dayNames[d.getDay()];
+      const cells = { morning:[], noon:[], evening:[], bedtime:[] };
+      meds.forEach(m => {
+        const info = doseForDate(m, d);
+        if (!info) return;
+        (m.slots || ['morning']).forEach(sl => {
+          if (cells[sl]) cells[sl].push('<span class="dose-tag"><strong>' + esc(m.name) + '</strong> ' + esc(info.dose) + '</span>');
+        });
+      });
+      rows.push('<tr class="' + (i === 0 ? 'today' : '') + '"><td><strong>' + iso.slice(5) + '</strong> <span style="color:var(--muted)">' + esc(wd) + '</span></td>'
+        + '<td>' + (cells.morning.join('') || '—') + '</td>'
+        + '<td>' + (cells.noon.join('') || '—') + '</td>'
+        + '<td>' + (cells.evening.join('') || '—') + '</td>'
+        + '<td>' + (cells.bedtime.join('') || '—') + '</td>'
+        + '<td style="text-align:center"><span class="chk-box"></span></td></tr>');
+    }
+    document.getElementById('sched-body').innerHTML = rows.join('');
+  }
+
+  function exportICS(){
+    const days = Number(document.getElementById('horizon-select').value) || 14;
+    const base = parseISO(todayISO());
+    const slotTime = { morning:'080000', noon:'123000', evening:'183000', bedtime:'220000' };
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moretea Lab//Avela Medication Planner//EN','CALSCALE:GREGORIAN'];
+    for (let i = 0; i < days; i++){
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      const ymd = fmtISO(d).replace(/-/g,'');
+      meds.forEach((m, mi) => {
+        const info = doseForDate(m, d);
+        if (!info) return;
+        (m.slots || ['morning']).forEach(sl => {
+          const t = slotTime[sl] || '080000';
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:avela-' + ymd + '-' + mi + '-' + sl + '@moretea-lab.tech');
+          lines.push('DTSTART:' + ymd + 'T' + t);
+          lines.push('DURATION:PT15M');
+          lines.push('SUMMARY:' + (m.name + ' — ' + info.dose).replace(/[\r\n,;]/g,' '));
+          if (m.notes) lines.push('DESCRIPTION:' + m.notes.replace(/[\r\n,;]/g,' '));
+          lines.push('END:VEVENT');
+        });
+      });
+    }
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type:'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'avela-medication-schedule-' + todayISO() + '.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  document.getElementById('med-start').value = todayISO();
+  document.getElementById('med-pattern').addEventListener('change', e => {
+    const v = e.target.value;
+    document.getElementById('opt-alt').classList.toggle('hidden', v !== 'alt');
+    document.getElementById('opt-weekly').classList.toggle('hidden', v !== 'weekly');
+    document.getElementById('opt-cycle').classList.toggle('hidden', v !== 'cycle');
+  });
+
+  document.getElementById('btn-add').addEventListener('click', () => {
+    const name = document.getElementById('med-name').value.trim();
+    const dose = document.getElementById('med-dose').value.trim() || '1 tab';
+    if (!name) { document.getElementById('med-name').focus(); return; }
+    const pattern = document.getElementById('med-pattern').value;
+    const slots = Array.from(document.querySelectorAll('#slot-chips input:checked')).map(i => i.value);
+    const weekdays = Array.from(document.querySelectorAll('#weekday-chips input:checked')).map(i => Number(i.value));
+    const stockVal = document.getElementById('med-stock').value.trim();
+    meds.push({
+      id: 'm' + Date.now(),
+      name, dose,
+      doseB: document.getElementById('med-dose-b').value.trim() || dose,
+      pattern,
+      start: document.getElementById('med-start').value || todayISO(),
+      slots: slots.length ? slots : ['morning'],
+      weekdays: weekdays.length ? weekdays : [1,3,5],
+      onDays: Number(document.getElementById('med-on').value) || 21,
+      offDays: Number(document.getElementById('med-off').value) || 7,
+      stock: stockVal === '' ? null : Number(stockVal),
+      tabs: Number(document.getElementById('med-tabs').value) || 1,
+      tabsB: Number(document.getElementById('med-tabs-b').value) || 0.5,
+      notes: document.getElementById('med-notes').value.trim()
+    });
+    document.getElementById('med-name').value = '';
+    document.getElementById('med-dose').value = '';
+    document.getElementById('med-notes').value = '';
+    save();
+    render();
+  });
+
+  document.getElementById('med-list').addEventListener('click', e => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    meds.splice(Number(btn.dataset.del), 1);
+    save();
+    render();
+  });
+  document.getElementById('btn-demo').addEventListener('click', () => { loadDemo(true); render(); });
+  document.getElementById('btn-clear').addEventListener('click', () => { meds = []; save(); render(); });
+  document.getElementById('horizon-select').addEventListener('change', render);
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-ics').addEventListener('click', exportICS);
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(); }));
+
+  load();
+  applyLang();
+})();
+</script>
+</body>
+</html>
