@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6FBF9">
+<title>ShinkokuSnap — FY2026 Japan Kakutei Shinkoku &amp; Invoice CSV Workbench | Moretea Lab</title>
+<meta name="description" content="Local-first FY2026 Japan Kakutei Shinkoku receipt organizer, NTA T-number validator, 8%/10% receipt splitter, and freee/Yayoi/MoneyForward CSV exporter in English, Japanese, and Chinese.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/en/shinkokusnap/">
+<link rel="alternate" hreflang="ja" href="https://moretea-lab.tech/shinkokusnap/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/shinkokusnap/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/shinkokusnap/">
+<link rel="icon" href="/assets/products/shinkokusnap/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/standalone-product.css?v=20261217-polish">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShinkokuSnap · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ShinkokuSnap — FY2026 Japan Kakutei Shinkoku &amp; Invoice CSV Workbench">
+<meta property="og:description" content="Organize a full year of receipts locally in your browser, validate NTA T-numbers, split 8%/10% mixed receipts, and export freee/Yayoi/MoneyForward CSVs.">
+<meta property="og:url" content="https://moretea-lab.tech/en/shinkokusnap/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/products/shinkokusnap/og-image.png">
+<meta property="og:image:alt" content="ShinkokuSnap FY2026 Kakutei Shinkoku Workbench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShinkokuSnap — FY2026 Japan Kakutei Shinkoku Workbench">
+<meta name="twitter:description" content="100% browser-local receipt organizer, T-number validator &amp; freee/Yayoi/MF CSV exporter. JA / EN / ZH.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/products/shinkokusnap/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ShinkokuSnap","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://moretea-lab.tech/en/shinkokusnap/","description":"Local-first FY2026 Japan Kakutei Shinkoku receipt organizer, NTA T-number validator, 8%/10% mixed receipt splitter, and freee/Yayoi/MoneyForward CSV exporter.","featureList":"NTA T-number check-digit validation, 8%/10% receipt splitting, Oct 2026 80%-to-50% invoice transition tracking, freee/Yayoi/MoneyForward CSV export, Trilingual JA/ZH/EN UI, 100% local IndexedDB storage","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","description":"Free tier up to 15 CSV exports/month; FY2026 Season Pass ¥2,980 one-time"},"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"ShinkokuSnap","item":"https://moretea-lab.tech/en/shinkokusnap/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the FY2026 Japan Kakutei Shinkoku filing window?","acceptedAnswer":{"@type":"Answer","text":"Individual income tax filing for FY2026 (Reiwa 8) runs from February 16 to March 15, 2027. Sole-proprietor consumption tax filing runs until March 31, 2027."}},{"@type":"Question","name":"Which accounting formats does ShinkokuSnap export?","acceptedAnswer":{"@type":"Answer","text":"ShinkokuSnap exports import-ready CSV files formatted for freee Accounting, Yayoi Accounting, and MoneyForward Cloud, with date formatting, tax-included amounts, and account categories included."}},{"@type":"Question","name":"Are my receipts uploaded to an external server?","acceptedAnswer":{"@type":"Answer","text":"No. All transactions, receipts, and CSV exports run locally inside your browser using IndexedDB and LocalStorage with no mandatory account sign-up."}}]}</script>
+</head>
+<body class="theme-shinkokusnap">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="p-header">
+ <div class="p-header-inner wrap">
+  <a class="p-brand" href="/en/" aria-label="ShinkokuSnap">
+   <img class="p-brand-icon" src="/assets/products/shinkokusnap/icon-192.png" width="32" height="32" alt="ShinkokuSnap icon">
+   <span>ShinkokuSnap</span>
+  </a>
+  <nav class="p-nav" aria-label="Primary navigation">
+   <a class="hide-sm" href="https://moretea-lab.tech/en/">Moretea Lab ↗</a>
+   <a class="hide-sm" href="/tools/jp-invoice-tnumber-tax-split/">Free T-Number Tool</a>
+   <a class="p-lang" href="/shinkokusnap/" lang="ja">日本語</a>
+   <a class="p-nav-cta" href="https://shinkokusnap.moretea-lab.tech/" target="_blank" rel="noopener">Open App</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section class="p-hero-band" aria-labelledby="hero-title">
+  <div class="wrap">
+   <div class="p-hero-center">
+    <p class="p-kicker">Web Workbench · FY2026 Japan Tax Prep (JA / EN / ZH)</p>
+    <h1 id="hero-title">Japan tax prep, sorted in your browser.</h1>
+    <p class="p-hero-sub">Organize FY2026 receipts, verify NTA Invoice T-numbers, handle the Oct 1 2026 80%→50% transition, and export freee, Yayoi &amp; MoneyForward CSVs locally.</p>
+    <div class="p-cta-row">
+     <a class="p-btn p-btn-primary" href="https://shinkokusnap.moretea-lab.tech/" target="_blank" rel="noopener">Launch ShinkokuSnap Free ↗</a>
+     <a class="p-btn p-btn-ghost" href="/tools/jp-invoice-tnumber-tax-split/">Try T-Number &amp; Tax-Split Tool</a>
+    </div>
+   </div>
+   <div class="p-hero-visual">
+    <div class="p-showcase-media" style="max-width:960px;margin:0 auto;">
+     <img src="/assets/products/shinkokusnap/og-image.png" width="1200" height="630" alt="ShinkokuSnap FY2026 Kakutei Shinkoku receipt organizer and CSV exporter" fetchpriority="high">
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="p-showcases wrap" aria-label="Core capabilities">
+  <article class="p-showcase reveal">
+   <div class="p-showcase-copy">
+    <h2>Instant T-Number Validation &amp; 8%/10% Receipt Splitting</h2>
+    <p>Verify Japanese Qualified Invoice registration numbers (T + 13 digits, NTA modulus-9 algorithm) locally and split mixed 8% reduced-rate and 10% standard-rate receipts in seconds.</p>
+   </div>
+   <div class="p-showcase-copy">
+    <h2>Built for the FY2026 Oct 1 Transition (80% → 50%)</h2>
+    <p>Automatically separates non-registered vendor receipts dated before and after October 1, 2026 so your annual summary reflects the exact transitional deduction rule.</p>
+   </div>
+  </article>
+  <article class="p-showcase reveal">
+   <div class="p-showcase-copy">
+    <h2>Smart Trilingual Account Mapping (JA / EN / ZH)</h2>
+    <p>Enter familiar vendors like Amazon, AWS, Suica, JR, or telecom bills and get suggested Japanese account categories (勘定科目), business-use allocation ratios, and tax classifications.</p>
+   </div>
+   <div class="p-showcase-copy">
+    <h2>One-Click freee, Yayoi &amp; MoneyForward CSV Export</h2>
+    <p>Skip annual cloud accounting subscriptions when all you need is clean year-end journal data. Start free (up to 15 CSV exports/month) or unlock unlimited FY2026 exports with the ¥2,980 one-time Season Pass.</p>
+   </div>
+  </article>
+ </section>
+
+ <section class="p-bento-wrap wrap reveal" aria-label="Highlights">
+  <ul class="p-bento">
+   <li><i class="p-bento-dot" aria-hidden="true"></i><strong>100% Browser-Local (IndexedDB)</strong></li>
+   <li><i class="p-bento-dot" aria-hidden="true"></i><strong>freee / Yayoi / MF CSV</strong></li>
+   <li><i class="p-bento-dot" aria-hidden="true"></i><strong>JA / EN / ZH Interface</strong></li>
+   <li><i class="p-bento-dot" aria-hidden="true"></i><strong>One-Time Season Pass ¥2,980</strong></li>
+  </ul>
+ </section>
+
+ <section class="p-stage-band reveal">
+  <div class="wrap">
+   <h2>Ready for the March 15, 2027 deadline.</h2>
+   <p>No signup, no cloud upload—open the workbench and paste or enter your first receipt.</p>
+   <div class="p-cta-row">
+    <a class="p-btn p-btn-primary" href="https://shinkokusnap.moretea-lab.tech/" target="_blank" rel="noopener">Open ShinkokuSnap Workbench ↗</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="sub-section wrap" id="faq">
+  <div class="sub-faq-grid">
+   <div><p class="sub-card-num">FAQ / COMMON QUESTIONS</p><h2>Common questions about ShinkokuSnap.</h2></div>
+   <div class="sub-faq-list">
+    <details open><summary>What is the FY2026 Japan Kakutei Shinkoku filing window?</summary><p>Individual income tax filing for FY2026 (Reiwa 8) runs from February 16 to March 15, 2027. Sole-proprietor consumption tax filing runs until March 31, 2027.</p></details>
+    <details><summary>Which accounting formats does ShinkokuSnap export?</summary><p>ShinkokuSnap exports import-ready CSV files formatted for freee Accounting, Yayoi Accounting, and MoneyForward Cloud, with date formatting, tax-included amounts, and account categories included.</p></details>
+    <details><summary>Are my receipts uploaded to an external server?</summary><p>No. All transactions, receipts, and CSV exports run locally inside your browser using IndexedDB and LocalStorage with no mandatory account sign-up.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="seo-section" aria-labelledby="tools-heading">
+  <div class="seo-head">
+   <p class="seo-kicker">FREE TOOLS &amp; GUIDES</p>
+   <h2 id="tools-heading">FY2026 Japan Invoice &amp; Tax Prep Resources</h2>
+  </div>
+  <div class="seo-related">
+   <a class="seo-related-card" href="/tools/jp-invoice-tnumber-tax-split/"><strong>FY2026 Invoice T-Number Checker &amp; 8%/10% Tax-Split Tool</strong><span>Validate NTA T-numbers and calculate 80%→50% transition splits right in your browser.</span></a>
+   <a class="seo-related-card" href="/guides/shinkoku-kakutei-shinkoku-freee-yayoi-alternative/"><strong>freee vs Yayoi vs MoneyForward vs Local CSV Guide</strong><span>Side-by-side FY2026 comparison covering pricing, privacy, Oct 2026 transition, and multilingual support.</span></a>
+   <a class="seo-related-card" href="/tools/"><strong>All Moretea Lab Free Browser Tools</strong><span>Explore zero-signup utilities for developers, musicians, researchers, and health logs.</span></a>
+  </div>
+ </section>
+</main>
+
+<footer class="p-footer wrap">
+ <p>© Moretea Lab · <a href="/en/">Portfolio</a> · <a href="/shinkokusnap/">日本語</a></p>
+</footer>
+</body>
+</html>
