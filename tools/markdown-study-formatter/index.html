@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EE">
+<title>Free Markdown Study Note &amp; PDF Quote Formatter — YAML Frontmatter &amp; .md Export | Leafspan</title>
+<meta name="description" content="Free zero-signup, 100% browser-local tool to fix broken PDF copy-paste line breaks, format page-linked Markdown quotes, generate Obsidian/Leafspan YAML frontmatter, and export clean .md study notes.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/markdown-study-formatter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leafspan · Moretea Lab">
+<meta property="og:title" content="Free Markdown Study Note &amp; PDF Quote Formatter — Clean .md Export">
+<meta property="og:description" content="Fix PDF copy-paste line breaks and hyphenation, add page-anchored Markdown quotes and YAML frontmatter, and download plain .md notes locally in your browser.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/markdown-study-formatter/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Markdown Study Note &amp; PDF Quote Formatter — Clean .md Export">
+<meta name="twitter:description" content="Browser-local PDF quote cleaner, YAML frontmatter builder, and plain .md study-note exporter with zero signup.">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown Study Note & PDF Quote Formatter","url":"https://moretea-lab.tech/tools/markdown-study-formatter/","applicationCategory":"ProductivityApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Browser-local tool to repair PDF copy-paste line breaks, format page-anchored Markdown blockquotes, generate YAML frontmatter, and export plain .md reading notes for Leafspan and Obsidian.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Markdown Study Note & PDF Quote Formatter","item":"https://moretea-lab.tech/tools/markdown-study-formatter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this Markdown & PDF quote formatter upload my text to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All line-break cleanup, YAML frontmatter generation, Markdown preview, and .md file export run 100% locally in your browser with zero account or telemetry."}},{"@type":"Question","name":"How does it fix messy text copied from academic PDFs?","acceptedAnswer":{"@type":"Answer","text":"It rejoins mid-sentence hard line breaks, merges hyphenated word wraps (such as knowl-edge), collapses stray spaces, and preserves genuine paragraph breaks."}},{"@type":"Question","name":"Are the exported .md files compatible with Leafspan and Obsidian?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every exported file is standard UTF-8 plain Markdown with clean YAML frontmatter and optional callout syntax (> [!quote]) that opens directly in Leafspan, Obsidian, Bear, or any text editor."}}]}</script>
+<style>
+:root{--bg:#F7F3EE;--surface:#FFFFFF;--surface-soft:#FBF9F6;--ink:#1F2320;--muted:#5B635C;--border:#E3DDD3;--accent:#2E6B4E;--accent-hover:#23553D;--accent-soft:#E7F2EC;--code-bg:#F3EFE8;--shadow:0 10px 30px rgba(31,35,32,.06);--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{background:rgba(247,243,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.brand img{border-radius:8px}
+.nav-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-link{font-size:14px;color:var(--muted);font-weight:500}
+.lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:2px}
+.lang-btn{border:0;background:transparent;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--accent);color:#fff}
+.hero{padding:36px 0 20px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.breadcrumb span{margin:0 6px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(26px,3.6vw,38px);line-height:1.18;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);max-width:780px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0 32px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 14px;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media (max-width:600px){.row-2,.row-3{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+input[type="text"],select,textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;background:var(--surface-soft);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(46,107,78,.22);border-color:var(--accent);background:#fff}
+textarea{resize:vertical;min-height:110px;line-height:1.55}
+.field{margin-bottom:12px}
+.checks{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px;font-size:13px;color:var(--ink)}
+.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500;color:var(--ink);cursor:pointer}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--surface-soft)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.stats{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.stats strong{color:var(--ink)}
+.tabs{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tab-btn{border:0;background:var(--surface-soft);padding:5px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab-btn.active{background:var(--accent);color:#fff}
+.output-md{width:100%;min-height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:14px;line-height:1.55;white-space:pre-wrap}
+.preview-box{min-height:420px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface-soft);overflow:auto}
+.preview-box h1,.preview-box h2,.preview-box h3{margin-top:14px;margin-bottom:6px;line-height:1.3}
+.preview-box blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.preview-box pre{background:var(--code-bg);padding:10px 12px;border-radius:8px;overflow:auto;font-size:12px}
+.preview-box code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:12.5px}
+.cta-card{background:linear-gradient(135deg,#214B37 0%,#2E6B4E 100%);color:#fff;border-radius:var(--radius);padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:28px 0}
+.cta-card h2{margin:0 0 6px;font-size:21px;color:#fff}
+.cta-card p{margin:0;color:rgba(255,255,255,.88);max-width:640px;font-size:14.5px}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btn{display:inline-block;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.cta-btn-white{background:#fff;color:#1E4633}
+.cta-btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.faq{margin:28px 0 40px}
+.faq h2{font-size:20px;margin:0 0 14px}
+.faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.faq-grid{grid-template-columns:1fr}}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.faq-item h3{margin:0 0 6px;font-size:15px}
+.faq-item p{margin:0;font-size:13.5px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);padding:20px 0 32px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.status-msg{font-size:12.5px;color:var(--accent);font-weight:600;min-height:18px;margin-top:6px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-inner">
+  <a class="brand" href="/en/leafspan/">
+   <img src="/assets/products/leafspan/icon.webp" width="30" height="30" alt="Leafspan icon">
+   <span>Leafspan · <span data-i18n="brandSub">Markdown Study Formatter</span></span>
+  </a>
+  <div class="nav-right">
+   <a class="nav-link" href="/tools/" data-i18n="navTools">All Free Tools</a>
+   <a class="nav-link" href="/guides/local-first-markdown-pdf-notes-comparison/" data-i18n="navGuide">PDF &amp; Markdown Guide</a>
+   <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="zh">中文</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <div class="breadcrumb">
+   <a href="/en/">Moretea Lab</a><span>/</span><a href="/tools/" data-i18n="crumbTools">Free Tools</a><span>/</span><span data-i18n="crumbSelf">Markdown Study Formatter</span>
+  </div>
+  <span class="badge" data-i18n="badge">100% Browser-Local · Zero Signup · Plain .md Output</span>
+  <h1 data-i18n="heroTitle">Markdown Study Note &amp; PDF Quote Formatter</h1>
+  <p class="lead" data-i18n="heroLead">Paste messy text copied from academic PDFs, repair broken line wraps and hyphenation in one click, attach page-anchored quotes and clean YAML frontmatter, and export standard .md files ready for Leafspan, Obsidian, or Bear.</p>
+ </section>
+
+ <section class="grid" aria-label="Formatter Workspace">
+  <div class="card">
+   <h2>
+    <span data-i18n="inputHeading">1. Source &amp; PDF Excerpt</span>
+    <button type="button" class="btn" id="btnSample" data-i18n="btnSample">Load Example</button>
+   </h2>
+
+   <div class="row-2">
+    <div class="field">
+     <label for="noteTitle" data-i18n="lblTitle">Note Title</label>
+     <input id="noteTitle" type="text" placeholder="e.g. Spaced Retrieval &amp; Active Recall">
+    </div>
+    <div class="field">
+     <label for="templateType" data-i18n="lblTemplate">Note Template</label>
+     <select id="templateType">
+      <option value="literature" data-i18n="tplLiterature">Literature / PDF Reading Note</option>
+      <option value="cornell" data-i18n="tplCornell">Cornell Q&amp;A Study Sheet</option>
+      <option value="zettel" data-i18n="tplZettel">Atomic Concept Note (Zettelkasten)</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="row-3">
+    <div class="field">
+     <label for="sourceDoc" data-i18n="lblSource">PDF / Book Title</label>
+     <input id="sourceDoc" type="text" placeholder="e.g. Make It Stick (2014)">
+    </div>
+    <div class="field">
+     <label for="author" data-i18n="lblAuthor">Author</label>
+     <input id="author" type="text" placeholder="Brown et al.">
+    </div>
+    <div class="field">
+     <label for="pageNum" data-i18n="lblPage">Page #</label>
+     <input id="pageNum" type="text" placeholder="42">
+    </div>
+   </div>
+
+   <div class="row-2">
+    <div class="field">
+     <label for="tags" data-i18n="lblTags">Tags (comma separated)</label>
+     <input id="tags" type="text" placeholder="reading, pdf-notes, learning">
+    </div>
+    <div class="field">
+     <label for="quoteStyle" data-i18n="lblQuoteStyle">Quote Format</label>
+     <select id="quoteStyle">
+      <option value="callout" data-i18n="qsCallout">Obsidian / Leafspan Callout (&gt; [!quote])</option>
+      <option value="blockquote" data-i18n="qsBlockquote">Standard Blockquote (&gt; ...)</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="rawPdf" data-i18n="lblRawPdf">Raw PDF Quote / Excerpt (messy line breaks OK)</label>
+    <textarea id="rawPdf" rows="5" placeholder="Paste text copied from a PDF..."></textarea>
+   </div>
+
+   <div class="checks">
+    <label><input type="checkbox" id="optFixBreaks" checked> <span data-i18n="optFixBreaks">Fix PDF hard line breaks</span></label>
+    <label><input type="checkbox" id="optFixHyphens" checked> <span data-i18n="optFixHyphens">Merge hyphenated wraps</span></label>
+    <label><input type="checkbox" id="optYaml" checked> <span data-i18n="optYaml">Include YAML frontmatter</span></label>
+   </div>
+
+   <div class="field">
+    <label for="myNotes" data-i18n="lblMyNotes">Your Key Takeaways / Questions (one per line)</label>
+    <textarea id="myNotes" rows="4" placeholder="Write bullet thoughts or questions..."></textarea>
+   </div>
+
+   <div class="btn-row">
+    <button type="button" class="btn btn-primary" id="btnCleanNow" data-i18n="btnClean">Clean PDF Text</button>
+    <button type="button" class="btn" id="btnClear" data-i18n="btnClear">Clear</button>
+   </div>
+   <div class="status-msg" id="leftStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+   <h2>
+    <span data-i18n="outputHeading">2. Ready-to-Save Markdown (.md)</span>
+    <div class="tabs" role="tablist">
+     <button type="button" class="tab-btn active" id="tabRaw" data-i18n="tabRaw">Markdown</button>
+     <button type="button" class="tab-btn" id="tabPreview" data-i18n="tabPreview">Preview</button>
+    </div>
+   </h2>
+
+   <div class="stats" id="statsBar">
+    <span><strong id="statWords">0</strong> <span data-i18n="statWordsLbl">words</span></span>
+    <span><strong id="statChars">0</strong> <span data-i18n="statCharsLbl">chars</span></span>
+    <span><strong id="statRead">1 min</strong> <span data-i18n="statReadLbl">read</span></span>
+    <span><strong id="statLines">0</strong> <span data-i18n="statLinesLbl">lines</span></span>
+   </div>
+
+   <textarea id="outputMd" class="output-md" readonly aria-label="Generated Markdown"></textarea>
+   <div id="previewBox" class="preview-box hidden" aria-label="Rendered Preview"></div>
+
+   <div class="btn-row">
+    <button type="button" class="btn btn-primary" id="btnCopy" data-i18n="btnCopy">Copy Markdown</button>
+    <button type="button" class="btn" id="btnDownload" data-i18n="btnDownload">Download .md File</button>
+   </div>
+   <div class="status-msg" id="rightStatus" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="cta-card">
+  <div>
+   <h2 data-i18n="ctaTitle">Want clickable PDF page backlinks without copy-pasting?</h2>
+   <p data-i18n="ctaBody">Leafspan is a native Mac, iPad, and iPhone knowledge workspace that pairs PDF annotation with automatic page backlinks, Typora-style WYSIWYG Markdown, Apple Pencil notes, and built-in mind maps — 100% local-first with zero account required.</p>
+  </div>
+  <div class="cta-actions">
+   <a class="cta-btn cta-btn-white" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener" data-i18n="ctaStore">Download Leafspan on App Store ↗</a>
+   <a class="cta-btn cta-btn-ghost" href="/en/leafspan/" id="ctaExplore" data-i18n="ctaExplore">Explore Leafspan</a>
+  </div>
+ </section>
+
+ <section class="faq">
+  <h2 data-i18n="faqHeading">Frequently Asked Questions</h2>
+  <div class="faq-grid">
+   <article class="faq-item">
+    <h3 data-i18n="faq1Q">Does this tool upload my PDF excerpts?</h3>
+    <p data-i18n="faq1A">Never. Everything runs locally in your browser via plain JavaScript with zero server requests, zero login, and zero tracking.</p>
+   </article>
+   <article class="faq-item">
+    <h3 data-i18n="faq2Q">How does PDF line-break repair work?</h3>
+    <p data-i18n="faq2A">It preserves blank-line paragraph breaks while joining stray mid-sentence newlines and reconnecting hyphenated words split across PDF columns.</p>
+   </article>
+   <article class="faq-item">
+    <h3 data-i18n="faq3Q">Will the .md file open in Leafspan or Obsidian?</h3>
+    <p data-i18n="faq3A">Yes. The exported UTF-8 .md file uses standard YAML frontmatter and callout blocks compatible with Leafspan, Obsidian, Bear, iA Writer, and VS Code.</p>
+   </article>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap footer">
+ <div>© 2027 Moretea Lab · <a href="/tools/" data-i18n="footTools">All Free Tools</a> · <a href="/guides/bear-alternative-plain-markdown-mac-ipad/" data-i18n="footBear">Plain-Markdown Bear Alternative</a></div>
+ <div><a href="/leafspan/">Leafspan 中文</a> · <a href="/en/leafspan/">Leafspan EN</a></div>
+</footer>
+
+<script>
+(function () {
+  var dict = {
+    en: {
+      brandSub: 'Markdown Study Formatter',
+      navTools: 'All Free Tools',
+      navGuide: 'PDF & Markdown Guide',
+      crumbTools: 'Free Tools',
+      crumbSelf: 'Markdown Study Formatter',
+      badge: '100% Browser-Local · Zero Signup · Plain .md Output',
+      heroTitle: 'Markdown Study Note & PDF Quote Formatter',
+      heroLead: 'Paste messy text copied from academic PDFs, repair broken line wraps and hyphenation in one click, attach page-anchored quotes and clean YAML frontmatter, and export standard .md files ready for Leafspan, Obsidian, or Bear.',
+      inputHeading: '1. Source & PDF Excerpt',
+      btnSample: 'Load Example',
+      lblTitle: 'Note Title',
+      lblTemplate: 'Note Template',
+      tplLiterature: 'Literature / PDF Reading Note',
+      tplCornell: 'Cornell Q&A Study Sheet',
+      tplZettel: 'Atomic Concept Note (Zettelkasten)',
+      lblSource: 'PDF / Book Title',
+      lblAuthor: 'Author',
+      lblPage: 'Page #',
+      lblTags: 'Tags (comma separated)',
+      lblQuoteStyle: 'Quote Format',
+      qsCallout: 'Obsidian / Leafspan Callout (> [!quote])',
+      qsBlockquote: 'Standard Blockquote (> ...)',
+      lblRawPdf: 'Raw PDF Quote / Excerpt (messy line breaks OK)',
+      optFixBreaks: 'Fix PDF hard line breaks',
+      optFixHyphens: 'Merge hyphenated wraps',
+      optYaml: 'Include YAML frontmatter',
+      lblMyNotes: 'Your Key Takeaways / Questions (one per line)',
+      btnClean: 'Clean PDF Text',
+      btnClear: 'Clear',
+      outputHeading: '2. Ready-to-Save Markdown (.md)',
+      tabRaw: 'Markdown',
+      tabPreview: 'Preview',
+      statWordsLbl: 'words',
+      statCharsLbl: 'chars',
+      statReadLbl: 'read',
+      statLinesLbl: 'lines',
+      btnCopy: 'Copy Markdown',
+      btnDownload: 'Download .md File',
+      ctaTitle: 'Want clickable PDF page backlinks without copy-pasting?',
+      ctaBody: 'Leafspan is a native Mac, iPad, and iPhone knowledge workspace that pairs PDF annotation with automatic page backlinks, Typora-style WYSIWYG Markdown, Apple Pencil notes, and built-in mind maps — 100% local-first with zero account required.',
+      ctaStore: 'Download Leafspan on App Store ↗',
+      ctaExplore: 'Explore Leafspan',
+      faqHeading: 'Frequently Asked Questions',
+      faq1Q: 'Does this tool upload my PDF excerpts?',
+      faq1A: 'Never. Everything runs locally in your browser via plain JavaScript with zero server requests, zero login, and zero tracking.',
+      faq2Q: 'How does PDF line-break repair work?',
+      faq2A: 'It preserves blank-line paragraph breaks while joining stray mid-sentence newlines and reconnecting hyphenated words split across PDF columns.',
+      faq3Q: 'Will the .md file open in Leafspan or Obsidian?',
+      faq3A: 'Yes. The exported UTF-8 .md file uses standard YAML frontmatter and callout blocks compatible with Leafspan, Obsidian, Bear, iA Writer, and VS Code.',
+      footTools: 'All Free Tools',
+      footBear: 'Plain-Markdown Bear Alternative',
+      copied: 'Copied clean Markdown to clipboard.',
+      downloaded: 'Downloaded .md file locally.',
+      cleaned: 'Repaired PDF line breaks and hyphenated wraps.'
+    },
+    zh: {
+      brandSub: 'Markdown 读书笔记与 PDF 引文整理器',
+      navTools: '全部免费工具',
+      navGuide: 'PDF 与 Markdown 选型指南',
+      crumbTools: '免费工具',
+      crumbSelf: 'Markdown 读书笔记整理器',
+      badge: '100% 浏览器本地运行 · 免登录 · 标准 .md 导出',
+      heroTitle: '本地 Markdown 读书笔记与 PDF 引文双链整理器',
+      heroLead: '粘贴从学术 PDF 复制出的断行乱码段落，一键修复换行与英文连字符断词，自动生成带页码标注的引用块与标准 YAML Frontmatter，直接导出可用于 Leafspan、Obsidian 或 Bear 的纯文本 .md 笔记。',
+      inputHeading: '1. 文献信息与 PDF 摘录',
+      btnSample: '填入示例',
+      lblTitle: '笔记标题',
+      lblTemplate: '笔记模板',
+      tplLiterature: '文献 / PDF 精读笔记',
+      tplCornell: '康奈尔问答复习表',
+      tplZettel: '原子概念卡片（卡片盒笔记）',
+      lblSource: 'PDF / 书名',
+      lblAuthor: '作者',
+      lblPage: '页码',
+      lblTags: '标签（逗号分隔）',
+      lblQuoteStyle: '引用块样式',
+      qsCallout: 'Obsidian / Leafspan Callout (> [!quote])',
+      qsBlockquote: '标准 Markdown 引用 (> ...)',
+      lblRawPdf: '原始 PDF 摘录（支持直接粘贴断行文本）',
+      optFixBreaks: '自动合并 PDF 硬换行',
+      optFixHyphens: '修复英文连字符断词',
+      optYaml: '生成 YAML Frontmatter',
+      lblMyNotes: '我的思考 / 核心观点 / 问题（每行一条）',
+      btnClean: '一键清理 PDF 断行',
+      btnClear: '清空',
+      outputHeading: '2. 可直接保存的 Markdown (.md)',
+      tabRaw: '源码',
+      tabPreview: '预览',
+      statWordsLbl: '词/字',
+      statCharsLbl: '字符',
+      statReadLbl: '阅读',
+      statLinesLbl: '行',
+      btnCopy: '复制 Markdown',
+      btnDownload: '下载 .md 文件',
+      ctaTitle: '不想反复复制粘贴？在原文件里直接划重点回跳页码',
+      ctaBody: 'Leafspan 书叶笔记专为 Mac、iPad 与 iPhone 打造：PDF 批注自动生成可点击页码双链，内置 Typora 级所见即所得 Markdown、Apple Pencil 手写与思维导图，零账号纯本地开放文件。',
+      ctaStore: '前往 App Store 下载 Leafspan ↗',
+      ctaExplore: '了解 Leafspan',
+      faqHeading: '常见问题',
+      faq1Q: '粘贴的 PDF 文本会上传到服务器吗？',
+      faq1A: '不会。所有断行修复、YAML 生成、预览与 .md 导出均在浏览器本地完成，无需登录，也不收集任何笔记内容。',
+      faq2Q: 'PDF 断行修复是如何处理的？',
+      faq2A: '保留真正分段用的空行，同时把 PDF 栏宽导致的句中硬换行与英文连字符断词重新拼接，并清理多余空格。',
+      faq3Q: '导出的 .md 文件可以直接放进 Leafspan 或 Obsidian 吗？',
+      faq3A: '可以。导出的 UTF-8 纯文本 .md 文件使用标准 YAML Frontmatter 和 Callout 引用语法，Leafspan、Obsidian、Bear 均可直接打开。',
+      footTools: '全部免费工具',
+      footBear: '纯 Markdown 替代 Bear 指南',
+      copied: '已复制 Markdown 到剪贴板。',
+      downloaded: '已在本地生成并下载 .md 文件。',
+      cleaned: '已完成 PDF 断行与连字符修复。'
+    }
+  };
+
+  var currentLang = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+
+  var els = {
+    title: document.getElementById('noteTitle'),
+    tpl: document.getElementById('templateType'),
+    source: document.getElementById('sourceDoc'),
+    author: document.getElementById('author'),
+    page: document.getElementById('pageNum'),
+    tags: document.getElementById('tags'),
+    quoteStyle: document.getElementById('quoteStyle'),
+    rawPdf: document.getElementById('rawPdf'),
+    optFixBreaks: document.getElementById('optFixBreaks'),
+    optFixHyphens: document.getElementById('optFixHyphens'),
+    optYaml: document.getElementById('optYaml'),
+    myNotes: document.getElementById('myNotes'),
+    outputMd: document.getElementById('outputMd'),
+    previewBox: document.getElementById('previewBox'),
+    tabRaw: document.getElementById('tabRaw'),
+    tabPreview: document.getElementById('tabPreview'),
+    statWords: document.getElementById('statWords'),
+    statChars: document.getElementById('statChars'),
+    statRead: document.getElementById('statRead'),
+    statLines: document.getElementById('statLines'),
+    leftStatus: document.getElementById('leftStatus'),
+    rightStatus: document.getElementById('rightStatus'),
+    ctaExplore: document.getElementById('ctaExplore')
+  };
+
+  function cleanPdfText(text, fixBreaks, fixHyphens) {
+    var s = (text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    if (!s) return '';
+    if (fixHyphens) {
+      s = s.replace(/([A-Za-z])-\n([a-z])/g, '$1$2');
+    }
+    if (fixBreaks) {
+      var paras = s.split(/\n{2,}/).map(function (p) {
+        return p.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join(' ')
+          .replace(/([\u4e00-\u9fff])\s+([\u4e00-\u9fff])/g, '$1$2')
+          .replace(/\s{2,}/g, ' ');
+      });
+      s = paras.join('\n\n');
+    }
+    return s;
+  }
+
+  function escapeYaml(str) {
+    return '"' + String(str || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  }
+
+  function buildMarkdown() {
+    var isZh = currentLang === 'zh';
+    var title = els.title.value.trim() || (isZh ? '未命名读书笔记' : 'Untitled Reading Note');
+    var source = els.source.value.trim();
+    var author = els.author.value.trim();
+    var page = els.page.value.trim();
+    var tags = els.tags.value.split(/[,，]/).map(function (t) { return t.trim().replace(/^#/, ''); }).filter(Boolean);
+    var cleaned = cleanPdfText(els.rawPdf.value, els.optFixBreaks.checked, els.optFixHyphens.checked);
+    var notesLines = els.myNotes.value.split('\n').map(function (l) { return l.trim().replace(/^[-*]\s*/, ''); }).filter(Boolean);
+    var today = new Date().toISOString().slice(0, 10);
+    var parts = [];
+
+    if (els.optYaml.checked) {
+      parts.push('---');
+      parts.push('title: ' + escapeYaml(title));
+      if (source) parts.push('source: ' + escapeYaml(source));
+      if (author) parts.push('author: ' + escapeYaml(author));
+      if (page) parts.push('page: ' + escapeYaml(page));
+      parts.push('created: ' + today);
+      if (tags.length) {
+        parts.push('tags:');
+        tags.forEach(function (t) { parts.push('  - ' + t); });
+      }
+      parts.push('---');
+      parts.push('');
+    }
+
+    parts.push('# ' + title);
+    if (source || author || page) {
+      var meta = [];
+      if (source) meta.push((isZh ? '**来源**：' : '**Source:** ') + source);
+      if (author) meta.push((isZh ? '**作者**：' : '**Author:** ') + author);
+      if (page) meta.push((isZh ? '**页码**：p.' : '**Page:** p.') + page);
+      parts.push('');
+      parts.push(meta.join(' · '));
+    }
+
+    if (cleaned) {
+      parts.push('');
+      parts.push(isZh ? '## 原文摘录' : '## Source Excerpt');
+      parts.push('');
+      var header = page ? (source ? source + ', p.' + page : 'p.' + page) : (source || (isZh ? 'PDF 引文' : 'PDF Quote'));
+      if (els.quoteStyle.value === 'callout') {
+        parts.push('> [!quote] ' + header);
+        cleaned.split('\n').forEach(function (line) {
+          parts.push(line ? '> ' + line : '>');
+        });
+      } else {
+        cleaned.split('\n').forEach(function (line) {
+          parts.push(line ? '> ' + line : '>');
+        });
+        parts.push('> — ' + header);
+      }
+    }
+
+    var tpl = els.tpl.value;
+    parts.push('');
+    if (tpl === 'cornell') {
+      parts.push(isZh ? '## 核心问题与线索' : '## Key Cues & Questions');
+      parts.push('');
+      if (notesLines.length) {
+        notesLines.forEach(function (l) { parts.push('- [ ] ' + l); });
+      } else {
+        parts.push(isZh ? '- [ ] 这段论述试图解决的核心问题是什么？' : '- [ ] What core problem does this claim solve?');
+      }
+      parts.push('');
+      parts.push(isZh ? '## 一句话复述总结' : '## One-Sentence Summary');
+      parts.push('');
+      parts.push(isZh ? '> 用自己的话压缩本页结论。' : '> Summarize this page in your own words.');
+    } else if (tpl === 'zettel') {
+      parts.push(isZh ? '## 核心主张（用自己的话）' : '## Core Claim (In Your Own Words)');
+      parts.push('');
+      if (notesLines.length) {
+        notesLines.forEach(function (l) { parts.push('- ' + l); });
+      } else {
+        parts.push(isZh ? '- ' : '- ');
+      }
+      parts.push('');
+      parts.push(isZh ? '## 相关概念双链' : '## Connected Concepts');
+      parts.push('');
+      parts.push('- [[Related Concept]]');
+    } else {
+      parts.push(isZh ? '## 核心笔记与思考' : '## Key Takeaways');
+      parts.push('');
+      if (notesLines.length) {
+        notesLines.forEach(function (l) { parts.push('- ' + l); });
+      } else {
+        parts.push(isZh ? '- ' : '- ');
+      }
+      parts.push('');
+      parts.push(isZh ? '## 待验证问题' : '## Follow-up Questions');
+      parts.push('');
+      parts.push(isZh ? '- ' : '- ');
+    }
+
+    var md = parts.join('\n').trim() + '\n';
+    els.outputMd.value = md;
+    updateStats(md);
+    renderPreview(md);
+  }
+
+  function updateStats(md) {
+    var cjk = (md.match(/[\u4e00-\u9fff]/g) || []).length;
+    var latin = (md.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length;
+    var words = cjk + latin;
+    var mins = Math.max(1, Math.ceil(words / 220));
+    els.statWords.textContent = String(words);
+    els.statChars.textContent = String(md.length);
+    els.statRead.textContent = mins + ' min';
+    els.statLines.textContent = String(md.split('\n').length);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderPreview(md) {
+    var html = [];
+    var lines = md.split('\n');
+    var inYaml = false;
+    var yamlBuf = [];
+    var quoteBuf = [];
+
+    function flushQuote() {
+      if (!quoteBuf.length) return;
+      html.push('<blockquote>' + quoteBuf.join('<br>') + '</blockquote>');
+      quoteBuf = [];
+    }
+
+    lines.forEach(function (line, idx) {
+      if (idx === 0 && line === '---') { inYaml = true; yamlBuf.push(line); return; }
+      if (inYaml) {
+        yamlBuf.push(line);
+        if (line === '---') {
+          inYaml = false;
+          html.push('<pre>' + escapeHtml(yamlBuf.join('\n')) + '</pre>');
+          yamlBuf = [];
+        }
+        return;
+      }
+      if (line.indexOf('> ') === 0 || line === '>') {
+        var q = line.replace(/^>\s?/, '');
+        q = escapeHtml(q).replace(/^\[!quote\]\s*/, '<strong>Quote: </strong>');
+        quoteBuf.push(q);
+        return;
+      }
+      flushQuote();
+      if (line.indexOf('# ') === 0) html.push('<h1>' + escapeHtml(line.slice(2)) + '</h1>');
+      else if (line.indexOf('## ') === 0) html.push('<h2>' + escapeHtml(line.slice(3)) + '</h2>');
+      else if (line.indexOf('- ') === 0) html.push('<p>• ' + escapeHtml(line.slice(2)) + '</p>');
+      else if (line.trim()) {
+        var p = escapeHtml(line).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html.push('<p>' + p + '</p>');
+      }
+    });
+    flushQuote();
+    els.previewBox.innerHTML = html.join('');
+  }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[lang] && dict[lang][k]) el.textContent = dict[lang][k];
+    });
+    els.ctaExplore.setAttribute('href', lang === 'zh' ? '/leafspan/' : '/en/leafspan/');
+    buildMarkdown();
+  }
+
+  function loadSample() {
+    if (currentLang === 'zh') {
+      els.title.value = '主动回忆与间隔重复对长期记忆的影响';
+      els.source.value = '认知天性 (Make It Stick)';
+      els.author.value = 'Peter C. Brown';
+      els.page.value = '42';
+      els.tags.value = '读书笔记, 记忆科学, PDF批注';
+      els.rawPdf.value = '反复重读课本只会制造“流\n畅度错觉”，让你误以为自己\n已经掌握了材料。\n\n真正的长期记忆来自检索练\n习与间隔回忆：在大脑即将\n遗忘时主动提取信息。';
+      els.myNotes.value = '合上书用自己的话复述比划荧光笔更有效\n把 PDF 页码和复述问题直接关联，复习时可秒回原文';
+    } else {
+      els.title.value = 'Active Retrieval Beats Passive Rereading';
+      els.source.value = 'Make It Stick';
+      els.author.value = 'Peter C. Brown et al.';
+      els.page.value = '42';
+      els.tags.value = 'learning, pdf-notes, active-recall';
+      els.rawPdf.value = 'Rereading text and massed prac-\ntice of a skill or new knowl-\nedge are by far the preferred\nstudy strategies of learners of all stripes.\n\nYet retrieval practice—recalling\nfacts or concepts from memory—is\na far more effective learning strategy.';
+      els.myNotes.value = 'Fluency from rereading creates an illusion of mastery\nPair every PDF quote with a page anchor and one recall question';
+    }
+    buildMarkdown();
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
+  });
+
+  ['title', 'tpl', 'source', 'author', 'page', 'tags', 'quoteStyle', 'rawPdf', 'optFixBreaks', 'optFixHyphens', 'optYaml', 'myNotes'].forEach(function (k) {
+    els[k].addEventListener('input', buildMarkdown);
+    els[k].addEventListener('change', buildMarkdown);
+  });
+
+  document.getElementById('btnSample').addEventListener('click', loadSample);
+  document.getElementById('btnCleanNow').addEventListener('click', function () {
+    els.rawPdf.value = cleanPdfText(els.rawPdf.value, els.optFixBreaks.checked, els.optFixHyphens.checked);
+    buildMarkdown();
+    els.leftStatus.textContent = dict[currentLang].cleaned;
+    setTimeout(function () { els.leftStatus.textContent = ''; }, 2400);
+  });
+  document.getElementById('btnClear').addEventListener('click', function () {
+    els.title.value = '';
+    els.source.value = '';
+    els.author.value = '';
+    els.page.value = '';
+    els.tags.value = '';
+    els.rawPdf.value = '';
+    els.myNotes.value = '';
+    buildMarkdown();
+  });
+
+  els.tabRaw.addEventListener('click', function () {
+    els.tabRaw.classList.add('active');
+    els.tabPreview.classList.remove('active');
+    els.outputMd.classList.remove('hidden');
+    els.previewBox.classList.add('hidden');
+  });
+  els.tabPreview.addEventListener('click', function () {
+    els.tabPreview.classList.add('active');
+    els.tabRaw.classList.remove('active');
+    els.previewBox.classList.remove('hidden');
+    els.outputMd.classList.add('hidden');
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(els.outputMd.value).then(function () {
+        els.rightStatus.textContent = dict[currentLang].copied;
+        setTimeout(function () { els.rightStatus.textContent = ''; }, 2400);
+      });
+    }
+  });
+
+  document.getElementById('btnDownload').addEventListener('click', function () {
+    var slug = (els.title.value.trim() || 'study-note')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'study-note';
+    var blob = new Blob([els.outputMd.value], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = slug + '.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    els.rightStatus.textContent = dict[currentLang].downloaded;
+    setTimeout(function () { els.rightStatus.textContent = ''; }, 2400);
+  });
+
+  applyLang(currentLang);
+  loadSample();
+})();
+</script>
+</body>
+</html>
