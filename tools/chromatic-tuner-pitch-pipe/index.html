@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F8FA">
+<title>Free Online Chromatic Tuner &amp; A4 Reference Pitch Pipe (440 / 442 Hz) — TempoVela · Moretea Lab</title>
+<meta name="description" content="Free ad-free online chromatic microphone tuner and reference pitch pipe drone with A4 calibration (415, 432, 440, 442 Hz) plus Guitar, Violin, Erhu, Guqin, and Xiao presets. 100% browser-local, zero login.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/chromatic-tuner-pitch-pipe/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempoVela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Online Chromatic Tuner &amp; A4 Pitch Pipe — No Ads, 100% Local">
+<meta property="og:description" content="Browser-local chromatic mic tuner with cents needle and Web Audio drone generator (415/432/440/442 Hz) for Guitar, Violin, Erhu, Guqin, and Xiao.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/chromatic-tuner-pitch-pipe/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moretea-lab.tech/assets/og-tempovela-en.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Online Chromatic Tuner & A4 Reference Pitch Pipe", "applicationCategory": "MusicApplication", "operatingSystem": "Web", "inLanguage": ["en", "zh-CN"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://moretea-lab.tech/tools/chromatic-tuner-pitch-pipe/", "description": "Free ad-free browser-local chromatic microphone tuner and Web Audio reference pitch pipe with A4 calibration (415/432/440/442 Hz) and Guitar, Violin, Erhu, Guqin, and Xiao/Dizi presets. Zero ads, zero login.", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://moretea-lab.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Online Chromatic Tuner & Pitch Pipe", "item": "https://moretea-lab.tech/tools/chromatic-tuner-pitch-pipe/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this online chromatic tuner upload my microphone audio?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pitch detection runs 100% locally in your browser using the Web Audio API AnalyserNode and time-domain autocorrelation. No audio leaves your device."}}, {"@type": "Question", "name": "When should I calibrate A4 to 442 Hz or 415 Hz instead of 440 Hz?", "acceptedAnswer": {"@type": "Answer", "text": "440 Hz (ISO 16) is standard for pop, guitar, and most recordings. Many European and Asian symphony orchestras tune to 442 Hz for a slightly brighter projection, while 415 Hz is the standard Baroque pitch reference."}}, {"@type": "Question", "name": "Can I use this pitch pipe for Chinese folk instruments like Erhu, Guqin, or Xiao?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the built-in presets for Erhu (D4-A4), Guqin standard Zhengdiao (C2-D2-F2-G2-A2-C3-D3), and Xiao/Dizi G-key and D-key reference notes, or switch to the 12-tone chromatic drone."}}, {"@type": "Question", "name": "When should I switch to the TempoVela iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "Use this page for quick desktop tuning. Use TempoVela on iPhone or iPad when you need offline background audio, combined metronome and studio tuner, or BPM-synced PDF and MusicXML sheet music auto-scroll."}}]}</script>
+<style>
+:root{
+  --bg:#F7F8FA;--surface:#FFFFFF;--ink:#14181F;--muted:#5B6472;--border:#E5E9F0;
+  --accent:#1F6E4A;--accent-soft:#E8F4EE;--warn:#C27803;--danger:#C81E1E;
+  --radius:16px;--shadow:0 8px 28px rgba(20,24,31,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;flex-wrap:wrap;padding:8px 0}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-link{font-size:14px;font-weight:600;color:var(--muted)}
+.nav-link:hover{color:var(--ink);text-decoration:none}
+.lang-toggle{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}
+.lang-toggle button{border:0;background:transparent;padding:5px 11px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+.hero{padding:30px 0 18px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.025em}
+.lead{margin:0;color:var(--muted);max-width:740px;font-size:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+@media (max-width:780px){.grid-2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+.tuner-readout{text-align:center;padding:18px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--border);margin-bottom:14px}
+.note-big{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;min-height:68px}
+.note-big.in-tune{color:var(--accent)}
+.note-big.off-tune{color:var(--warn)}
+.freq-meta{font-size:14px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.meter-wrap{position:relative;height:34px;margin:16px 8px 6px}
+.meter-track{position:absolute;top:14px;left:0;right:0;height:6px;border-radius:999px;background:linear-gradient(90deg,#E5E9F0 0%,#E5E9F0 44%,#A7F3D0 44%,#A7F3D0 56%,#E5E9F0 56%,#E5E9F0 100%)}
+.meter-center{position:absolute;top:6px;left:50%;width:2px;height:22px;background:var(--accent);transform:translateX(-50%)}
+.meter-needle{position:absolute;top:4px;left:50%;width:12px;height:26px;border-radius:6px;background:var(--ink);transform:translateX(-50%);transition:left .08s linear,background .12s ease}
+.meter-needle.in-tune{background:var(--accent)}
+.meter-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:0 4px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s ease}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.92}
+.btn-danger{background:#FEF2F2;border-color:#FECACA;color:var(--danger)}
+.calib-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.pill{border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.slider-row{display:flex;align-items:center;gap:12px;margin:8px 0 14px;font-size:13.5px;color:var(--muted)}
+.slider-row input{flex:1}
+.preset-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.note-btn{border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .12s ease}
+.note-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.note-btn.playing{background:var(--accent);border-color:var(--accent);color:#fff}
+.note-btn strong{display:block;font-size:15px}
+.note-btn span{display:block;font-size:11px;opacity:.78;font-variant-numeric:tabular-nums}
+.wave-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.status-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:20px 0;box-shadow:var(--shadow)}
+.section h2{margin:0 0 12px;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--bg);font-weight:700}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#ECFDF5 0%,#F7F8FA 100%);border:1px solid #C6E6D5;border-radius:var(--radius);padding:22px;margin:22px 0}
+.cta-box h3{margin:0 0 6px;font-size:19px}
+.cta-box p{margin:0;color:var(--muted);font-size:14.5px;max-width:560px}
+.faq-item{border-top:1px solid var(--border);padding:12px 0}
+.faq-item:first-of-type{border-top:0;padding-top:4px}
+.faq-item h3{margin:0 0 4px;font-size:15.5px}
+.faq-item p{margin:0;color:var(--muted);font-size:14px}
+.footer{border-top:1px solid var(--border);padding:22px 0 34px;margin-top:26px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/">moretea<span>.</span>lab</a>
+    <div class="top-actions">
+      <a class="nav-link" href="/tools/ad-free-metronome/" data-i18n="navMetro">Online Metronome</a>
+      <a class="nav-link" href="/en/tempovela/" data-i18n="navApp">TempoVela iOS</a>
+      <a class="nav-link" href="/tools/" data-i18n="navTools">All Tools</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="active">EN</button>
+        <button type="button" id="langZh">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge" data-i18n="badge">100% Browser-Local · Zero Ads · No Microphone Upload</span>
+    <h1 data-i18n="h1">Free Online Chromatic Tuner &amp; A4 Reference Pitch Pipe</h1>
+    <p class="lead" data-i18n="lead">Tune any Western or folk instrument with real-time browser microphone pitch detection and a clean Web Audio reference drone. Switch between 415 Hz, 432 Hz, 440 Hz, and 442 Hz calibration with zero ads or signups.</p>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2 data-i18n="micTitle">1. Live Chromatic Microphone Tuner</h2>
+      <div class="tuner-readout" aria-live="polite">
+        <div id="noteDisplay" class="note-big">--</div>
+        <div id="freqDisplay" class="freq-meta">0.0 Hz · 0 cents (A4 = 440 Hz)</div>
+        <div class="meter-wrap">
+          <div class="meter-track"></div>
+          <div class="meter-center"></div>
+          <div id="needle" class="meter-needle"></div>
+        </div>
+        <div class="meter-scale"><span>-50¢ Flat</span><span>In Tune (±5¢)</span><span>+50¢ Sharp</span></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="micToggle" class="btn btn-primary" data-i18n="micStart">Enable Mic Tuner</button>
+        <span id="micStatus" class="status-note" style="margin:0" data-i18n="micIdle">Microphone off — audio stays 100% on-device.</span>
+      </div>
+      <div style="margin-top:16px">
+        <strong style="font-size:13.5px" data-i18n="calibLabel">A4 Reference Calibration:</strong>
+        <div class="calib-row" id="calibPresets">
+          <button type="button" class="pill" data-a4="415">415 Hz</button>
+          <button type="button" class="pill" data-a4="432">432 Hz</button>
+          <button type="button" class="pill active" data-a4="440">440 Hz</button>
+          <button type="button" class="pill" data-a4="442">442 Hz</button>
+          <button type="button" class="pill" data-a4="444">444 Hz</button>
+        </div>
+        <div class="slider-row">
+          <span>410 Hz</span>
+          <input type="range" id="a4Slider" min="410" max="450" step="1" value="440" aria-label="A4 frequency Hz">
+          <strong id="a4Val">440 Hz</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 data-i18n="pipeTitle">2. Reference Pitch Pipe &amp; Drone</h2>
+      <div class="preset-tabs" id="presetTabs">
+        <button type="button" class="pill active" data-preset="chromatic" data-i18n="pChromatic">Chromatic</button>
+        <button type="button" class="pill" data-preset="guitar" data-i18n="pGuitar">Guitar</button>
+        <button type="button" class="pill" data-preset="violin" data-i18n="pViolin">Violin</button>
+        <button type="button" class="pill" data-preset="erhu" data-i18n="pErhu">Erhu 二胡</button>
+        <button type="button" class="pill" data-preset="guqin" data-i18n="pGuqin">Guqin 古琴</button>
+        <button type="button" class="pill" data-preset="xiao" data-i18n="pXiao">Xiao / Dizi 箫笛</button>
+      </div>
+      <div class="note-grid" id="noteGrid"></div>
+      <div class="wave-row">
+        <div class="btn-row">
+          <button type="button" class="pill active" data-wave="sine" data-i18n="wSine">Pure Sine</button>
+          <button type="button" class="pill" data-wave="triangle" data-i18n="wTri">Warm Triangle</button>
+        </div>
+        <button type="button" id="stopToneBtn" class="btn btn-danger" data-i18n="stopTone">Stop Drone</button>
+      </div>
+      <p class="status-note" id="droneStatus" data-i18n="droneIdle">Tap any note to play a steady Web Audio reference tone. Tap again to stop.</p>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h3 data-i18n="ctaTitle">Practice Offline with TempoVela on iPhone &amp; iPad</h3>
+      <p data-i18n="ctaDesc">Get studio chromatic &amp; folk tuning (Xiao, Guqin, Erhu, Guitar), an ad-free metronome with silent-bar drills, and BPM-synced PDF/MusicXML score auto-scroll in one calm offline iOS app.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener" data-i18n="ctaDownload">Download TempoVela (Free)</a>
+      <a class="btn" href="/tools/ad-free-metronome/" data-i18n="ctaMetro">Open Online Metronome</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="refTitle">A4 Pitch Calibration Reference (415 Hz – 444 Hz)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="thStd">Standard</th>
+          <th data-i18n="thFreq">A4 Frequency</th>
+          <th data-i18n="thUse">Common Ensembles &amp; Use Cases</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ISO 16 Concert Pitch</strong></td><td>440 Hz</td><td data-i18n="u440">Modern guitar, pop, jazz, recording studios, and North American ensembles</td></tr>
+        <tr><td><strong>Orchestral Bright Pitch</strong></td><td>442 Hz</td><td data-i18n="u442">Many European, Japanese, and Chinese symphony orchestras &amp; concert winds</td></tr>
+        <tr><td><strong>Baroque Pitch</strong></td><td>415 Hz</td><td data-i18n="u415">Historically informed Baroque strings, harpsichord, and traverso flute (~1 semitone below 440 Hz)</td></tr>
+        <tr><td><strong>Alternate Solo Reference</strong></td><td>432 Hz</td><td data-i18n="u432">Acoustic solo practice and vocal/meditative drone accompaniment</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3 data-i18n="fq1">Does this online chromatic tuner record or upload my audio?</h3>
+      <p data-i18n="fa1">Never. All microphone pitch detection happens inside your browser tab via the Web Audio API AnalyserNode. No audio stream is stored or sent to any server.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="fq2">How accurate is browser autocorrelation pitch detection?</h3>
+      <p data-i18n="fa2">With parabolic interpolation on a 2048-sample buffer, the tuner resolves steady sustained tones within roughly ±1–2 cents in a quiet room—more than accurate enough for daily guitar, violin, wind, and folk practice.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="fq3">Can I tune a Xiao, Dizi, Erhu, or Guqin here?</h3>
+      <p data-i18n="fa3">Yes. Select the Erhu, Guqin, or Xiao/Dizi tab in the Pitch Pipe panel to hear exact reference notes adjusted to your chosen A4 calibration (440 Hz or 442 Hz), and use the mic tuner to check intonation in real time.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div>© 2027 Moretea Lab · <a href="/en/tempovela/">TempoVela</a> · <a href="/tools/ad-free-metronome/">Online Metronome</a></div>
+  <div><a href="/guides/forscore-alternative-pdf-metronome-auto-scroll/">forScore Alternative Guide</a> · <a href="/guides/ad-free-metronome-tuner-comparison/">Metronome &amp; Tuner Comparison</a></div>
+</footer>
+
+<script>
+(function(){
+  const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const PRESETS = {
+    chromatic: [60,61,62,63,64,65,66,67,68,69,70,71].map(m => ({midi:m, label:NOTES[m%12]+(Math.floor(m/12)-1)})),
+    guitar: [
+      {midi:40,label:"E2 (6)"},{midi:45,label:"A2 (5)"},{midi:50,label:"D3 (4)"},
+      {midi:55,label:"G3 (3)"},{midi:59,label:"B3 (2)"},{midi:64,label:"E4 (1)"}
+    ],
+    violin: [
+      {midi:55,label:"G3 (IV)"},{midi:62,label:"D4 (III)"},{midi:69,label:"A4 (II)"},{midi:76,label:"E5 (I)"}
+    ],
+    erhu: [
+      {midi:62,label:"D4 内弦"},{midi:69,label:"A4 外弦"},{midi:67,label:"G4 (G调)"},{midi:74,label:"D5"}
+    ],
+    guqin: [
+      {midi:36,label:"C2 一弦"},{midi:38,label:"D2 二弦"},{midi:41,label:"F2 三弦"},
+      {midi:43,label:"G2 四弦"},{midi:45,label:"A2 五弦"},{midi:48,label:"C3 六弦"},{midi:50,label:"D3 七弦"}
+    ],
+    xiao: [
+      {midi:62,label:"D4 (G调筒音)"},{midi:67,label:"G4 (G调主音)"},{midi:69,label:"A4 (D调筒音)"},
+      {midi:71,label:"B4"},{midi:74,label:"D5 (D调主音)"},{midi:76,label:"E5"}
+    ]
+  };
+
+  const I18N = {
+    en: {
+      navMetro:"Online Metronome",navApp:"TempoVela iOS",navTools:"All Tools",
+      badge:"100% Browser-Local · Zero Ads · No Microphone Upload",
+      h1:"Free Online Chromatic Tuner & A4 Reference Pitch Pipe",
+      lead:"Tune any Western or folk instrument with real-time browser microphone pitch detection and a clean Web Audio reference drone. Switch between 415 Hz, 432 Hz, 440 Hz, and 442 Hz calibration with zero ads or signups.",
+      micTitle:"1. Live Chromatic Microphone Tuner",
+      micStart:"Enable Mic Tuner",micStop:"Stop Mic Tuner",
+      micIdle:"Microphone off — audio stays 100% on-device.",
+      micListening:"Listening locally — play a steady note.",
+      micDenied:"Microphone permission denied. Use the Reference Pitch Pipe on the right.",
+      calibLabel:"A4 Reference Calibration:",
+      pipeTitle:"2. Reference Pitch Pipe & Drone",
+      pChromatic:"Chromatic",pGuitar:"Guitar",pViolin:"Violin",pErhu:"Erhu 二胡",pGuqin:"Guqin 古琴",pXiao:"Xiao / Dizi 箫笛",
+      wSine:"Pure Sine",wTri:"Warm Triangle",stopTone:"Stop Drone",
+      droneIdle:"Tap any note to play a steady Web Audio reference tone. Tap again to stop.",
+      ctaTitle:"Practice Offline with TempoVela on iPhone & iPad",
+      ctaDesc:"Get studio chromatic & folk tuning (Xiao, Guqin, Erhu, Guitar), an ad-free metronome with silent-bar drills, and BPM-synced PDF/MusicXML score auto-scroll in one calm offline iOS app.",
+      ctaDownload:"Download TempoVela (Free)",ctaMetro:"Open Online Metronome",
+      refTitle:"A4 Pitch Calibration Reference (415 Hz – 444 Hz)",
+      thStd:"Standard",thFreq:"A4 Frequency",thUse:"Common Ensembles & Use Cases",
+      u440:"Modern guitar, pop, jazz, recording studios, and North American ensembles",
+      u442:"Many European, Japanese, and Chinese symphony orchestras & concert winds",
+      u415:"Historically informed Baroque strings, harpsichord, and traverso flute (~1 semitone below 440 Hz)",
+      u432:"Acoustic solo practice and vocal/meditative drone accompaniment",
+      faqTitle:"Frequently Asked Questions",
+      fq1:"Does this online chromatic tuner record or upload my audio?",
+      fa1:"Never. All microphone pitch detection happens inside your browser tab via the Web Audio API AnalyserNode. No audio stream is stored or sent to any server.",
+      fq2:"How accurate is browser autocorrelation pitch detection?",
+      fa2:"With parabolic interpolation on a 2048-sample buffer, the tuner resolves steady sustained tones within roughly ±1–2 cents in a quiet room—more than accurate enough for daily guitar, violin, wind, and folk practice.",
+      fq3:"Can I tune a Xiao, Dizi, Erhu, or Guqin here?",
+      fa3:"Yes. Select the Erhu, Guqin, or Xiao/Dizi tab in the Pitch Pipe panel to hear exact reference notes adjusted to your chosen A4 calibration (440 Hz or 442 Hz), and use the mic tuner to check intonation in real time."
+    },
+    zh: {
+      navMetro:"在线节拍器",navApp:"TempoVela iOS",navTools:"全部工具",
+      badge:"100% 浏览器本地运行 · 无广告 · 音频不上传",
+      h1:"免费在线十二平均律调音器与 A4 标准定音笛",
+      lead:"支持实时麦克风音高检测与 Web Audio 标准定音长音（Drone），自由切换 415 / 432 / 440 / 442 Hz 基准频率，内置吉他、小提琴、二胡、古琴与洞箫/竹笛定音预设，免登录零广告。",
+      micTitle:"1. 实时麦克风调音器",
+      micStart:"开启麦克风调音",micStop:"停止麦克风",
+      micIdle:"麦克风未开启——所有音频仅在本地浏览器处理。",
+      micListening:"正在本地监听——请奏出平稳长音。",
+      micDenied:"未获得麦克风权限，可直接使用右侧标准定音笛听音校准。",
+      calibLabel:"A4 基准音高校准：",
+      pipeTitle:"2. 标准定音笛与持续长音（Drone）",
+      pChromatic:"十二平均律",pGuitar:"吉他",pViolin:"小提琴",pErhu:"二胡",pGuqin:"古琴正调",pXiao:"洞箫 / 竹笛",
+      wSine:"纯净正弦波",wTri:"温暖三角波",stopTone:"停止定音",
+      droneIdle:"点击任意音符播放平稳参考音，再次点击即可停止。",
+      ctaTitle:"在 iPhone / iPad 上使用 TempoVela 离线练琴",
+      ctaDesc:"集无广告节拍器、静音小节律动训练、西洋与民乐调音器（箫/古琴/二胡/吉他）以及 PDF/MusicXML 乐谱 BPM 同步自动翻谱于一体。",
+      ctaDownload:"免费下载 TempoVela",ctaMetro:"打开在线节拍器",
+      refTitle:"A4 标准音高校准参考（415 Hz – 444 Hz）",
+      thStd:"标准名称",thFreq:"A4 频率",thUse:"常见适用场景",
+      u440:"现代吉他、流行、爵士、录音棚及绝大多数乐器通用标准",
+      u442:"欧洲、日本及国内交响乐团、民族管弦乐团与管乐常用亮度定音",
+      u415:"巴洛克古乐器、羽管键琴与巴洛克长笛（约比 440 Hz 低半音）",
+      u432:"原声独奏、人声练耳与冥想长音伴奏参考",
+      faqTitle:"常见问题",
+      fq1:"在线调音器会录音或上传我的声音吗？",
+      fa1:"完全不会。音高识别 100% 通过浏览器 Web Audio API 在本机实时计算，不存储、不上传任何音频流。",
+      fq2:"浏览器麦克风调音的精度够用吗？",
+      fa2:"在安静环境下，结合 2048 采样缓冲与抛物线插值算法，对平稳长音的识别误差约在 ±1–2 音分以内，足够满足吉他、弦乐、管乐与民乐日常校音。",
+      fq3:"支持洞箫、竹笛、二胡和古琴调音吗？",
+      fa3:"支持。可在右侧直接切换二胡、古琴正调或洞箫/竹笛预设，配合 440 Hz / 442 Hz 基准音校准筒音与空弦。"
+    }
+  };
+
+  let lang = "en";
+  let a4 = 440;
+  let currentPreset = "chromatic";
+  let waveType = "sine";
+  let audioCtx = null;
+  let osc = null;
+  let gainNode = null;
+  let playingMidi = null;
+  let micStream = null;
+  let analyser = null;
+  let rafId = null;
+
+  const noteDisplay = document.getElementById("noteDisplay");
+  const freqDisplay = document.getElementById("freqDisplay");
+  const needle = document.getElementById("needle");
+  const micToggle = document.getElementById("micToggle");
+  const micStatus = document.getElementById("micStatus");
+  const a4Slider = document.getElementById("a4Slider");
+  const a4Val = document.getElementById("a4Val");
+  const noteGrid = document.getElementById("noteGrid");
+  const droneStatus = document.getElementById("droneStatus");
+
+  function midiToFreq(m){ return a4 * Math.pow(2, (m - 69) / 12); }
+
+  function ensureAudio(){
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function stopDrone(){
+    if (osc && gainNode && audioCtx){
+      try {
+        const now = audioCtx.currentTime;
+        gainNode.gain.cancelScheduledValues(now);
+        gainNode.gain.setTargetAtTime(0.0001, now, 0.03);
+        const oldOsc = osc;
+        setTimeout(() => { try { oldOsc.stop(); oldOsc.disconnect(); } catch(e){} }, 120);
+      } catch(e){}
+    }
+    osc = null;
+    gainNode = null;
+    playingMidi = null;
+    droneStatus.textContent = I18N[lang].droneIdle;
+    renderNotes();
+  }
+
+  function playMidi(midi, label){
+    if (playingMidi === midi){ stopDrone(); return; }
+    stopDrone();
+    ensureAudio();
+    const freq = midiToFreq(midi);
+    osc = audioCtx.createOscillator();
+    gainNode = audioCtx.createGain();
+    osc.type = waveType;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.05);
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    osc.start();
+    playingMidi = midi;
+    droneStatus.textContent = (lang === "zh" ? "正在播放：" : "Playing: ") + label + " (" + freq.toFixed(1) + " Hz, A4=" + a4 + " Hz)";
+    renderNotes();
+  }
+
+  function renderNotes(){
+    const list = PRESETS[currentPreset] || PRESETS.chromatic;
+    noteGrid.innerHTML = "";
+    list.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "note-btn" + (playingMidi === item.midi ? " playing" : "");
+      const hz = midiToFreq(item.midi).toFixed(1);
+      btn.innerHTML = "<strong>" + item.label + "</strong><span>" + hz + " Hz</span>";
+      btn.addEventListener("click", () => playMidi(item.midi, item.label));
+      noteGrid.appendChild(btn);
+    });
+  }
+
+  function setA4(val){
+    a4 = Math.max(410, Math.min(450, Number(val) || 440));
+    a4Slider.value = String(a4);
+    a4Val.textContent = a4 + " Hz";
+    document.querySelectorAll("#calibPresets .pill").forEach(p => {
+      p.classList.toggle("active", Number(p.dataset.a4) === a4);
+    });
+    if (osc && playingMidi !== null && audioCtx){
+      const freq = midiToFreq(playingMidi);
+      osc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.02);
+    }
+    renderNotes();
+  }
+
+  function autoCorrelate(buf, sampleRate){
+    let size = buf.length;
+    let rms = 0;
+    for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / size);
+    if (rms < 0.012) return -1;
+
+    let r1 = 0, r2 = size - 1, thres = 0.2;
+    for (let i = 0; i < size / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+    for (let i = 1; i < size / 2; i++) if (Math.abs(buf[size - i]) < thres) { r2 = size - i; break; }
+    const sliced = buf.slice(r1, r2);
+    size = sliced.length;
+    if (size < 32) return -1;
+
+    const c = new Float32Array(size);
+    for (let i = 0; i < size; i++){
+      let sum = 0;
+      for (let j = 0; j < size - i; j++) sum += sliced[j] * sliced[j + i];
+      c[i] = sum;
+    }
+    let d = 0;
+    while (d + 1 < size && c[d] > c[d + 1]) d++;
+    let maxval = -1, maxpos = -1;
+    for (let i = d; i < size; i++){
+      if (c[i] > maxval){ maxval = c[i]; maxpos = i; }
+    }
+    if (maxpos <= 0) return -1;
+    let T0 = maxpos;
+    if (maxpos > 0 && maxpos < size - 1){
+      const x1 = c[maxpos - 1], x2 = c[maxpos], x3 = c[maxpos + 1];
+      const a = (x1 + x3 - 2 * x2) / 2;
+      const b = (x3 - x1) / 2;
+      if (a) T0 = T0 - b / (2 * a);
+    }
+    const freq = sampleRate / T0;
+    if (freq < 55 || freq > 2200) return -1;
+    return freq;
+  }
+
+  function updatePitch(){
+    if (!analyser) return;
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+    const freq = autoCorrelate(buf, audioCtx.sampleRate);
+    if (freq > 0){
+      const exactMidi = 69 + 12 * Math.log2(freq / a4);
+      const nearest = Math.round(exactMidi);
+      const cents = Math.round((exactMidi - nearest) * 100);
+      const noteName = NOTES[((nearest % 12) + 12) % 12] + (Math.floor(nearest / 12) - 1);
+      const inTune = Math.abs(cents) <= 5;
+      noteDisplay.textContent = noteName;
+      noteDisplay.className = "note-big " + (inTune ? "in-tune" : "off-tune");
+      freqDisplay.textContent = freq.toFixed(1) + " Hz · " + (cents > 0 ? "+" : "") + cents + "¢ (A4 = " + a4 + " Hz)";
+      const clamped = Math.max(-50, Math.min(50, cents));
+      needle.style.left = (50 + clamped) + "%";
+      needle.className = "meter-needle" + (inTune ? " in-tune" : "");
+    }
+    rafId = requestAnimationFrame(updatePitch);
+  }
+
+  async function toggleMic(){
+    if (micStream){
+      cancelAnimationFrame(rafId);
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+      analyser = null;
+      micToggle.textContent = I18N[lang].micStart;
+      micToggle.className = "btn btn-primary";
+      micStatus.textContent = I18N[lang].micIdle;
+      noteDisplay.textContent = "--";
+      noteDisplay.className = "note-big";
+      needle.style.left = "50%";
+      needle.className = "meter-needle";
+      return;
+    }
+    try {
+      ensureAudio();
+      micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      const src = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      src.connect(analyser);
+      micToggle.textContent = I18N[lang].micStop;
+      micToggle.className = "btn btn-danger";
+      micStatus.textContent = I18N[lang].micListening;
+      updatePitch();
+    } catch(err){
+      micStatus.textContent = I18N[lang].micDenied;
+    }
+  }
+
+  function applyLang(next){
+    lang = next;
+    document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+    document.getElementById("langEn").classList.toggle("active", next === "en");
+    document.getElementById("langZh").classList.toggle("active", next === "zh");
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    if (micStream){
+      micToggle.textContent = I18N[lang].micStop;
+      micStatus.textContent = I18N[lang].micListening;
+    }
+    if (playingMidi === null) droneStatus.textContent = I18N[lang].droneIdle;
+  }
+
+  document.getElementById("langEn").addEventListener("click", () => applyLang("en"));
+  document.getElementById("langZh").addEventListener("click", () => applyLang("zh"));
+  micToggle.addEventListener("click", toggleMic);
+  document.getElementById("stopToneBtn").addEventListener("click", stopDrone);
+  a4Slider.addEventListener("input", e => setA4(e.target.value));
+  document.querySelectorAll("#calibPresets .pill").forEach(p => p.addEventListener("click", () => setA4(p.dataset.a4)));
+  document.querySelectorAll("#presetTabs .pill").forEach(p => p.addEventListener("click", () => {
+    currentPreset = p.dataset.preset;
+    document.querySelectorAll("#presetTabs .pill").forEach(x => x.classList.toggle("active", x === p));
+    renderNotes();
+  }));
+  document.querySelectorAll("[data-wave]").forEach(p => p.addEventListener("click", () => {
+    waveType = p.dataset.wave;
+    document.querySelectorAll("[data-wave]").forEach(x => x.classList.toggle("active", x === p));
+    if (osc) osc.type = waveType;
+  }));
+
+  renderNotes();
+})();
+</script>
+</body>
+</html>
