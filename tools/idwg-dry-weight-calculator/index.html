@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F8FC">
+<title>Free Dialysis IDWG &amp; Dry Weight Calculator (UF Rate mL/kg/h) — 透析间期体重增长计算器 · Renavela</title>
+<meta name="description" content="Free, no-login hemodialysis interdialytic weight gain (IDWG) and dry weight calculator. Instantly compute fluid gain %, target ultrafiltration (UF) goal, hourly UF rate (mL/kg/h) safety threshold, browser-local log, CSV export, and printable clinic sheet. Bilingual English &amp; Chinese.">
+<meta name="author" content="Moretea Lab">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://moretea-lab.tech/tools/idwg-dry-weight-calculator/">
+<link rel="alternate" hreflang="en" href="https://moretea-lab.tech/tools/idwg-dry-weight-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://moretea-lab.tech/tools/idwg-dry-weight-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/tools/idwg-dry-weight-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renavela · Moretea Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Dialysis IDWG &amp; Dry Weight Calculator (UF Rate mL/kg/h)">
+<meta property="og:description" content="Browser-local hemodialysis interdialytic weight gain (IDWG %), target UF volume, and hourly UF rate (mL/kg/h) safety checker with CSV export and printable clinic summary.">
+<meta property="og:url" content="https://moretea-lab.tech/tools/idwg-dry-weight-calculator/">
+<meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dialysis IDWG & Dry Weight Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["en","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://moretea-lab.tech/tools/idwg-dry-weight-calculator/","description":"Free, no-login, browser-local hemodialysis interdialytic weight gain (IDWG), dry weight delta, target ultrafiltration (UF) goal, and hourly UF rate (mL/kg/h) calculator with CSV export and printable clinic history.","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://moretea-lab.tech/tools/"},{"@type":"ListItem","position":3,"name":"Renavela","item":"https://moretea-lab.tech/en/shenbaobao/"},{"@type":"ListItem","position":4,"name":"IDWG & Dry Weight Calculator","item":"https://moretea-lab.tech/tools/idwg-dry-weight-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a healthy interdialytic weight gain (IDWG) percentage?","acceptedAnswer":{"@type":"Answer","text":"Most dialysis guidelines aim for an IDWG of 3% or less of target dry weight (or roughly ≤ 4% as an upper caution line on a 3-day weekend gap). Keeping fluid gain modest helps reduce cramping, dizziness, blood pressure drops during treatment, and long-term heart strain."}},{"@type":"Question","name":"What is the ultrafiltration (UF) rate threshold in mL/kg/h?","acceptedAnswer":{"@type":"Answer","text":"Observational dialysis studies and KDOQI discussions commonly flag UF rates above 10–13 mL/kg/h as associated with higher intradialytic hypotension and cardiovascular stress. Formula: UF Rate (mL/kg/h) = Target UF (mL) ÷ Dry Weight (kg) ÷ Session Duration (hours)."}},{"@type":"Question","name":"What is the difference between last post-dialysis weight and target dry weight?","acceptedAnswer":{"@type":"Answer","text":"Last post-dialysis weight is what you actually weighed leaving your previous session; target dry weight is the lowest well-tolerated weight without swelling or low blood pressure set by your nephrology team. IDWG compares current pre-weight to last post-weight, while target UF goal compares current pre-weight to your dry weight."}}]}</script>
+<style>
+:root{
+  --bg:#F6F8FC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;
+  --accent:#0F766E;--accent-soft:#CCFBF1;--ok:#047857;--ok-bg:#ECFDF5;--warn:#B45309;--warn-bg:#FFFBEB;--bad:#B91C1C;--bad-bg:#FEF2F2;
+  --radius:16px;--shadow:0 6px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.brand-dot{width:10px;height:10px;border-radius:99px;background:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 11px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:28px 0 56px}
+.hero{margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+h1{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:740px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mode-tabs{display:inline-flex;background:#F1F5F9;border-radius:10px;padding:3px}
+.mode-tab{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.mode-tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:#94A3B8}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.92;border-color:var(--accent)}
+.btn-sm{padding:6px 11px;font-size:12.5px}
+.meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.field input,.field select{width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:10px;font-size:15px;color:var(--ink);background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.hint{font-size:12px;color:#64748B;margin-top:4px}
+.error-banner{display:none;background:var(--bad-bg);color:var(--bad);border:1px solid #FECACA;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#F8FAFC}
+.kpi.status-ok{background:var(--ok-bg);border-color:#A7F3D0}
+.kpi.status-warn{background:var(--warn-bg);border-color:#FDE68A}
+.kpi.status-bad{background:var(--bad-bg);border-color:#FECACA}
+.kpi .label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.kpi .val{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.meter-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#F8FAFC;margin-bottom:14px}
+.meter-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.meter-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#10B981 0%,#10B981 50%,#F59E0B 50%,#F59E0B 72%,#EF4444 72%,#EF4444 100%);position:relative}
+.meter-pin{position:absolute;top:-4px;width:6px;height:18px;border-radius:4px;background:#0F172A;transform:translateX(-50%);transition:left .2s ease}
+.meter-scale{display:flex;justify-content:space-between;font-size:11px;color:#64748B;margin-top:6px}
+.advice{font-size:13.5px;color:var(--ink);padding:12px 14px;border-radius:12px;background:#F1F5F9;border-left:4px solid var(--accent)}
+.disclaimer{font-size:12.5px;color:#64748B;margin-top:14px;line-height:1.5}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);background:#F8FAFC}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill-ok{background:var(--ok-bg);color:var(--ok)}
+.pill-warn{background:var(--warn-bg);color:var(--warn)}
+.pill-bad{background:var(--bad-bg);color:var(--bad)}
+.cta-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#0F766E,#0E7490);color:#fff;border:0}
+.cta-card h2{margin:0 0 6px;font-size:20px;color:#fff}
+.cta-card p{margin:0;color:rgba(255,255,255,.9);font-size:14px;max-width:600px}
+.cta-btn{background:#fff;color:#0F766E;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}
+.cta-btn:hover{text-decoration:none;opacity:.95}
+.faq h2{font-size:19px;margin:0 0 12px}
+.faq-item{border-top:1px solid var(--line);padding:12px 0}
+.faq-item:first-of-type{border-top:0;padding-top:0}
+.faq-item h3{font-size:14.5px;margin:0 0 5px}
+.faq-item p{font-size:13.5px;color:var(--muted);margin:0}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.related a{font-size:13px;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--ink)}
+.related a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+footer{padding:24px 0 40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.print-only{display:none}
+@media (max-width:760px){
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .summary-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .meta-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media print{
+  header,.no-print,.cta-card,.faq,.related-wrap,footer{display:none!important}
+  .print-only{display:block;font-weight:700;font-size:16px;margin-bottom:10px}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#CBD5E1;padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="/en/"><span class="brand-dot"></span><span>Moretea Lab · Renavela</span></a>
+  <div class="nav-links">
+   <a href="/tools/" data-en="All Tools" data-zh="全部工具">All Tools</a>
+   <a href="/tools/ktv-urr-calculator/" data-en="Kt/V &amp; URR" data-zh="Kt/V 计算器">Kt/V &amp; URR</a>
+   <a href="/en/shenbaobao/" id="appLink" data-en="Renavela App" data-zh="肾宝宝 App">Renavela App</a>
+   <button type="button" class="lang-btn" id="btnLang">中文</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow" data-en="Free Dialysis Utility · Renavela" data-zh="免费透析实用工具 · 肾宝宝">Free Dialysis Utility · Renavela</div>
+  <h1 data-en="Dialysis IDWG &amp; Dry Weight Calculator" data-zh="透析间期体重增长（IDWG）与干体重计算器">Dialysis IDWG &amp; Dry Weight Calculator</h1>
+  <p class="lead" data-en="Calculate interdialytic weight gain (IDWG %), target ultrafiltration (UF) goal, and hourly UF rate (mL/kg/h) against common 10–13 mL/kg/h safety thresholds. Everything stays in your browser." data-zh="一键计算透析间期体重增长（IDWG 百分比）、目标超滤量（UF）及每小时超滤率（mL/kg/h），对照 10–13 mL/kg/h 常见安全参考区间。纯浏览器本地计算，零上传。">Calculate interdialytic weight gain (IDWG %), target ultrafiltration (UF) goal, and hourly UF rate (mL/kg/h) against common 10–13 mL/kg/h safety thresholds. Everything stays in your browser.</p>
+  <div class="badges">
+   <span class="badge" data-en="No Sign-Up" data-zh="免登录即用">No Sign-Up</span>
+   <span class="badge" data-en="100% Browser-Local" data-zh="纯本地计算零上传">100% Browser-Local</span>
+   <span class="badge" data-en="kg &amp; lb Switch" data-zh="支持 kg / lb 切换">kg &amp; lb Switch</span>
+   <span class="badge" data-en="CSV &amp; Print Log" data-zh="CSV 与门诊打印">CSV &amp; Print Log</span>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="toolbar no-print">
+   <div class="toolbar-group">
+    <div class="mode-tabs" role="group" aria-label="Weight unit">
+     <button type="button" class="mode-tab active" data-unit="kg">kg</button>
+     <button type="button" class="mode-tab" data-unit="lb">lb</button>
+    </div>
+    <button type="button" class="btn btn-sm" id="btnSample" data-en="Load Sample" data-zh="载入示例">Load Sample</button>
+    <button type="button" class="btn btn-sm" id="btnReset" data-en="Reset" data-zh="重置">Reset</button>
+   </div>
+   <div class="toolbar-group">
+    <button type="button" class="btn btn-primary btn-sm" id="btnSave" data-en="Save to Log" data-zh="保存到记录">Save to Log</button>
+    <button type="button" class="btn btn-sm" id="btnCsv" data-en="Export CSV" data-zh="导出 CSV">Export CSV</button>
+    <button type="button" class="btn btn-sm" id="btnPrint" data-en="Print Sheet" data-zh="打印记录单">Print Sheet</button>
+   </div>
+  </div>
+
+  <div class="print-only" id="printHeader">Renavela · Dialysis IDWG &amp; Dry Weight Summary</div>
+  <div class="error-banner" id="errBanner"></div>
+
+  <div class="meta-grid">
+   <div class="field">
+    <label for="sessionDate" data-en="Session Date" data-zh="透析日期">Session Date</label>
+    <input id="sessionDate" type="date">
+   </div>
+   <div class="field">
+    <label for="dryWeight" id="lblDry">Target Dry Weight (kg)</label>
+    <input id="dryWeight" type="number" step="0.1" min="10" value="65.0">
+    <div class="hint" id="hintDry">≈ 143.3 lb</div>
+   </div>
+   <div class="field">
+    <label for="lastPost" id="lblPost">Last Post-Dialysis Weight (kg)</label>
+    <input id="lastPost" type="number" step="0.1" min="10" value="65.2">
+    <div class="hint" id="hintPost" data-en="Defaults to dry weight if unchanged" data-zh="若上次达标可填干体重">Defaults to dry weight if unchanged</div>
+   </div>
+   <div class="field">
+    <label for="preWeight" id="lblPre">Current Pre-Dialysis Weight (kg)</label>
+    <input id="preWeight" type="number" step="0.1" min="10" value="67.4">
+    <div class="hint" id="hintPre">≈ 148.6 lb</div>
+   </div>
+   <div class="field">
+    <label for="durationH" data-en="Session Duration (hours)" data-zh="计划透析时长（小时）">Session Duration (hours)</label>
+    <input id="durationH" type="number" step="0.25" min="0.5" max="12" value="4.0">
+    <div class="hint" data-en="Typical HD session: 3.5–4.5 h" data-zh="常见血透时长：3.5–4.5 小时">Typical HD session: 3.5–4.5 h</div>
+   </div>
+   <div class="field">
+    <label for="gapDays" data-en="Gap Since Last Session (days)" data-zh="距上次透析间隔（天）">Gap Since Last Session (days)</label>
+    <select id="gapDays">
+     <option value="2" data-en="2 days (standard)" data-zh="2 天（常规间隔）">2 days (standard)</option>
+     <option value="3" data-en="3 days (long weekend)" data-zh="3 天（长间隔 / 周末）">3 days (long weekend)</option>
+     <option value="1" data-en="1 day (daily / home HD)" data-zh="1 天（每日透析）">1 day (daily / home HD)</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="summary-grid">
+   <div class="kpi" id="cardIdwg">
+    <div class="label" data-en="Interdialytic Weight Gain (IDWG)" data-zh="透析间期体重增长（IDWG）">Interdialytic Weight Gain (IDWG)</div>
+    <div class="val" id="outIdwg">--</div>
+    <div class="sub" id="subIdwg">--</div>
+   </div>
+   <div class="kpi" id="cardPct">
+    <div class="label" data-en="IDWG % of Dry Weight" data-zh="占干体重百分比">IDWG % of Dry Weight</div>
+    <div class="val" id="outPct">--</div>
+    <div class="sub" id="subPct">--</div>
+   </div>
+   <div class="kpi" id="cardUf">
+    <div class="label" data-en="Target UF Goal (to Dry Wt)" data-zh="目标超滤量（回到干体重）">Target UF Goal (to Dry Wt)</div>
+    <div class="val" id="outUf">--</div>
+    <div class="sub" id="subUf">--</div>
+   </div>
+   <div class="kpi" id="cardRate">
+    <div class="label" data-en="Hourly UF Rate" data-zh="每小时超滤率（UF Rate）">Hourly UF Rate</div>
+    <div class="val" id="outRate">--</div>
+    <div class="sub" id="subRate">--</div>
+   </div>
+  </div>
+
+  <div class="meter-box">
+   <div class="meter-head">
+    <span data-en="IDWG % Reference Range (vs. Dry Weight)" data-zh="IDWG 占干体重百分比参考区间">IDWG % Reference Range (vs. Dry Weight)</span>
+    <span id="meterLabel">--</span>
+   </div>
+   <div class="meter-track"><div class="meter-pin" id="meterPin" style="left:30%"></div></div>
+   <div class="meter-scale">
+    <span>0%</span>
+    <span data-en="3% (Ideal)" data-zh="3%（理想）">3% (Ideal)</span>
+    <span data-en="4% (Watch)" data-zh="4%（警戒）">4% (Watch)</span>
+    <span>6%+</span>
+   </div>
+  </div>
+
+  <div class="advice" id="adviceBox">--</div>
+  <p class="disclaimer" data-en="Educational tracking aid only. Fluid removal targets and dry weight changes must always be set by your nephrologist or dialysis nurse. Never alter machine orders or fluid limits solely from this calculator." data-zh="本工具仅供日常记录与健康科普参考。干体重调整及实际超滤量处方须由肾内科医生或透析护士评估决定，切勿仅凭本计算器自行更改医嘱。">Educational tracking aid only. Fluid removal targets and dry weight changes must always be set by your nephrologist or dialysis nurse. Never alter machine orders or fluid limits solely from this calculator.</p>
+ </section>
+
+ <section class="card">
+  <div class="toolbar" style="margin-bottom:10px">
+   <h2 style="font-size:17px;margin:0" data-en="Local Session Log (Saved in This Browser)" data-zh="本地透析体重记录（仅保存于当前浏览器）">Local Session Log (Saved in This Browser)</h2>
+   <button type="button" class="btn btn-sm no-print" id="btnClearLog" data-en="Clear Log" data-zh="清空记录">Clear Log</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th data-en="Date" data-zh="日期">Date</th>
+      <th data-en="Dry Wt" data-zh="干体重">Dry Wt</th>
+      <th data-en="Pre Wt" data-zh="透前体重">Pre Wt</th>
+      <th data-en="IDWG" data-zh="增长量">IDWG</th>
+      <th>IDWG %</th>
+      <th data-en="UF Rate" data-zh="超滤率">UF Rate</th>
+      <th data-en="Status" data-zh="状态">Status</th>
+      <th class="no-print"></th>
+     </tr>
+    </thead>
+    <tbody id="logBody"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="card cta-card">
+  <div>
+   <h2 data-en="Track dry weight, blood pressure &amp; dialysis labs automatically" data-zh="在手机上持续追踪干体重、血压与透析化验">Track dry weight, blood pressure &amp; dialysis labs automatically</h2>
+   <p data-en="Renavela (Shen Bao Bao) is a calm, local-first kidney care companion for HD/PD patients and caregivers — log weights, fluid balance, medications, and bring clean reports to clinic." data-zh="肾宝宝（Renavela）专为血透/腹透患者与家属打造，本地优先隐私安全，轻松记录干体重、出入量、血压与复诊化验。">Renavela (Shen Bao Bao) is a calm, local-first kidney care companion for HD/PD patients and caregivers — log weights, fluid balance, medications, and bring clean reports to clinic.</p>
+  </div>
+  <a class="cta-btn" href="/en/shenbaobao/" id="ctaLink" data-en="Explore Renavela →" data-zh="了解肾宝宝 App →">Explore Renavela →</a>
+ </section>
+
+ <section class="card faq">
+  <h2 data-en="Frequently Asked Questions" data-zh="常见问题">Frequently Asked Questions</h2>
+  <div class="faq-item">
+   <h3 data-en="What is a healthy interdialytic weight gain (IDWG) percentage?" data-zh="透析间期体重增长（IDWG）控制在多少比较理想？">What is a healthy interdialytic weight gain (IDWG) percentage?</h3>
+   <p data-en="Most dialysis guidelines aim for an IDWG of 3% or less of target dry weight (or roughly ≤ 4% as an upper caution line on a 3-day weekend gap). Keeping fluid gain modest helps reduce cramping, dizziness, blood pressure drops during treatment, and long-term heart strain." data-zh="多数透析指南建议将 IDWG 控制在干体重的 3% 以内（周末 3 天长间隔一般尽量不超过 4%–5%），有助于降低透析中低血压、抽筋及心脏负荷。">Most dialysis guidelines aim for an IDWG of 3% or less of target dry weight (or roughly ≤ 4% as an upper caution line on a 3-day weekend gap). Keeping fluid gain modest helps reduce cramping, dizziness, blood pressure drops during treatment, and long-term heart strain.</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-en="What is the ultrafiltration (UF) rate threshold in mL/kg/h?" data-zh="为什么超滤率（mL/kg/h）常参考 10–13 的阈值？">What is the ultrafiltration (UF) rate threshold in mL/kg/h?</h3>
+   <p data-en="Observational dialysis studies and KDOQI discussions commonly flag UF rates above 10–13 mL/kg/h as associated with higher intradialytic hypotension and cardiovascular stress. Formula: UF Rate (mL/kg/h) = Target UF (mL) ÷ Dry Weight (kg) ÷ Session Duration (hours)." data-zh="多项研究与 KDOQI 讨论提示，超滤率超过 10–13 mL/kg/h 与透析低血压和心血管应激风险升高相关。计算公式：UF 超滤率 = 目标超滤量(mL) ÷ 干体重(kg) ÷ 透析时长(h)。">Observational dialysis studies and KDOQI discussions commonly flag UF rates above 10–13 mL/kg/h as associated with higher intradialytic hypotension and cardiovascular stress. Formula: UF Rate (mL/kg/h) = Target UF (mL) ÷ Dry Weight (kg) ÷ Session Duration (hours).</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-en="What is the difference between last post-dialysis weight and target dry weight?" data-zh="上次透后体重和目标干体重有什么区别？">What is the difference between last post-dialysis weight and target dry weight?</h3>
+   <p data-en="Last post-dialysis weight is what you actually weighed leaving your previous session; target dry weight is the lowest well-tolerated weight without swelling or low blood pressure set by your nephrology team. IDWG compares current pre-weight to last post-weight, while target UF goal compares current pre-weight to your dry weight." data-zh="上次透后体重是您上一次下机时的实际体重；目标干体重则是医生评估的“无水肿且无低血压”的理想下机体重。IDWG 反映两次之间多喝的水，目标超滤量则是这次回到干体重需要脱掉的水。">Last post-dialysis weight is what you actually weighed leaving your previous session; target dry weight is the lowest well-tolerated weight without swelling or low blood pressure set by your nephrology team. IDWG compares current pre-weight to last post-weight, while target UF goal compares current pre-weight to your dry weight.</p>
+  </div>
+ </section>
+
+ <section class="related-wrap">
+  <div style="font-size:13px;font-weight:700;color:var(--muted)" data-en="More Free Kidney Care Tools" data-zh="更多免费肾脏健康工具">More Free Kidney Care Tools</div>
+  <div class="related">
+   <a href="/tools/ktv-urr-calculator/" data-en="Kt/V &amp; URR Adequacy Calculator" data-zh="透析充分性 Kt/V &amp; URR 计算器">Kt/V &amp; URR Adequacy Calculator</a>
+   <a href="/tools/egfr-creatinine-converter/" data-en="eGFR &amp; Creatinine Converter" data-zh="eGFR 与肌酐单位换算器">eGFR &amp; Creatinine Converter</a>
+   <a href="/tools/pd-uf-log-calculator/" data-en="PD Ultrafiltration &amp; Fluid Log" data-zh="腹透超滤与出入量记录">PD Ultrafiltration &amp; Fluid Log</a>
+   <a href="/tools/pd-clinic-log/" data-en="PD Clinic Summary Sheet" data-zh="腹透复诊记录单生成器">PD Clinic Summary Sheet</a>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap">
+ <div>© 2027 Moretea Lab · Local-first iOS &amp; macOS apps</div>
+ <div><a href="/en/shenbaobao/">Renavela</a> · <a href="/en/avela/">Avela</a> · <a href="/en/tempovela/">TempoVela</a> · <a href="/en/leafspan/">Leafspan</a></div>
+</footer>
+
+<script>
+(() => {
+  const KG_PER_LB = 0.45359237;
+  const STORAGE_KEY = 'renavela_idwg_log_v1';
+  let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  let unit = 'kg';
+
+  const $ = id => document.getElementById(id);
+  $('sessionDate').value = new Date().toISOString().slice(0, 10);
+
+  function t(en, zh) { return lang === 'zh' ? zh : en; }
+  function toKg(v) { return unit === 'lb' ? v * KG_PER_LB : v; }
+  function fmtWt(kg) {
+    if (unit === 'lb') return (kg / KG_PER_LB).toFixed(1) + ' lb';
+    return kg.toFixed(2) + ' kg';
+  }
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('btnLang').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+    });
+    const appHref = lang === 'zh' ? '/shenbaobao/' : '/en/shenbaobao/';
+    $('appLink').href = appHref;
+    $('ctaLink').href = appHref;
+    updateUnitLabels();
+    compute();
+    renderLog();
+  }
+  function updateUnitLabels() {
+    const u = unit;
+    $('lblDry').textContent = t(`Target Dry Weight (${u})`, `目标干体重 (${u})`);
+    $('lblPost').textContent = t(`Last Post-Dialysis Weight (${u})`, `上次透后体重 (${u})`);
+    $('lblPre').textContent = t(`Current Pre-Dialysis Weight (${u})`, `本次透前体重 (${u})`);
+  }
+  function convertInputs(nextUnit) {
+    if (nextUnit === unit) return;
+    const factor = nextUnit === 'lb' ? (1 / KG_PER_LB) : KG_PER_LB;
+    ['dryWeight', 'lastPost', 'preWeight'].forEach(id => {
+      const val = parseFloat($(id).value);
+      if (!Number.isNaN(val) && val > 0) {
+        $(id).value = (val * factor).toFixed(1);
+      }
+    });
+    unit = nextUnit;
+    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.unit === unit));
+    updateUnitLabels();
+    compute();
+  }
+  function setCardStatus(el, level) {
+    el.classList.remove('status-ok', 'status-warn', 'status-bad');
+    el.classList.add('status-' + level);
+  }
+  function compute() {
+    const err = $('errBanner');
+    const dryRaw = parseFloat($('dryWeight').value);
+    const postRaw = parseFloat($('lastPost').value);
+    const preRaw = parseFloat($('preWeight').value);
+    const dur = parseFloat($('durationH').value);
+    const gap = parseInt($('gapDays').value, 10) || 2;
+
+    if ([dryRaw, postRaw, preRaw, dur].some(v => Number.isNaN(v) || v <= 0)) {
+      err.style.display = 'block';
+      err.textContent = t('Please enter positive values for weights and session duration.', '请输入大于 0 的体重与透析时长数值。');
+      return null;
+    }
+    err.style.display = 'none';
+
+    const dryKg = toKg(dryRaw);
+    const postKg = toKg(postRaw);
+    const preKg = toKg(preRaw);
+    $('hintDry').textContent = unit === 'kg' ? `≈ ${(dryKg / KG_PER_LB).toFixed(1)} lb` : `≈ ${dryKg.toFixed(1)} kg`;
+    $('hintPre').textContent = unit === 'kg' ? `≈ ${(preKg / KG_PER_LB).toFixed(1)} lb` : `≈ ${preKg.toFixed(1)} kg`;
+
+    const idwgKg = preKg - postKg;
+    const idwgPct = (idwgKg / dryKg) * 100;
+    const ufGoalKg = preKg - dryKg;
+    const ufGoalMl = Math.max(0, ufGoalKg * 1000);
+    const ufRate = ufGoalMl / (dryKg * dur);
+    const dailyGainKg = idwgKg / gap;
+
+    $('outIdwg').textContent = (idwgKg >= 0 ? '+' : '') + fmtWt(idwgKg);
+    $('subIdwg').textContent = t(`≈ ${Math.round(idwgKg * 1000)} mL · ${dailyGainKg.toFixed(2)} kg/day`, `约 ${Math.round(idwgKg * 1000)} mL · 日均 ${dailyGainKg.toFixed(2)} kg/天`);
+    $('outPct').textContent = idwgPct.toFixed(2) + '%';
+
+    const pctLevel = idwgPct <= 3.0 ? 'ok' : idwgPct <= 4.0 ? 'warn' : 'bad';
+    setCardStatus($('cardPct'), pctLevel);
+    setCardStatus($('cardIdwg'), pctLevel);
+    $('subPct').textContent = pctLevel === 'ok'
+      ? t('Ideal (≤ 3.0% of dry weight)', '理想区间（≤ 3.0%）')
+      : pctLevel === 'warn'
+        ? t('Watch zone (3.0–4.0%)', '注意控水（3.0%–4.0%）')
+        : t('High (> 4.0% of dry weight)', '偏高（> 4.0%）');
+
+    $('outUf').textContent = ufGoalKg >= 0 ? `${ufGoalKg.toFixed(2)} L` : `-${Math.abs(ufGoalKg).toFixed(2)} L`;
+    $('subUf').textContent = ufGoalKg >= 0
+      ? t(`${Math.round(ufGoalMl)} mL to reach dry weight`, `需超滤 ${Math.round(ufGoalMl)} mL 回到干体重`)
+      : t('Below target dry weight — review with nurse', '低于目标干体重，请告知透析护士');
+    setCardStatus($('cardUf'), ufGoalKg < -0.2 ? 'warn' : 'ok');
+
+    $('outRate').textContent = `${ufRate.toFixed(1)} mL/kg/h`;
+    const rateLevel = ufRate <= 10.0 ? 'ok' : ufRate <= 13.0 ? 'warn' : 'bad';
+    setCardStatus($('cardRate'), rateLevel);
+    $('subRate').textContent = rateLevel === 'ok'
+      ? t('Within ≤ 10 mL/kg/h standard range', '安全参考区间（≤ 10）')
+      : rateLevel === 'warn'
+        ? t('Caution (10–13 mL/kg/h) — monitor BP', '警戒区间（10–13），注意监测血压')
+        : t('Elevated (> 13 mL/kg/h) — discuss duration', '偏高（> 13），建议与医生讨论时长/控水');
+
+    const pinPct = Math.max(0, Math.min(100, (idwgPct / 6.0) * 100));
+    $('meterPin').style.left = pinPct.toFixed(1) + '%';
+    $('meterLabel').textContent = `${idwgPct.toFixed(2)}%`;
+
+    let advice = '';
+    if (rateLevel === 'bad' || pctLevel === 'bad') {
+      advice = t(
+        `Heads up: IDWG is ${idwgPct.toFixed(2)}% and calculated UF rate is ${ufRate.toFixed(1)} mL/kg/h. Removing this much fluid in ${dur} h can increase hypotension or cramping risk — let your dialysis team know before treatment starts.`,
+        `提示：本次 IDWG 为 ${idwgPct.toFixed(2)}%，按 ${dur} 小时计算超滤率达 ${ufRate.toFixed(1)} mL/kg/h，可能增加透析低血压或抽筋风险，上机前请务必告知医护团队评估。`
+      );
+    } else if (rateLevel === 'warn' || pctLevel === 'warn') {
+      advice = t(
+        `Moderate gain: ${idwgPct.toFixed(2)}% (${ufRate.toFixed(1)} mL/kg/h). Stay mindful of sodium and hidden liquids over the next ${gap}-day gap and report any dizziness during the run.`,
+        `中等增长：${idwgPct.toFixed(2)}%（超滤率 ${ufRate.toFixed(1)} mL/kg/h）。未来 ${gap} 天间隔内注意控制盐分与汤水摄入，透析中如有头晕及时呼唤护士。`
+      );
+    } else {
+      advice = t(
+        `Right on track: IDWG is ${idwgPct.toFixed(2)}% and hourly UF rate is ${ufRate.toFixed(1)} mL/kg/h — both within common comfort targets.`,
+        `控制良好：IDWG 为 ${idwgPct.toFixed(2)}%，超滤率 ${ufRate.toFixed(1)} mL/kg/h，均处于常见舒适安全区间。`
+      );
+    }
+    $('adviceBox').textContent = advice;
+
+    return {
+      date: $('sessionDate').value || new Date().toISOString().slice(0, 10),
+      dryKg: +dryKg.toFixed(2),
+      preKg: +preKg.toFixed(2),
+      idwgKg: +idwgKg.toFixed(2),
+      idwgPct: +idwgPct.toFixed(2),
+      ufRate: +ufRate.toFixed(1),
+      level: (rateLevel === 'bad' || pctLevel === 'bad') ? 'bad' : (rateLevel === 'warn' || pctLevel === 'warn') ? 'warn' : 'ok'
+    };
+  }
+  function loadLog() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+  }
+  function saveLog(rows) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rows.slice(0, 60)));
+  }
+  function renderLog() {
+    const rows = loadLog();
+    const body = $('logBody');
+    if (!rows.length) {
+      body.innerHTML = `<tr><td colspan="8" style="color:#64748B;text-align:center;padding:18px">${t('No saved sessions yet. Click "Save to Log" to keep a private history.', '暂无记录，点击“保存到记录”即可在本地保留历史。')}</td></tr>`;
+      return;
+    }
+    body.innerHTML = rows.map((r, i) => {
+      const lbl = r.level === 'ok' ? t('Ideal', '理想') : r.level === 'warn' ? t('Watch', '注意') : t('High', '偏高');
+      return `<tr>
+        <td>${r.date}</td>
+        <td>${r.dryKg.toFixed(1)} kg</td>
+        <td>${r.preKg.toFixed(1)} kg</td>
+        <td>${r.idwgKg >= 0 ? '+' : ''}${r.idwgKg.toFixed(2)} kg</td>
+        <td>${r.idwgPct.toFixed(2)}%</td>
+        <td>${r.ufRate.toFixed(1)} mL/kg/h</td>
+        <td><span class="pill pill-${r.level}">${lbl}</span></td>
+        <td class="no-print"><button type="button" class="btn btn-sm" data-del="${i}">×</button></td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.del, 10);
+        const cur = loadLog(); cur.splice(idx, 1); saveLog(cur); renderLog();
+      });
+    });
+  }
+
+  $('btnLang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => convertInputs(b.dataset.unit)));
+  ['sessionDate', 'dryWeight', 'lastPost', 'preWeight', 'durationH', 'gapDays'].forEach(id => {
+    $(id).addEventListener('input', compute);
+    $(id).addEventListener('change', compute);
+  });
+  $('btnSample').addEventListener('click', () => {
+    if (unit === 'lb') { $('dryWeight').value = '143.3'; $('lastPost').value = '143.5'; $('preWeight').value = '150.6'; }
+    else { $('dryWeight').value = '65.0'; $('lastPost').value = '65.1'; $('preWeight').value = '68.3'; }
+    $('durationH').value = '4.0'; $('gapDays').value = '3';
+    compute();
+  });
+  $('btnReset').addEventListener('click', () => {
+    if (unit === 'lb') { $('dryWeight').value = '143.3'; $('lastPost').value = '143.3'; $('preWeight').value = '147.7'; }
+    else { $('dryWeight').value = '65.0'; $('lastPost').value = '65.0'; $('preWeight').value = '67.0'; }
+    $('durationH').value = '4.0'; $('gapDays').value = '2';
+    compute();
+  });
+  $('btnSave').addEventListener('click', () => {
+    const rec = compute(); if (!rec) return;
+    const rows = loadLog(); rows.unshift(rec); saveLog(rows); renderLog();
+  });
+  $('btnClearLog').addEventListener('click', () => { saveLog([]); renderLog(); });
+  $('btnPrint').addEventListener('click', () => window.print());
+  $('btnCsv').addEventListener('click', () => {
+    const rows = loadLog();
+    const cur = compute();
+    const data = rows.length ? rows : (cur ? [cur] : []);
+    if (!data.length) return;
+    const csv = ['date,dry_kg,pre_kg,idwg_kg,idwg_pct,uf_rate_ml_kg_h,status']
+      .concat(data.map(r => `${r.date},${r.dryKg},${r.preKg},${r.idwgKg},${r.idwgPct},${r.ufRate},${r.level}`)).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'renavela-idwg-dry-weight-log.csv';
+    a.click();
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
