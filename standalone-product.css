@@ -753,3 +753,50 @@ button { font: inherit; }
     font-weight: 700;
   }
 }
+
+/* Wave 1 Per-Product Visual Differentiation (2027-01-02) */
+body.theme-leafspan .p-hero-band {
+  background:
+    radial-gradient(rgba(46, 38, 32, 0.055) 1px, transparent 1px),
+    radial-gradient(1100px 560px at 50% -120px, #EDE0D2 0%, #F7F3EE 66%);
+  background-size: 22px 22px, 100% 100%;
+}
+body.theme-leafspan .p-hero-center h1 {
+  font-family: "New York", "Iowan Old Style", Georgia, "Songti SC", serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+body.theme-tempovela .p-hero-band {
+  background:
+    radial-gradient(760px 420px at 50% -40px, rgba(234, 114, 24, 0.24) 0%, transparent 70%),
+    linear-gradient(180deg, #161513 0%, #1F1D1A 100%);
+  color: #FAF7F2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.theme-tempovela .p-hero-band .p-kicker {
+  color: #FB923C;
+}
+body.theme-tempovela .p-hero-band .p-hero-lead {
+  color: #D6CEC4;
+}
+body.theme-tempovela .p-hero-band .p-btn-primary {
+  background: #EA580C;
+  color: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(234, 88, 12, 0.34);
+}
+body.theme-tempovela .p-hero-band .p-btn-primary:hover {
+  background: #F97316;
+}
+body.theme-tempovela .p-hero-band .p-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF7F2;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+body.theme-tempovela .p-hero-band .p-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+body.theme-tempovela .p-hero-band .p-hero-meta,
+body.theme-tempovela .p-hero-band .p-hero-meta span {
+  color: #B8AFA4;
+}

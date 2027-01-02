@@ -383,6 +383,8 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {{
   }});
 }});
 </script>
+<script defer src="/analytics.js?v=20270102"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """
