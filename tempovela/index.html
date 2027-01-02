@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B0A09">
+<meta name="theme-color" content="#080807">
 <title>TempoVela — 专业节拍器、高精度调音与洞箫古琴民乐练习台</title>
 <meta name="description" content="TempoVela 集专业节拍器、高精度调音器与乐谱库于一体，支持洞箫、二胡、古琴与吉他离线无广告练习。">
 <meta name="author" content="Moretea Lab">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tempovela.css?v=20270102-studio">
+<link rel="stylesheet" href="/tempovela.css?v=20270102-v2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TempoVela · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
@@ -34,14 +34,22 @@
 </head>
 <body>
 <a class="tv-skip" href="#main">跳至正文</a>
+
 <header class="tv-header">
   <div class="tv-wrap tv-header-inner">
     <a class="tv-brand" href="/tempovela/">
       <img src="/assets/products/tempovela/icon.webp" alt="TempoVela 应用图标" width="192" height="192">
-      <span class="tv-brand-meta"><span class="tv-brand-name">TempoVela</span><span class="tv-brand-tag">声学练琴控制台</span></span>
+      <span class="tv-brand-meta">
+        <span class="tv-brand-name">TempoVela</span>
+        <span class="tv-brand-tag">声学练琴控制台</span>
+      </span>
     </a>
     <nav class="tv-nav" aria-label="页面导航">
-      <a href="#modules">三大模块</a><a href="#scores">离线看谱</a><a href="#specs">规格与工具</a><a href="#faq">常见问答</a>
+      <a href="#scenarios">练琴场景</a>
+      <a href="#modules">三联机架</a>
+      <a href="#compare">为什么换它</a>
+      <a href="#specs">网页工具</a>
+      <a href="#faq">常见问答</a>
     </nav>
     <div class="tv-header-actions">
       <a class="tv-lang" href="/en/tempovela/" lang="en">EN</a>
@@ -49,111 +57,331 @@
     </div>
   </div>
 </header>
+
 <main id="main">
   <section class="tv-hero">
     <div class="tv-wrap tv-hero-grid">
       <div>
-        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>零漂移 iOS 声学练琴台 · 全离线 · 零广告</div>
-        <h1>把节拍锁死，把音准听透。</h1>
-        <p class="tv-hero-lead">为专注练琴设计的暗色硬件感声学台：零漂移节拍器（含 180 BPM 超慢跑预设）、吉他/古琴/琵琶自定义定弦调音、洞箫与口琴压音跟练，以及支持反复记号展开的离线乐谱库。</p>
-        <div class="tv-console" aria-label="在线节拍试听控制台">
-          <div class="tv-console-top">
-            <span class="tv-console-label">实时节拍试听 · 4/4 木鱼音色</span>
-            <div class="tv-leds" aria-hidden="true"><span class="tv-led is-accent"></span><span class="tv-led"></span><span class="tv-led"></span><span class="tv-led"></span></div>
+        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>iOS 原生 · AVAudioEngine 零漂移 · 全离线 · 零广告</div>
+        <h1>把节拍锁死，<br>把音准听透。</h1>
+        <p class="tv-hero-lead">像真正的桌面声学硬件一样打开即用：零漂移专业节拍器（含 180 BPM 超慢跑预设）、吉他/古琴/琵琶自定义定弦调音、洞箫与口琴压音跟练，以及支持反复记号展开的离线乐谱舞台。</p>
+
+        <div class="tv-console" id="tv-console" aria-label="在线声学硬件控制台">
+          <div class="tv-console-bar">
+            <div class="tv-mode-tabs" role="tablist" aria-label="控制台模式">
+              <button type="button" class="tv-mode-tab is-active" data-mode="metro" role="tab">节拍器</button>
+              <button type="button" class="tv-mode-tab" data-mode="pitch" role="tab">定音笛</button>
+            </div>
+            <span class="tv-console-status">Web Audio 实时发声</span>
           </div>
-          <div class="tv-console-mid">
-            <div class="tv-bpm-display"><span class="tv-bpm-num" id="tv-bpm">120</span><span class="tv-bpm-unit">BPM</span></div>
-            <div class="tv-console-controls">
-              <button type="button" class="tv-cbtn is-primary" id="tv-toggle" data-play="试听节拍" data-stop="停止">试听节拍</button>
-              <button type="button" class="tv-cbtn" id="tv-tap">手动打拍</button>
+
+          <div class="tv-pane" data-pane="metro">
+            <div class="tv-oled">
+              <div class="tv-oled-row">
+                <div class="tv-bpm-readout">
+                  <span class="tv-bpm-num" id="tv-bpm">120</span>
+                  <div class="tv-bpm-meta">
+                    <span class="tv-bpm-unit">BPM</span>
+                    <span class="tv-bpm-sig" id="tv-sig-label">4/4</span>
+                  </div>
+                </div>
+                <div class="tv-leds" id="tv-leds" aria-hidden="true"></div>
+              </div>
+              <div class="tv-slider-row">
+                <button type="button" class="tv-jog" id="tv-minus" aria-label="速度减 1">−</button>
+                <input type="range" class="tv-range" id="tv-range" min="40" max="240" value="120" aria-label="BPM 速度滑块">
+                <button type="button" class="tv-jog" id="tv-plus" aria-label="速度加 1">+</button>
+              </div>
+            </div>
+
+            <div class="tv-console-actions">
+              <div class="tv-key-group">
+                <button type="button" class="tv-key is-primary" id="tv-toggle" data-play="试听节拍" data-stop="停止">试听节拍</button>
+                <button type="button" class="tv-key" id="tv-tap">手动打拍</button>
+              </div>
+              <div class="tv-chip-group" aria-label="拍号切换">
+                <button type="button" class="tv-chip-btn tv-sig-btn is-active" data-beats="4">4/4</button>
+                <button type="button" class="tv-chip-btn tv-sig-btn" data-beats="3">3/4</button>
+                <button type="button" class="tv-chip-btn tv-sig-btn" data-beats="6">6/8</button>
+              </div>
+              <div class="tv-chip-group" aria-label="音色切换">
+                <button type="button" class="tv-chip-btn tv-voice-btn is-active" data-voice="wood">木鱼</button>
+                <button type="button" class="tv-chip-btn tv-voice-btn" data-voice="rim">鼓边</button>
+                <button type="button" class="tv-chip-btn tv-voice-btn" data-voice="ping">清音</button>
+              </div>
+            </div>
+
+            <div class="tv-chip-group" aria-label="常用速度预设">
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="68">68 · 古琴慢练</button>
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="92">92 · 洞箫</button>
+              <button type="button" class="tv-chip-btn tv-preset is-active" data-bpm="120">120 · 标准律动</button>
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="180">180 · 超慢跑</button>
             </div>
           </div>
-          <div class="tv-presets">
-            <button type="button" class="tv-preset" data-bpm="72">72 · 洞箫慢练</button>
-            <button type="button" class="tv-preset is-active" data-bpm="120">120 · 标准律动</button>
-            <button type="button" class="tv-preset" data-bpm="180">180 · 超慢跑</button>
+
+          <div class="tv-pane" data-pane="pitch" hidden>
+            <div class="tv-oled">
+              <div class="tv-pitch-readout">
+                <span class="tv-pitch-note" id="tv-pitch-note">A4</span>
+                <span class="tv-pitch-hz" id="tv-pitch-hz">440.0 Hz · 点击下方基准音试听</span>
+              </div>
+            </div>
+            <div class="tv-pitch-grid">
+              <button type="button" class="tv-note-btn" data-note="A4" data-hz="440.0"><strong>A4</strong><span>440 Hz 标准</span></button>
+              <button type="button" class="tv-note-btn" data-note="D4" data-hz="293.66"><strong>D4</strong><span>G 调洞箫筒音</span></button>
+              <button type="button" class="tv-note-btn" data-note="G4" data-hz="392.0"><strong>G4</strong><span>二胡 / 口琴</span></button>
+              <button type="button" class="tv-note-btn" data-note="E2" data-hz="82.41"><strong>E2</strong><span>吉他六弦</span></button>
+            </div>
           </div>
         </div>
+
         <div class="tv-cta-row">
           <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">前往 App Store 下载</a>
-          <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">打开网页版无广告节拍器 →</a>
+          <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">打开全屏网页节拍器 →</a>
         </div>
       </div>
+
       <div class="tv-hero-stage">
-        <div class="tv-device"><img src="/assets/products/tempovela/zh-metronome.webp" alt="TempoVela 零漂移节拍器 iPhone 界面" width="840" height="1826" fetchpriority="high"></div>
-        <div class="tv-telemetry">
-          <div class="tv-tele-chip"><strong>0.0 ms</strong><span>零漂移音频时钟</span></div>
-          <div class="tv-tele-chip"><strong>180 BPM</strong><span>超慢跑步频预设</span></div>
-          <div class="tv-tele-chip"><strong>100%</strong><span>离线无开屏广告</span></div>
+        <div class="tv-device">
+          <img id="tv-hero-img" src="/assets/products/tempovela/zh-metronome.webp" alt="TempoVela 零漂移节拍器 iPhone 界面" width="840" height="1826" fetchpriority="high">
+        </div>
+        <div class="tv-stage-switcher" aria-label="切换真机界面预览">
+          <button type="button" class="tv-stage-btn is-active" data-src="/assets/products/tempovela/zh-metronome.webp" data-alt="TempoVela 零漂移节拍器 iPhone 界面"><strong>01</strong><span>节拍器</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-tuner.webp" data-alt="TempoVela 高精度调音器界面"><strong>02</strong><span>调音台</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-xiao.webp" data-alt="TempoVela 洞箫与口琴压音跟练界面"><strong>03</strong><span>洞箫/口琴</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-score.webp" data-alt="TempoVela 离线乐谱舞台界面"><strong>04</strong><span>看谱台</span></button>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
+  <section class="tv-section" id="scenarios">
+    <div class="tv-wrap">
+      <div class="tv-sec-head">
+        <div>
+          <p class="tv-sec-eyebrow">真实练琴场景</p>
+          <h2>按你的真实练习方式切换。</h2>
+        </div>
+        <p class="tv-sec-sub">点开下方场景，直接看 TempoVela 在超慢跑、民乐定弦、吹奏音准与离线看谱里如何解决问题。</p>
+      </div>
+
+      <div class="tv-scenario-tabs" role="tablist" aria-label="练习场景切换">
+        <button type="button" class="tv-sc-tab is-active" data-sc="jog" role="tab">180 BPM 超慢跑与律动</button>
+        <button type="button" class="tv-sc-tab" data-sc="tuner" role="tab">吉他、古琴与琵琶定弦</button>
+        <button type="button" class="tv-sc-tab" data-sc="wind" role="tab">洞箫与 G Blues 口琴压音</button>
+        <button type="button" class="tv-sc-tab" data-sc="score" role="tab">离线 MusicXML 看谱舞台</button>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="jog">
+        <div>
+          <span class="tv-sc-badge">场景 01 · 零漂移底层音频引擎</span>
+          <h3>连跑 45 分钟 180 BPM，一拍都不飘。</h3>
+          <p>普通用 UI 定时器实现的节拍器，跑几分钟就会出现肉耳可闻的抖动。TempoVela 直接基于 iOS AVAudioEngine 采样级调度，无论是超慢跑步频还是高密度细分练习都严丝合缝。</p>
+          <ul class="tv-sc-points">
+            <li><strong>180 预设</strong><span>一键切到 180 BPM 超慢跑步频，息屏后台依然稳定输出。</span></li>
+            <li><strong>实时细分</strong><span>四分、八分、三连音与十六分重音随时切换，不中断当前小节。</span></li>
+            <li><strong>纯净无扰</strong><span>零开屏广告、零中途插屏，把注意力完整留给呼吸与律动。</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/zh-metronome.webp" alt="TempoVela 180 BPM 超慢跑与专业节拍器真机界面" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="tuner" hidden>
+        <div>
+          <span class="tv-sc-badge">场景 02 · ±0.1 音分高精度测音</span>
+          <h3>吉他、古琴、二胡与琵琶自定义定弦，远看一眼读准。</h3>
+          <p>暗色高对比度表盘专为谱架远距阅读优化，内置常用民乐与吉他定弦模板，也支持自由微调 A4 基准频率。</p>
+          <ul class="tv-sc-points">
+            <li><strong>民乐定弦</strong><span>内置吉他、古琴正调/紧五弦、琵琶与二胡常用定弦预设。</span></li>
+            <li><strong>快速锁定</strong><span>低延迟本地麦克风测音，拨弦后迅速稳定显示音分偏差。</span></li>
+            <li><strong>本地隐私</strong><span>麦克风数据完全在设备端实时运算，无需联网或登录账号。</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/zh-tuner.webp" alt="TempoVela 吉他古琴琵琶调音台真机界面" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="wind" hidden>
+        <div>
+          <span class="tv-sc-badge">场景 03 · 吹奏音准轨迹</span>
+          <h3>把洞箫长音稳度与 G Blues 口琴压音深度直接画出来。</h3>
+          <p>普通指针调音器面对吹奏乐器容易剧烈跳动。TempoVela 用清晰的目标音高带展示实时气息变化，帮你稳定洞箫口风、精准踩中第二把位口琴压音。</p>
+          <ul class="tv-sc-points">
+            <li><strong>洞箫专项</strong><span>针对竹箫泛音与气息控音优化的实时音高轨迹视图。</span></li>
+            <li><strong>蓝调压音</strong><span>清晰标注第二把位 G Blues 口琴半音与全音吸气压音目标带。</span></li>
+            <li><strong>听觉协同</strong><span>配合基准参考音边听边吹，更快建立稳定的口风肌肉记忆。</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/zh-xiao.webp" alt="TempoVela 洞箫与口琴压音跟练真机界面" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card tv-score-stage" data-sc-card="score" hidden>
+        <div>
+          <span class="tv-sc-badge">场景 04 · 离线乐谱舞台</span>
+          <h3>双手留在乐器上，本地 MusicXML / PDF 乐谱自己跟着节拍走。</h3>
+          <p>导入本地乐谱即刻离线打开，连续平滑滚屏同步当前 BPM，自动展开反复记号与房子跳越，难点乐句随手框选降速循环。</p>
+          <ul class="tv-sc-points">
+            <li><strong>多格式导入</strong><span>原生支持 MusicXML、MXL、PDF 与 Guitar Pro 本地导入。</span></li>
+            <li><strong>反复展开</strong><span>自动处理 D.S./D.C. 与反复跳越，长曲目连贯演奏不手翻。</span></li>
+            <li><strong>慢速循环</strong><span>框选难点小节降速到 65% 练稳，再逐级提速回到原速。</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/zh-score.webp" alt="TempoVela 离线乐谱舞台真机界面" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="modules">
     <div class="tv-wrap">
       <div class="tv-sec-head">
-        <div><p class="tv-sec-eyebrow">三联乐器机架</p><h2>为真实乐器声学打磨，而不是玩具蜂鸣器。</h2></div>
-        <p class="tv-sec-sub">在同一块暗色高对比面板里，无缝切换节拍锁定、民乐定弦测音、洞箫吹奏音准与系统化练习课程。</p>
+        <div>
+          <p class="tv-sec-eyebrow">三联乐器机架</p>
+          <h2>三大专业模块，收进一块安静的屏幕。</h2>
+        </div>
+        <p class="tv-sec-sub">为真实谱架暗光环境与零切屏练琴打磨，拒绝多余装饰。</p>
       </div>
+
       <div class="tv-rack">
         <article class="tv-bay">
           <div class="tv-bay-head"><span>BAY 01 · 调音台</span><span>±0.1 音分</span></div>
-          <div class="tv-bay-body"><h3>吉他、古琴、琵琶与十二平均律</h3><p>麦克风实时音分指针响应迅速，内置吉他、古琴、二胡与琵琶自定义定弦，放在谱架远处也能一眼看清偏高或偏低。</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/zh-tuner.webp" alt="TempoVela 高精度调音器界面" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-body">
+            <h3>吉他、古琴、琵琶与十二平均律</h3>
+            <p>自定义民乐定弦与高对比音分指针，谱架远距一眼看清偏高或偏低。</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/zh-tuner.webp" alt="TempoVela 高精度调音器机架展示" width="840" height="1826" loading="lazy">
+          </div>
         </article>
+
         <article class="tv-bay">
           <div class="tv-bay-head"><span>BAY 02 · 吹奏音准</span><span>实时轨迹</span></div>
-          <div class="tv-bay-body"><h3>洞箫与 G Blues 口琴压音</h3><p>针对洞箫气息控音与第二把位 G Blues 口琴吸气压音设计的可视化跟练视图，把细微的音高漂移直接画出来。</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/zh-xiao.webp" alt="TempoVela 洞箫与口琴压音跟练界面" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-body">
+            <h3>洞箫与 G Blues 口琴压音</h3>
+            <p>把气息波动与吸气压音深度实时可视化，长音与压音练得明明白白。</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/zh-xiao.webp" alt="TempoVela 洞箫与口琴压音机架展示" width="840" height="1826" loading="lazy">
+          </div>
         </article>
+
         <article class="tv-bay">
           <div class="tv-bay-head"><span>BAY 03 · 练习课</span><span>阶梯训练</span></div>
-          <div class="tv-bay-body"><h3>节奏细分与民乐跟练课程</h3><p>把日常基本功拆成可坚持的小节训练与音准练习，无需注册账号，也没有中途弹窗打断手感。</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/zh-courses.webp" alt="TempoVela 节奏与民乐练习课程界面" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-body">
+            <h3>节奏细分与民乐跟练课程</h3>
+            <p>拆解日常基本功的阶梯训练，无账号门槛，无中途广告打断手感。</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/zh-courses.webp" alt="TempoVela 节奏与民乐练习课机架展示" width="840" height="1826" loading="lazy">
+          </div>
         </article>
       </div>
     </div>
   </section>
-  <section class="tv-section" id="scores">
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
+  <section class="tv-section" id="compare">
     <div class="tv-wrap">
-      <div class="tv-score-stage">
-        <div class="tv-score-visual"><img src="/assets/products/tempovela/zh-score.webp" alt="TempoVela 离线 MusicXML 与 PDF 乐谱跟拍滚动界面" width="840" height="1826" loading="lazy"></div>
+      <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">离线乐谱舞台</p>
-          <h2>双手留在乐器上，乐谱自己跟着节拍走。</h2>
-          <p class="tv-hero-lead">导入本地 MusicXML、MXL、PDF 或 Guitar Pro 乐谱，连续平滑滚屏引擎实时同步当前 BPM，自动展开反复记号并支持难点小节 A-B 循环。</p>
-          <ul class="tv-spec-list">
-            <li><strong>支持格式</strong><span>本地导入 MusicXML、MXL、PDF 与 Guitar Pro，离线秒开。</span></li>
-            <li><strong>反复展开</strong><span>自动处理房子跳越与反复记号，长曲目连贯演奏不用手翻。</span></li>
-            <li><strong>慢速循环</strong><span>框选难点乐句，先降速到 65% 练稳再逐级加速。</span></li>
-            <li><strong>纯净无扰</strong><span>暗色护眼谱面，零横幅广告、零强制云同步。</span></li>
+          <p class="tv-sec-eyebrow">直白对比</p>
+          <h2>为什么练琴的人会换掉广告节拍器。</h2>
+        </div>
+      </div>
+      <div class="tv-compare">
+        <div class="tv-cmp-card">
+          <h3>常见免费节拍器 App</h3>
+          <ul class="tv-cmp-list">
+            <li><span class="tv-cmp-mark is-bad">×</span><span>刚拿起乐器准备数拍，开屏与插屏视频广告突然爆音打断。</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>普通定时器在 20–40 分钟连续练习或超慢跑中逐渐产生漂移。</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>调音、打拍、看谱分散在三个 App 里，谱架上来回切屏极易分心。</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>几乎没有针对古琴、琵琶、洞箫或口琴压音的专项支持。</span></li>
+          </ul>
+        </div>
+        <div class="tv-cmp-card is-tv">
+          <h3>TempoVela 声学练琴台</h3>
+          <ul class="tv-cmp-list">
+            <li><span class="tv-cmp-mark is-good">✓</span><span>全程零开屏广告、零横幅、零登录墙，点开图标 1 秒进入节拍。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>iOS AVAudioEngine 采样级零漂移调度，内置 180 BPM 超慢跑预设。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>节拍器、±0.1 音分民乐调音、洞箫/口琴压音与离线看谱同屏协同。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>全本地离线运行，麦克风音频与本地乐谱文件绝不上传云端。</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="specs">
     <div class="tv-wrap">
-      <div class="tv-sec-head"><div><p class="tv-sec-eyebrow">硬核规格与免费网页工具</p><h2>先在浏览器里直接体验声学小工具。</h2></div></div>
+      <div class="tv-sec-head">
+        <div>
+          <p class="tv-sec-eyebrow">硬核规格与免费网页工具</p>
+          <h2>电脑前也能直接用我们的免费声学工具。</h2>
+        </div>
+      </div>
       <div class="tv-matrix">
-        <div class="tv-cell"><div class="tv-cell-k">音频引擎</div><h3>零漂移采样调度</h3><p>底层音频时钟精确调度，连续 30 分钟练琴或 180 BPM 超慢跑依然严丝合缝。</p></div>
-        <div class="tv-cell"><div class="tv-cell-k">隐私与离线</div><h3>麦克风仅本地处理</h3><p>音高识别完全在设备端运算，不上传音频、不要求登录、无第三方广告 SDK。</p></div>
-        <div class="tv-cell"><div class="tv-cell-k">免费网页工具</div><h3>无广告网页节拍器</h3><p>电脑前临时需要打拍子？直接打开轻量网页节拍器与 Tap 测速。</p><a href="/tools/ad-free-metronome/">立即使用网页节拍器 →</a></div>
-        <div class="tv-cell"><div class="tv-cell-k">练琴指南</div><h3>洞箫 / 二胡音准练习</h3><p>了解如何配合实时音分指针与节拍器，快速建立稳定的吹奏与按弦肌肉记忆。</p><a href="/guides/xiao-erhu-pitch-metronome-practice/">阅读练习指南 →</a></div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">音频时钟</div>
+          <h3>AVAudioEngine</h3>
+          <p>采样级精准调度，长时间练琴与 180 BPM 超慢跑始终稳定不漂移。</p>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">隐私与离线</div>
+          <h3>100% 本地运行</h3>
+          <p>免注册、无音频上传、无第三方广告追踪 SDK，飞行模式照样全功能可用。</p>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">免费网页工具</div>
+          <h3>无广告网页节拍器</h3>
+          <p>桌面端临时需要打拍或 Tap 测速？直接打开轻量独立网页节拍器。</p>
+          <a href="/tools/ad-free-metronome/">立即打开网页节拍器 →</a>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">练琴指南</div>
+          <h3>洞箫 / 二胡音准训练</h3>
+          <p>了解如何配合实时音分指针与节拍器，快速建立稳定的吹奏与按弦记忆。</p>
+          <a href="/guides/xiao-erhu-pitch-metronome-practice/">阅读练习指南 →</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="faq">
     <div class="tv-wrap tv-bottom-grid">
       <div>
         <p class="tv-sec-eyebrow">常见问答</p>
-        <h2 style="margin:0 0 20px;font-size:28px;letter-spacing:-0.02em;">关于 TempoVela</h2>
+        <h2 style="margin:0 0 20px;font-size:28px;letter-spacing:-0.025em;">关于 TempoVela</h2>
         <div class="tv-faq">
-          <details open><summary>TempoVela 和普通节拍器有什么区别？</summary><p>TempoVela 把节拍器、实时音分调音器和 PDF/MusicXML/Guitar Pro 乐谱库整合在同一块屏幕里，并针对洞箫、二胡和吉他提供离线练习支持，免去来回切屏和开屏广告打断。</p></details>
-          <details><summary>离线状态下可以正常使用吗？</summary><p>可以。节拍合成、麦克风实时测音与本地乐谱打开全部在设备端完成，无需联网或注册账号。</p></details>
-          <details><summary>支持哪些乐谱格式？</summary><p>支持导入 PDF、MusicXML 与 Guitar Pro 乐谱，练琴时可在看谱界面直接调整速度与循环段落。</p></details>
+          <details open>
+            <summary>TempoVela 和普通节拍器有什么区别？</summary>
+            <p>TempoVela 把节拍器、实时音分调音器和 PDF/MusicXML/Guitar Pro 乐谱库整合在同一块屏幕里，并针对洞箫、二胡和吉他提供离线练习支持，免去来回切屏和开屏广告打断。</p>
+          </details>
+          <details>
+            <summary>离线状态下可以正常使用吗？</summary>
+            <p>可以。节拍合成、麦克风实时测音与本地乐谱打开全部在设备端完成，无需联网或注册账号。</p>
+          </details>
+          <details>
+            <summary>支持哪些乐谱格式？</summary>
+            <p>支持导入 PDF、MusicXML 与 Guitar Pro 乐谱，练琴时可在看谱界面直接调整速度与循环段落。</p>
+          </details>
         </div>
       </div>
+
       <aside class="tv-guides">
         <p class="tv-sec-eyebrow">延伸阅读</p>
         <h3>练琴与工具专题</h3>
@@ -164,8 +392,19 @@
         </div>
       </aside>
     </div>
+
+    <div class="tv-wrap">
+      <div class="tv-final-cta">
+        <div>
+          <h2>把真正安静的声学练琴台放上谱架。</h2>
+          <p>前往 App Store 下载 TempoVela iOS 版——零广告、免登录、全离线，打开即练。</p>
+        </div>
+        <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">前往 App Store 下载</a>
+      </div>
+    </div>
   </section>
 </main>
+
 <footer class="tv-footer">
   <div class="tv-wrap tv-footer-inner">
     <span>© Moretea Lab · TempoVela iOS</span>
@@ -176,64 +415,16 @@
     </div>
   </div>
 </footer>
-<script>
-(function () {
-  var bpmEl = document.getElementById('tv-bpm');
-  var toggleBtn = document.getElementById('tv-toggle');
-  var tapBtn = document.getElementById('tv-tap');
-  var leds = Array.prototype.slice.call(document.querySelectorAll('.tv-led'));
-  var presets = Array.prototype.slice.call(document.querySelectorAll('.tv-preset'));
-  if (!bpmEl || !toggleBtn) return;
-  var bpm = 120, playing = false, timer = null, step = 0, audioCtx = null, taps = [];
-  var labelPlay = toggleBtn.getAttribute('data-play') || 'Play';
-  var labelStop = toggleBtn.getAttribute('data-stop') || 'Stop';
-  function clickSound(accent) {
-    try {
-      if (!audioCtx) { var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioCtx = new Ctx(); }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(accent ? 1320 : 880, audioCtx.currentTime);
-      gain.gain.setValueAtTime(accent ? 0.16 : 0.09, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-    } catch (e) {}
-  }
-  function tick() {
-    leds.forEach(function (el, idx) { el.classList.toggle('is-on', idx === step); });
-    clickSound(step === 0);
-    step = (step + 1) % leds.length;
-  }
-  function setBpm(next) {
-    bpm = Math.max(40, Math.min(240, Math.round(next)));
-    bpmEl.textContent = String(bpm);
-    presets.forEach(function (btn) { btn.classList.toggle('is-active', Number(btn.getAttribute('data-bpm')) === bpm); });
-    if (playing) { clearInterval(timer); timer = setInterval(tick, Math.round(60000 / bpm)); }
-  }
-  toggleBtn.addEventListener('click', function () {
-    playing = !playing;
-    if (playing) {
-      step = 0; tick(); timer = setInterval(tick, Math.round(60000 / bpm));
-      toggleBtn.textContent = labelStop; toggleBtn.classList.add('is-playing');
-    } else {
-      clearInterval(timer); timer = null;
-      leds.forEach(function (el) { el.classList.remove('is-on'); });
-      toggleBtn.textContent = labelPlay; toggleBtn.classList.remove('is-playing');
-    }
-  });
-  presets.forEach(function (btn) { btn.addEventListener('click', function () { setBpm(Number(btn.getAttribute('data-bpm'))); }); });
-  if (tapBtn) {
-    tapBtn.addEventListener('click', function () {
-      var now = performance.now();
-      if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
-      taps.push(now); if (taps.length > 5) taps.shift();
-      if (taps.length >= 2) { var avg = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); if (avg > 200) setBpm(60000 / avg); }
-      clickSound(false);
-    });
-  }
-})();
-</script>
+
+<div class="tv-mobile-bar" aria-label="快捷下载">
+  <div class="tv-mobile-bar-meta">
+    <strong>TempoVela iOS</strong>
+    <span>零漂移 · 全离线 · 零广告</span>
+  </div>
+  <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
+</div>
+
+<script defer src="/tempovela.js?v=20270102-v2"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

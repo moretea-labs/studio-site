@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B0A09">
+<meta name="theme-color" content="#080807">
 <title>TempoVela — Metronome, Tuner &amp; Folk Lessons | Moretea Lab</title>
 <meta name="description" content="Zero-drift metronome (180 BPM jog preset), guitar &amp; pipa/guqin tuner, Xiao &amp; G Blues harmonica bend trainer, and offline MusicXML/MXL score follow.">
 <meta name="author" content="Moretea Lab">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tempovela.css?v=20270102-studio">
+<link rel="stylesheet" href="/tempovela.css?v=20270102-v2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TempoVela · Moretea Lab">
 <meta property="og:locale" content="en_US">
@@ -34,14 +34,22 @@
 </head>
 <body>
 <a class="tv-skip" href="#main">Skip to content</a>
+
 <header class="tv-header">
   <div class="tv-wrap tv-header-inner">
     <a class="tv-brand" href="/en/tempovela/">
       <img src="/assets/products/tempovela/icon.webp" alt="TempoVela app icon" width="192" height="192">
-      <span class="tv-brand-meta"><span class="tv-brand-name">TempoVela</span><span class="tv-brand-tag">Studio Practice Bench</span></span>
+      <span class="tv-brand-meta">
+        <span class="tv-brand-name">TempoVela</span>
+        <span class="tv-brand-tag">Acoustic Practice Bench</span>
+      </span>
     </a>
     <nav class="tv-nav" aria-label="Page sections">
-      <a href="#modules">Modules</a><a href="#scores">Score Stage</a><a href="#specs">Specs &amp; Tools</a><a href="#faq">FAQ</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#modules">3-Bay Rack</a>
+      <a href="#compare">Why Switch</a>
+      <a href="#specs">Web Tools</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="tv-header-actions">
       <a class="tv-lang" href="/tempovela/" lang="zh-CN">中文</a>
@@ -49,111 +57,331 @@
     </div>
   </div>
 </header>
+
 <main id="main">
   <section class="tv-hero">
     <div class="tv-wrap tv-hero-grid">
       <div>
-        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>Zero-Drift iOS Instrument · Offline · Ad-Free</div>
-        <h1>Lock the groove. Hear every cent.</h1>
-        <p class="tv-hero-lead">One quiet practice bench for iPhone: sample-accurate metronome with a 180 BPM slow-jog preset, chromatic &amp; folk tuner, Xiao &amp; G Blues harmonica bend trainer, and offline MusicXML/MXL score follow.</p>
-        <div class="tv-console" aria-label="Interactive tempo preview console">
-          <div class="tv-console-top">
-            <span class="tv-console-label">Live Pulse Preview · 4/4 Woodblock</span>
-            <div class="tv-leds" aria-hidden="true"><span class="tv-led is-accent"></span><span class="tv-led"></span><span class="tv-led"></span><span class="tv-led"></span></div>
+        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>iOS Native · AVAudioEngine · 100% Offline · Zero Ads</div>
+        <h1>Lock the groove.<br>Hear every cent.</h1>
+        <p class="tv-hero-lead">Built like a real studio bench for iPhone—sample-accurate metronome with a 180 BPM slow-jog preset, chromatic &amp; folk tuner, Xiao &amp; G Blues harmonica bend trainer, and offline MusicXML/MXL score stage.</p>
+
+        <div class="tv-console" id="tv-console" aria-label="Interactive hardware acoustic console">
+          <div class="tv-console-bar">
+            <div class="tv-mode-tabs" role="tablist" aria-label="Console mode">
+              <button type="button" class="tv-mode-tab is-active" data-mode="metro" role="tab">Metronome</button>
+              <button type="button" class="tv-mode-tab" data-mode="pitch" role="tab">Pitch Pipe</button>
+            </div>
+            <span class="tv-console-status">Web Audio Live Preview</span>
           </div>
-          <div class="tv-console-mid">
-            <div class="tv-bpm-display"><span class="tv-bpm-num" id="tv-bpm">120</span><span class="tv-bpm-unit">BPM</span></div>
-            <div class="tv-console-controls">
-              <button type="button" class="tv-cbtn is-primary" id="tv-toggle" data-play="Play Click" data-stop="Stop">Play Click</button>
-              <button type="button" class="tv-cbtn" id="tv-tap">Tap Tempo</button>
+
+          <div class="tv-pane" data-pane="metro">
+            <div class="tv-oled">
+              <div class="tv-oled-row">
+                <div class="tv-bpm-readout">
+                  <span class="tv-bpm-num" id="tv-bpm">120</span>
+                  <div class="tv-bpm-meta">
+                    <span class="tv-bpm-unit">BPM</span>
+                    <span class="tv-bpm-sig" id="tv-sig-label">4/4</span>
+                  </div>
+                </div>
+                <div class="tv-leds" id="tv-leds" aria-hidden="true"></div>
+              </div>
+              <div class="tv-slider-row">
+                <button type="button" class="tv-jog" id="tv-minus" aria-label="Decrease BPM by 1">−</button>
+                <input type="range" class="tv-range" id="tv-range" min="40" max="240" value="120" aria-label="Tempo BPM slider">
+                <button type="button" class="tv-jog" id="tv-plus" aria-label="Increase BPM by 1">+</button>
+              </div>
+            </div>
+
+            <div class="tv-console-actions">
+              <div class="tv-key-group">
+                <button type="button" class="tv-key is-primary" id="tv-toggle" data-play="Play Click" data-stop="Stop">Play Click</button>
+                <button type="button" class="tv-key" id="tv-tap">Tap Tempo</button>
+              </div>
+              <div class="tv-chip-group" aria-label="Time signature">
+                <button type="button" class="tv-chip-btn tv-sig-btn is-active" data-beats="4">4/4</button>
+                <button type="button" class="tv-chip-btn tv-sig-btn" data-beats="3">3/4</button>
+                <button type="button" class="tv-chip-btn tv-sig-btn" data-beats="6">6/8</button>
+              </div>
+              <div class="tv-chip-group" aria-label="Click voice">
+                <button type="button" class="tv-chip-btn tv-voice-btn is-active" data-voice="wood">Wood</button>
+                <button type="button" class="tv-chip-btn tv-voice-btn" data-voice="rim">Rim</button>
+                <button type="button" class="tv-chip-btn tv-voice-btn" data-voice="ping">Ping</button>
+              </div>
+            </div>
+
+            <div class="tv-chip-group" aria-label="Tempo presets">
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="68">68 · Guqin</button>
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="92">92 · Xiao</button>
+              <button type="button" class="tv-chip-btn tv-preset is-active" data-bpm="120">120 · Studio</button>
+              <button type="button" class="tv-chip-btn tv-preset" data-bpm="180">180 · Slow Jog</button>
             </div>
           </div>
-          <div class="tv-presets">
-            <button type="button" class="tv-preset" data-bpm="72">72 · Xiao / Ballad</button>
-            <button type="button" class="tv-preset is-active" data-bpm="120">120 · Studio</button>
-            <button type="button" class="tv-preset" data-bpm="180">180 · Slow Jog</button>
+
+          <div class="tv-pane" data-pane="pitch" hidden>
+            <div class="tv-oled">
+              <div class="tv-pitch-readout">
+                <span class="tv-pitch-note" id="tv-pitch-note">A4</span>
+                <span class="tv-pitch-hz" id="tv-pitch-hz">440.0 Hz · Tap any note to audition</span>
+              </div>
+            </div>
+            <div class="tv-pitch-grid">
+              <button type="button" class="tv-note-btn" data-note="A4" data-hz="440.0"><strong>A4</strong><span>440 Hz Ref</span></button>
+              <button type="button" class="tv-note-btn" data-note="D4" data-hz="293.66"><strong>D4</strong><span>Xiao G-Key</span></button>
+              <button type="button" class="tv-note-btn" data-note="G4" data-hz="392.0"><strong>G4</strong><span>Erhu / Blues</span></button>
+              <button type="button" class="tv-note-btn" data-note="E2" data-hz="82.41"><strong>E2</strong><span>Guitar 6th</span></button>
+            </div>
           </div>
         </div>
+
         <div class="tv-cta-row">
           <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">Open Full Web Metronome →</a>
+          <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">Full-Screen Web Metronome →</a>
         </div>
       </div>
+
       <div class="tv-hero-stage">
-        <div class="tv-device"><img src="/assets/products/tempovela/en-metronome.webp" alt="TempoVela zero-drift metronome interface on iPhone" width="840" height="1826" fetchpriority="high"></div>
-        <div class="tv-telemetry">
-          <div class="tv-tele-chip"><strong>0.0 ms</strong><span>Audio Drift</span></div>
-          <div class="tv-tele-chip"><strong>180 BPM</strong><span>Jog Preset</span></div>
-          <div class="tv-tele-chip"><strong>100%</strong><span>Offline &amp; Ad-Free</span></div>
+        <div class="tv-device">
+          <img id="tv-hero-img" src="/assets/products/tempovela/en-metronome.webp" alt="TempoVela zero-drift metronome interface on iPhone" width="840" height="1826" fetchpriority="high">
+        </div>
+        <div class="tv-stage-switcher" aria-label="Switch app screen preview">
+          <button type="button" class="tv-stage-btn is-active" data-src="/assets/products/tempovela/en-metronome.webp" data-alt="TempoVela zero-drift metronome interface on iPhone"><strong>01</strong><span>Metronome</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/en-tuner.webp" data-alt="TempoVela high-precision chromatic and folk tuner"><strong>02</strong><span>Tuner</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/en-xiao.webp" data-alt="TempoVela Xiao and G Blues harmonica bend trainer"><strong>03</strong><span>Xiao/Blues</span></button>
+          <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/en-score.webp" data-alt="TempoVela offline MusicXML and PDF score stage"><strong>04</strong><span>Scores</span></button>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
+  <section class="tv-section" id="scenarios">
+    <div class="tv-wrap">
+      <div class="tv-sec-head">
+        <div>
+          <p class="tv-sec-eyebrow">Practice Scenarios</p>
+          <h2>Built for how you actually practice.</h2>
+        </div>
+        <p class="tv-sec-sub">Pick your real session below—every module runs locally on iPhone with zero ads and zero login walls.</p>
+      </div>
+
+      <div class="tv-scenario-tabs" role="tablist" aria-label="Musician practice scenarios">
+        <button type="button" class="tv-sc-tab is-active" data-sc="jog" role="tab">180 BPM Slow Jog &amp; Groove</button>
+        <button type="button" class="tv-sc-tab" data-sc="tuner" role="tab">Guitar, Guqin &amp; Pipa Tuning</button>
+        <button type="button" class="tv-sc-tab" data-sc="wind" role="tab">Xiao &amp; G Blues Harmonica</button>
+        <button type="button" class="tv-sc-tab" data-sc="score" role="tab">Offline MusicXML Score Stage</button>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="jog">
+        <div>
+          <span class="tv-sc-badge">Scenario 01 · Zero-Drift Rhythm Engine</span>
+          <h3>Stay locked at 180 BPM for 45 minutes without a single dropped beat.</h3>
+          <p>Timer-based phone metronomes drift after a few minutes. TempoVela schedules every click directly inside iOS AVAudioEngine—keeping both long slow-jogging runs and demanding subdivision drills rock-solid.</p>
+          <ul class="tv-sc-points">
+            <li><strong>180 Preset</strong><span>One-tap 180 BPM cadence preset for effortless Zone-2 slow jogging.</span></li>
+            <li><strong>Subdivisions</strong><span>Switch quarter, eighth, triplet, and sixteenth accents without stopping.</span></li>
+            <li><strong>Zero Ads</strong><span>No full-screen video interrupting your warm-up or breath rhythm.</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/en-metronome.webp" alt="TempoVela 180 BPM slow-jogging and studio metronome screen" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="tuner" hidden>
+        <div>
+          <span class="tv-sc-badge">Scenario 02 · ±0.1 Cent Pitch Calibration</span>
+          <h3>Tune guitar, guqin, erhu, and custom pipa strings from across the stand.</h3>
+          <p>High-contrast dark hardware dial stays readable in dim rehearsal rooms, with custom folk string templates and adjustable A4 reference pitch.</p>
+          <ul class="tv-sc-points">
+            <li><strong>Folk Presets</strong><span>Built-in standard &amp; alternate tunings for guitar, guqin, pipa, and erhu.</span></li>
+            <li><strong>Fast Lock</strong><span>Low-latency on-device microphone tracking settles cleanly on plucked strings.</span></li>
+            <li><strong>Offline Mic</strong><span>Audio never leaves your iPhone—zero network permission required.</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/en-tuner.webp" alt="TempoVela chromatic and folk string tuner screen" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card" data-sc-card="wind" hidden>
+        <div>
+          <span class="tv-sc-badge">Scenario 03 · Live Intonation Trace</span>
+          <h3>See your bamboo Xiao breath stability and G Blues draw-bend depth live.</h3>
+          <p>Traditional needle tuners jump wildly on wind instruments. TempoVela plots a clear pitch path so you can hold Xiao long tones steady and nail 2nd-position G Blues harmonica bends.</p>
+          <ul class="tv-sc-points">
+            <li><strong>Xiao Mode</strong><span>Dedicated breath-intonation view tailored to bamboo flute overtones.</span></li>
+            <li><strong>Blues Bends</strong><span>Target zones for 2nd-position G Blues harmonica half-step &amp; whole-step bends.</span></li>
+            <li><strong>Ear First</strong><span>Pair live visual feedback with pure reference tones for muscle memory.</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/en-xiao.webp" alt="TempoVela Xiao and harmonica bend trainer screen" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+
+      <div class="tv-scenario-card tv-score-stage" data-sc-card="score" hidden>
+        <div>
+          <span class="tv-sc-badge">Scenario 04 · Hands-Free Offline Score Stage</span>
+          <h3>Import local MusicXML, MXL, PDF, or Guitar Pro scores and follow the beat.</h3>
+          <p>Keep both hands on your instrument. TempoVela renders local scores smoothly, automatically unrolls repeat signs and volta brackets, and lets you loop tough measures at 65% speed.</p>
+          <ul class="tv-sc-points">
+            <li><strong>Formats</strong><span>Native MusicXML, compressed MXL, PDF, and Guitar Pro files stored locally.</span></li>
+            <li><strong>Repeat Logic</strong><span>Automatic repeat unrolling so D.S./D.C. and endings play cleanly in order.</span></li>
+            <li><strong>A–B Loops</strong><span>Isolate a difficult phrase, slow it down, and step BPM up cleanly.</span></li>
+          </ul>
+        </div>
+        <div class="tv-sc-visual">
+          <img src="/assets/products/tempovela/en-score.webp" alt="TempoVela offline MusicXML and PDF score stage screen" width="840" height="1826" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="modules">
     <div class="tv-wrap">
       <div class="tv-sec-head">
-        <div><p class="tv-sec-eyebrow">3-Bay Instrument Rack</p><h2>Built for real acoustics, not generic phone beeps.</h2></div>
-        <p class="tv-sec-sub">Switch from rhythm locking to pitch calibration, folk wind intonation, or guided daily drills without ever leaving the bench.</p>
+        <div>
+          <p class="tv-sec-eyebrow">3-Bay Instrument Rack</p>
+          <h2>Three specialized modules. One quiet bench.</h2>
+        </div>
+        <p class="tv-sec-sub">Every screen is engineered for real dark-stand visibility and zero context switching.</p>
       </div>
+
       <div class="tv-rack">
         <article class="tv-bay">
           <div class="tv-bay-head"><span>BAY 01 · TUNER</span><span>±0.1 CENT</span></div>
-          <div class="tv-bay-body"><h3>Chromatic, Guitar, Guqin &amp; Pipa</h3><p>Real-time microphone pitch needle with custom string presets for guitar, guqin, erhu, and pipa—readable from across a music stand.</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/en-tuner.webp" alt="TempoVela high-precision chromatic and folk instrument tuner" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-body">
+            <h3>Chromatic &amp; Folk Strings</h3>
+            <p>Guitar, guqin, pipa, and erhu custom tunings with instant cent readout and high-contrast stand visibility.</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/en-tuner.webp" alt="TempoVela chromatic and folk tuner bay" width="840" height="1826" loading="lazy">
+          </div>
         </article>
+
         <article class="tv-bay">
-          <div class="tv-bay-head"><span>BAY 02 · WIND &amp; BLUES</span><span>LIVE PITCH</span></div>
-          <div class="tv-bay-body"><h3>Xiao &amp; G Blues Harmonica</h3><p>Dedicated intonation visualizers for bamboo Xiao breath control and 2nd-position G Blues harmonica draw-bend accuracy.</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/en-xiao.webp" alt="TempoVela Xiao and harmonica bend intonation trainer" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-head"><span>BAY 02 · WIND &amp; BLUES</span><span>LIVE TRACE</span></div>
+          <div class="tv-bay-body">
+            <h3>Xiao &amp; G Blues Harmonica</h3>
+            <p>Real-time pitch stability and bend target zones built specifically for expressive wind acoustics.</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/en-xiao.webp" alt="TempoVela Xiao and harmonica trainer bay" width="840" height="1826" loading="lazy">
+          </div>
         </article>
+
         <article class="tv-bay">
-          <div class="tv-bay-head"><span>BAY 03 · DRILLS</span><span>STRUCTURED</span></div>
-          <div class="tv-bay-body"><h3>Guided Rhythm &amp; Folk Lessons</h3><p>Progressive practice routines that pair subdivision training with ear discipline—no account wall, no popup interruptions.</p></div>
-          <div class="tv-bay-screen"><img src="/assets/products/tempovela/en-courses.webp" alt="TempoVela structured practice drills and folk lessons" width="840" height="1826" loading="lazy"></div>
+          <div class="tv-bay-head"><span>BAY 03 · DRILLS</span><span>PROGRESSIVE</span></div>
+          <div class="tv-bay-body">
+            <h3>Guided Rhythm &amp; Folk Lessons</h3>
+            <p>Structured daily routines that build subdivision accuracy and ear discipline—no account wall.</p>
+          </div>
+          <div class="tv-bay-screen">
+            <img src="/assets/products/tempovela/en-courses.webp" alt="TempoVela guided rhythm and folk drills bay" width="840" height="1826" loading="lazy">
+          </div>
         </article>
       </div>
     </div>
   </section>
-  <section class="tv-section" id="scores">
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
+  <section class="tv-section" id="compare">
     <div class="tv-wrap">
-      <div class="tv-score-stage">
-        <div class="tv-score-visual"><img src="/assets/products/tempovela/en-score.webp" alt="TempoVela offline MusicXML and PDF score follower with beat sync" width="840" height="1826" loading="lazy"></div>
+      <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">Offline Score Stage</p>
-          <h2>Hands stay on the instrument. Scores follow the beat.</h2>
-          <p class="tv-hero-lead">Import local MusicXML, MXL, PDF, or Guitar Pro scores and let the continuous scroll engine track your exact tempo—including automatic repeat unrolling and A–B passage loops.</p>
-          <ul class="tv-spec-list">
-            <li><strong>Formats</strong><span>Native MusicXML, compressed MXL, PDF, and Guitar Pro files stored locally on iPhone.</span></li>
-            <li><strong>Repeat Logic</strong><span>Automatic repeat unrolling so volta brackets and D.S./D.C. jumps play cleanly in sequence.</span></li>
-            <li><strong>Looping</strong><span>Pinch a difficult phrase, dial tempo down to 65%, and step up incrementally until clean.</span></li>
-            <li><strong>Zero Clutter</strong><span>Full-bleed dark-friendly canvas with zero banner ads or forced cloud syncing.</span></li>
+          <p class="tv-sec-eyebrow">Honest Comparison</p>
+          <h2>Why musicians ditch ad-bloated metronomes.</h2>
+        </div>
+      </div>
+      <div class="tv-compare">
+        <div class="tv-cmp-card">
+          <h3>Typical Free Metronome Apps</h3>
+          <ul class="tv-cmp-list">
+            <li><span class="tv-cmp-mark is-bad">×</span><span>Full-screen video ads blast out of your phone right before you count in.</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>UI-timer clicks drift off tempo during 20–40 minute practice or slow-jog sessions.</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>Forces you to jump across 3 separate apps for tuner, metronome, and sheet music.</span></li>
+            <li><span class="tv-cmp-mark is-bad">×</span><span>Zero support for guqin, pipa, bamboo Xiao, or G Blues harmonica bend training.</span></li>
+          </ul>
+        </div>
+        <div class="tv-cmp-card is-tv">
+          <h3>TempoVela Practice Bench</h3>
+          <ul class="tv-cmp-list">
+            <li><span class="tv-cmp-mark is-good">✓</span><span>Zero interstitial ads, zero banner clutter, zero login wall—opens straight to the beat.</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>Sample-accurate iOS AVAudioEngine clock with 0.0 ms drift and 180 BPM jog preset.</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>Metronome, ±0.1¢ folk tuner, Xiao/Blues trainer, and MusicXML/PDF scores on one bench.</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>100% offline processing—local microphone pitch detection and local score library.</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="specs">
     <div class="tv-wrap">
-      <div class="tv-sec-head"><div><p class="tv-sec-eyebrow">Technical Sheet &amp; Free Web Tools</p><h2>Try the acoustic utilities right in your browser.</h2></div></div>
+      <div class="tv-sec-head">
+        <div>
+          <p class="tv-sec-eyebrow">Specs &amp; Free Browser Utilities</p>
+          <h2>Use our free acoustic tools right on desktop.</h2>
+        </div>
+      </div>
       <div class="tv-matrix">
-        <div class="tv-cell"><div class="tv-cell-k">Engine</div><h3>Zero-Drift Audio</h3><p>Sample-accurate click scheduling keeps long 30-minute practice and slow-jog sessions locked tight.</p></div>
-        <div class="tv-cell"><div class="tv-cell-k">Privacy</div><h3>Local-Only Mic</h3><p>Pitch detection runs strictly on-device. No sign-in, no audio uploads, no ad trackers.</p></div>
-        <div class="tv-cell"><div class="tv-cell-k">Web Utility 01</div><h3>Ad-Free Metronome</h3><p>Need a quick beat on desktop? Launch our standalone browser metronome with tap tempo.</p><a href="/tools/ad-free-metronome/">Launch Web Metronome →</a></div>
-        <div class="tv-cell"><div class="tv-cell-k">Web Utility 02</div><h3>Chromatic Pitch Pipe</h3><p>Reference A4=440Hz and chromatic tones straight from your desktop browser.</p><a href="/tools/chromatic-tuner-pitch-pipe/">Launch Pitch Pipe →</a></div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">Audio Clock</div>
+          <h3>AVAudioEngine</h3>
+          <p>Sample-accurate click synthesis keeps long runs and dense subdivisions locked tight.</p>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">Privacy</div>
+          <h3>100% On-Device</h3>
+          <p>No sign-in, no microphone uploads, no ad SDKs. Built for quiet offline practice.</p>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">Free Web Tool 01</div>
+          <h3>Ad-Free Metronome</h3>
+          <p>Standalone desktop browser metronome with tap tempo and clean subdivisions.</p>
+          <a href="/tools/ad-free-metronome/">Launch Web Metronome →</a>
+        </div>
+        <div class="tv-cell">
+          <div class="tv-cell-k">Free Web Tool 02</div>
+          <h3>Chromatic Pitch Pipe</h3>
+          <p>Instant A4=440Hz and chromatic reference tones right from your browser.</p>
+          <a href="/tools/chromatic-tuner-pitch-pipe/">Launch Pitch Pipe →</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="tv-ruler" aria-hidden="true"></div>
+
   <section class="tv-section" id="faq">
     <div class="tv-wrap tv-bottom-grid">
       <div>
         <p class="tv-sec-eyebrow">Questions</p>
-        <h2 style="margin:0 0 20px;font-size:28px;letter-spacing:-0.02em;">Practice Bench FAQ</h2>
+        <h2 style="margin:0 0 20px;font-size:28px;letter-spacing:-0.025em;">Practice Bench FAQ</h2>
         <div class="tv-faq">
-          <details open><summary>What makes TempoVela different from a basic metronome?</summary><p>TempoVela combines a distraction-free metronome, a real-time pitch tuner, and a PDF/MusicXML/Guitar Pro score library on one screen—plus dedicated practice support for dongxiao, erhu, and guitar with zero interstitial ads.</p></details>
-          <details><summary>Does TempoVela work completely offline?</summary><p>Yes. Audio click synthesis, microphone pitch detection, and local sheet music rendering all run on-device with no account or internet connection required.</p></details>
-          <details><summary>Which sheet music formats are supported?</summary><p>You can import PDF, MusicXML, MXL, and Guitar Pro files, then adjust tempo and loop hard passages directly inside the score view.</p></details>
+          <details open>
+            <summary>What makes TempoVela different from a basic metronome?</summary>
+            <p>TempoVela combines a distraction-free metronome, a real-time pitch tuner, and a PDF/MusicXML/Guitar Pro score library on one screen—plus dedicated practice support for dongxiao, erhu, and guitar with zero interstitial ads.</p>
+          </details>
+          <details>
+            <summary>Does TempoVela work completely offline?</summary>
+            <p>Yes. Audio click synthesis, microphone pitch detection, and local sheet music rendering all run on-device with no account or internet connection required.</p>
+          </details>
+          <details>
+            <summary>Which sheet music formats are supported?</summary>
+            <p>You can import PDF, MusicXML, MXL, and Guitar Pro files, then adjust tempo and loop hard passages directly inside the score view.</p>
+          </details>
         </div>
       </div>
+
       <aside class="tv-guides">
         <p class="tv-sec-eyebrow">Field Notes</p>
         <h3>Musician Guides</h3>
@@ -164,8 +392,19 @@
         </div>
       </aside>
     </div>
+
+    <div class="tv-wrap">
+      <div class="tv-final-cta">
+        <div>
+          <h2>Put a real practice bench on your music stand.</h2>
+          <p>Download TempoVela for iOS—zero ads, zero account walls, and ready offline in under a second.</p>
+        </div>
+        <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Get TempoVela on App Store</a>
+      </div>
+    </div>
   </section>
 </main>
+
 <footer class="tv-footer">
   <div class="tv-wrap tv-footer-inner">
     <span>© Moretea Lab · TempoVela for iOS</span>
@@ -176,64 +415,16 @@
     </div>
   </div>
 </footer>
-<script>
-(function () {
-  var bpmEl = document.getElementById('tv-bpm');
-  var toggleBtn = document.getElementById('tv-toggle');
-  var tapBtn = document.getElementById('tv-tap');
-  var leds = Array.prototype.slice.call(document.querySelectorAll('.tv-led'));
-  var presets = Array.prototype.slice.call(document.querySelectorAll('.tv-preset'));
-  if (!bpmEl || !toggleBtn) return;
-  var bpm = 120, playing = false, timer = null, step = 0, audioCtx = null, taps = [];
-  var labelPlay = toggleBtn.getAttribute('data-play') || 'Play';
-  var labelStop = toggleBtn.getAttribute('data-stop') || 'Stop';
-  function clickSound(accent) {
-    try {
-      if (!audioCtx) { var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioCtx = new Ctx(); }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(accent ? 1320 : 880, audioCtx.currentTime);
-      gain.gain.setValueAtTime(accent ? 0.16 : 0.09, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-    } catch (e) {}
-  }
-  function tick() {
-    leds.forEach(function (el, idx) { el.classList.toggle('is-on', idx === step); });
-    clickSound(step === 0);
-    step = (step + 1) % leds.length;
-  }
-  function setBpm(next) {
-    bpm = Math.max(40, Math.min(240, Math.round(next)));
-    bpmEl.textContent = String(bpm);
-    presets.forEach(function (btn) { btn.classList.toggle('is-active', Number(btn.getAttribute('data-bpm')) === bpm); });
-    if (playing) { clearInterval(timer); timer = setInterval(tick, Math.round(60000 / bpm)); }
-  }
-  toggleBtn.addEventListener('click', function () {
-    playing = !playing;
-    if (playing) {
-      step = 0; tick(); timer = setInterval(tick, Math.round(60000 / bpm));
-      toggleBtn.textContent = labelStop; toggleBtn.classList.add('is-playing');
-    } else {
-      clearInterval(timer); timer = null;
-      leds.forEach(function (el) { el.classList.remove('is-on'); });
-      toggleBtn.textContent = labelPlay; toggleBtn.classList.remove('is-playing');
-    }
-  });
-  presets.forEach(function (btn) { btn.addEventListener('click', function () { setBpm(Number(btn.getAttribute('data-bpm'))); }); });
-  if (tapBtn) {
-    tapBtn.addEventListener('click', function () {
-      var now = performance.now();
-      if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
-      taps.push(now); if (taps.length > 5) taps.shift();
-      if (taps.length >= 2) { var avg = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); if (avg > 200) setBpm(60000 / avg); }
-      clickSound(false);
-    });
-  }
-})();
-</script>
+
+<div class="tv-mobile-bar" aria-label="Quick download">
+  <div class="tv-mobile-bar-meta">
+    <strong>TempoVela for iOS</strong>
+    <span>Zero-drift · Offline · Ad-Free</span>
+  </div>
+  <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
+</div>
+
+<script defer src="/tempovela.js?v=20270102-v2"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
