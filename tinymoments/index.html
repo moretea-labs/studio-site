@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#FBF7F0">
 <title>小小纪念日 Tiny Moments — 农历生日自动换算与暖色纸感倒数日</title>
-<meta name="description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，纯净无广告。">
+<meta name="description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，支持提前 7 天/前一天提醒，纯净无广告。">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://moretea-lab.tech/tinymoments/">
@@ -13,223 +13,284 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/tinymoments/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/tinymoments/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/tinymoments.css?v=20270102-bespoke">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小小纪念日 · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="小小纪念日 Tiny Moments — 农历生日自动换算与暖色纸感倒数日">
-<meta property="og:description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，纯净无广告。">
+<meta property="og:description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，支持提前 7 天/前一天提醒，纯净无广告。">
 <meta property="og:url" content="https://moretea-lab.tech/tinymoments/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/og-tinymoments-zh.png">
 <meta property="og:image:alt" content="小小纪念日 iPhone 界面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="小小纪念日 Tiny Moments — 农历生日自动换算与暖色纸感倒数日">
-<meta name="twitter:description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，纯净无广告。">
+<meta name="twitter:description" content="把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，支持提前 7 天/前一天提醒，纯净无广告。">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/og-tinymoments-zh.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "小小纪念日", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS", "url": "https://moretea-lab.tech/tinymoments/", "description": "把重要日子温柔地放在桌面：自动换算农历生日与闰月，配备暖色纸感 iPhone 桌面小组件，纯净无广告。", "featureList": "农历生日与闰月自动换算, 暖色纸感桌面小组件, 多节点提前提醒, 纯净无广告", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://apps.apple.com/app/id6796884084"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/"}, {"@type": "ListItem", "position": 2, "name": "小小纪念日", "item": "https://moretea-lab.tech/tinymoments/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"小小纪念日支持农历生日和闰月吗？","acceptedAnswer":{"@type":"Answer","text":"支持。可同时管理公历与农历生日、纪念日和传统节日，自动换算每年的公历提醒日期。"}},{"@type":"Question","name":"可以在桌面或锁屏直接看到倒数日吗？","acceptedAnswer":{"@type":"Answer","text":"可以。通过 iOS 桌面小组件直观展示重要日子的剩余天数或已经走过的天数，打开手机即可看到。"}},{"@type":"Question","name":"有广告或强制登录吗？","acceptedAnswer":{"@type":"Answer","text":"没有。小小纪念日保持轻量、无广告、免注册的使用体验，打开即可添加和查看重要日期。"}}]}</script>
 </head>
-<body class="theme-tinymoments">
-<a class="skip-link" href="#main">跳转到主要内容</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/" aria-label="小小纪念日">
-   <img class="p-brand-icon" src="/assets/products/tinymoments/icon.webp" width="32" height="32" alt="小小纪念日 icon">
-   <span>小小纪念日</span>
-  </a>
-  <nav class="p-nav" aria-label="主导航">
-   <a class="hide-sm" href="https://moretea-lab.tech/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/en/tinymoments/" lang="en">EN</a>
-   <a class="p-nav-cta" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">App Store</a>
-  </nav>
- </div>
+<body class="tm-page">
+<a class="tm-skip" href="#main">跳到正文</a>
+
+<header class="tm-header">
+  <div class="tm-header-inner tm-wrap">
+    <a class="tm-brand" href="/">
+      <img class="tm-brand-icon" src="/assets/products/tinymoments/icon.webp" width="30" height="30" alt="小小纪念日图标">
+      <span>小小纪念日</span>
+      <span class="tm-brand-sep">/</span>
+      <span class="tm-brand-studio">Moretea Lab</span>
+    </a>
+    <nav class="tm-nav" aria-label="主导航">
+      <a href="#desk">小组件预览</a>
+      <a href="#screens">真实界面</a>
+      <a href="#faq">常见问题</a>
+      <a class="tm-lang" href="/en/tinymoments/">EN</a>
+      <a class="tm-nav-cta" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">App Store ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">iPhone · 桌面小组件 · 农历</p>
-    <h1 id="hero-title">重要日子，温柔倒数。</h1>
-    <p class="p-hero-sub">农历生日自动换算，搭配暖色纸感桌面小组件。</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">前往 App Store 下载</a>
-     
+  <section class="tm-hero">
+    <div class="tm-wrap tm-hero-grid">
+      <div>
+        <nav class="tm-breadcrumb" aria-label="面包屑">
+          <a href="https://moretea-lab.tech/">Moretea Lab</a>
+          <span>/</span>
+          <span>小小纪念日</span>
+        </nav>
+        <div class="tm-eyebrow">
+          <img src="/assets/products/tinymoments/icon.webp" width="22" height="22" alt="小小纪念日">
+          <span>Tiny Moments · iPhone</span>
+          <small>农历 · 小组件 · 无广告</small>
+        </div>
+        <h1>重要日子，<em>温柔倒数。</em></h1>
+        <p class="tm-lead">把爸妈的农历生日、纪念日与值得期待的小事安静放在桌面。自动换算每年农历与闰月，提前 7 天和前一天轻声提醒，没有开屏广告，也不用注册账号。</p>
+        <ul class="tm-fact-strip">
+          <li>农历生日与闰月自动换算</li>
+          <li>暖色纸感桌面小组件</li>
+          <li>提前 7 天 / 前一天提醒</li>
+          <li>零广告 · 免登录</li>
+        </ul>
+        <div class="tm-cta-row">
+          <a class="tm-btn tm-btn-primary" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">前往 App Store 免费下载</a>
+          <a class="tm-btn tm-btn-secondary" href="#desk">试玩小组件预览 ↓</a>
+        </div>
+        <div class="tm-qr-card">
+          <img src="/assets/products/tinymoments/qr-appstore.png" width="72" height="72" alt="扫码在 iPhone App Store 打开小小纪念日">
+          <div class="tm-qr-copy">
+            <strong>手机扫码直接安装</strong>
+            <span>iPhone 相机对准二维码，直达 App Store</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-hero-stage">
+        <div class="tm-paper-backdrop">
+          <span class="tm-hero-stamp">纸感 · 无广告</span>
+          <div class="tm-phone" data-zoom-src="/assets/products/tinymoments/zh-days.webp" data-zoom-alt="小小纪念日倒数日主界面">
+            <img src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日倒数日主界面" fetchpriority="high">
+          </div>
+        </div>
+        <p class="tm-hero-caption">点击任意截图可放大查看完整 iPhone 界面</p>
+      </div>
     </div>
-    
-   </div>
-   <div class="p-hero-visual"><div class="p-phone-cluster"><div class="p-phone-shot is-lead" data-zoom-src="/assets/products/tinymoments/zh-days.webp" data-zoom-alt="小小纪念日首页"><img src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日首页" fetchpriority="high"></div><div class="p-phone-shot" data-zoom-src="/assets/products/tinymoments/zh-lunar.webp" data-zoom-alt="小小纪念日农历换算"><img src="/assets/products/tinymoments/zh-lunar.webp" width="600" height="1300" alt="小小纪念日农历换算"></div><div class="p-phone-shot" data-zoom-src="/assets/products/tinymoments/zh-reminders.webp" data-zoom-alt="小小纪念日提醒设置"><img src="/assets/products/tinymoments/zh-reminders.webp" width="600" height="1300" alt="小小纪念日提醒设置"></div></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="点开看看真实界面">
-  <div class="p-switcher-head">
-   <h2>点开看看真实界面</h2>
-   <p>点击左侧场景切换真机画面，点击图片可放大。</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="点开看看真实界面">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/tinymoments/zh-days.webp" data-tab-alt="小小纪念日首页" data-tab-desktop="0"><strong>小小纪念日首页</strong><span>农历生日自动换算，搭配暖色纸感桌面小组件。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/tinymoments/zh-lunar.webp" data-tab-alt="小小纪念日农历换算" data-tab-desktop="0"><strong>小小纪念日农历换算</strong><span>农历生日自动换算，搭配暖色纸感桌面小组件。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/tinymoments/zh-reminders.webp" data-tab-alt="小小纪念日提醒设置" data-tab-desktop="0"><strong>小小纪念日提醒设置</strong><span>农历生日自动换算，搭配暖色纸感桌面小组件。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/tinymoments/zh-all.webp" data-tab-alt="小小纪念日全部事件" data-tab-desktop="0"><strong>全部事件与分类总览</strong><span>正数日、倒数日与纪念日分区清晰排列。</span></button>
-   </div>
-   <div class="p-switcher-stage" data-switcher-stage>
-    <img src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日首页" data-switcher-img data-zoom-src="/assets/products/tinymoments/zh-days.webp" data-zoom-alt="小小纪念日首页">
-    <span class="p-zoom-chip">点击放大 ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="tm-section tm-section-soft" id="desk">
+    <div class="tm-wrap">
+      <div class="tm-section-head reveal">
+        <p class="tm-kicker">Interactive Preview Desk</p>
+        <h2>试着在纸感卡片上放一个重要日子</h2>
+        <p>切换常用场景、公历/农历模式和提前提醒时间，看看桌面小组件如何替你记着。</p>
+      </div>
 
- <section class="p-showcases wrap" aria-label="产品界面展示">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>农历生日，每年自动算对</h2><p>支持传统农历与闰月，不用每年自己翻日历算今年是公历哪一天。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/tinymoments/zh-lunar.webp" data-zoom-alt="小小纪念日农历生日换算"><img src="/assets/products/tinymoments/zh-lunar.webp" width="600" height="1300" alt="小小纪念日农历生日换算" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>提前 7 天、前一天，准时提醒</h2><p>为家人生日和纪念日设好缓冲提醒，不再事到临头才匆忙准备。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/tinymoments/zh-reminders.webp" data-zoom-alt="小小纪念日多节点提醒"><img src="/assets/products/tinymoments/zh-reminders.webp" width="600" height="1300" alt="小小纪念日多节点提醒" loading="lazy" decoding="async"></div></article>
- </section>
+      <div class="tm-desk reveal" id="tm-desk" data-lang="zh">
+        <div class="tm-desk-controls">
+          <div>
+            <span class="tm-control-label">选择场景</span>
+            <div class="tm-chip-row">
+              <button class="tm-chip" type="button" data-tm-preset="mom" aria-pressed="true">妈妈农历生日</button>
+              <button class="tm-chip" type="button" data-tm-preset="anniv" aria-pressed="false">结婚纪念日</button>
+              <button class="tm-chip" type="button" data-tm-preset="met" aria-pressed="false">在一起的天数</button>
+              <button class="tm-chip" type="button" data-tm-preset="dragon" aria-pressed="false">端午节回家</button>
+            </div>
+          </div>
 
- <section class="p-bento-wrap wrap reveal" aria-label="更多特性">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>农历与闰月换算</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>暖色纸感小组件</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>多节点提前提醒</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>纯净无广告</strong></li></ul>
- </section>
+          <div>
+            <span class="tm-control-label">自定义标题（可选）</span>
+            <div class="tm-desk-input-row">
+              <input type="text" data-tm-title-input placeholder="比如：外婆农历寿辰、提车纪念日…" maxlength="20">
+            </div>
+          </div>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>别错过任何一个值得庆祝的日子。</h2>
-   <p>打开 App Store 即可免费下载。</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">前往 App Store 下载</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / 常见问题</p><h2>使用小小纪念日前，常见疑问解答。</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>小小纪念日支持农历生日和闰月吗？</summary><p>支持。可同时管理公历与农历生日、纪念日和传统节日，自动换算每年的公历提醒日期。</p></details>
-    <details><summary>可以在桌面或锁屏直接看到倒数日吗？</summary><p>可以。通过 iOS 桌面小组件直观展示重要日子的剩余天数或已经走过的天数，打开手机即可看到。</p></details>
-    <details><summary>有广告或强制登录吗？</summary><p>没有。小小纪念日保持轻量、无广告、免注册的使用体验，打开即可添加和查看重要日期。</p></details>
-   </div>
-  </div>
- </section>
- <section class="seo-section wrap" aria-label="延伸指南与免费工具">
-  <div class="seo-head">
-   <p class="seo-kicker">GUIDES &amp; TOOLS / 延伸指南与免费工具</p>
-   <h2>在线农历换算与提醒指南</h2>
-  </div>
-  <div class="seo-related">
-   <a class="seo-related-card" href="/guides/lunar-birthday-countdown-reminder/"><strong>免费在线公历 ↔ 农历生日倒数换算器</strong><span>快速计算今年与下次农历生日对应的公历日期和剩余天数，并了解闰月提醒设置。</span></a>
-  </div>
- </section>
+          <div>
+            <span class="tm-control-label">历法规则</span>
+            <div class="tm-seg" role="group" aria-label="历法规则">
+              <button type="button" data-tm-mode="lunar" aria-pressed="true">农历自动换算</button>
+              <button type="button" data-tm-mode="solar" aria-pressed="false">公历日期</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="tm-control-label">提醒节点</span>
+            <div class="tm-seg" role="group" aria-label="提醒节点">
+              <button type="button" data-tm-lead="7" aria-pressed="true">提前 7 天</button>
+              <button type="button" data-tm-lead="1" aria-pressed="false">提前 1 天</button>
+              <button type="button" data-tm-lead="0" aria-pressed="false">当天早上</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tm-widget-stage" aria-live="polite">
+          <div class="tm-widget-card">
+            <div class="tm-widget-top">
+              <span class="tm-widget-badge" data-tm-w-badge>农历自动换算</span>
+              <span class="tm-widget-date" data-tm-w-date>2027-01-20</span>
+            </div>
+            <h3 class="tm-widget-title" data-tm-w-title>妈妈农历生日</h3>
+            <div class="tm-widget-count">
+              <span class="tm-widget-num" data-tm-w-num>18</span>
+              <span class="tm-widget-unit" data-tm-w-unit>天后</span>
+            </div>
+            <p class="tm-widget-sub" data-tm-w-sub>农历腊月廿二 → 今年对应公历日期，无需手动查万年历</p>
+          </div>
+          <div class="tm-reminder-pill" data-tm-w-rem>
+            <strong>已开启本地提醒</strong><span>提前 7 天 09:00 提醒</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-section" id="screens">
+    <div class="tm-wrap">
+      <div class="tm-section-head reveal">
+        <p class="tm-kicker">Real App Screenshots</p>
+        <h2>点开看看真实界面</h2>
+        <p>所有画面均来自小小纪念日 iPhone 真实渲染截图，所见即所得。</p>
+      </div>
+
+      <div class="tm-switcher reveal">
+        <div class="tm-tab-list" role="tablist" aria-label="界面切换">
+          <button class="tm-tab-btn" type="button" role="tab" aria-selected="true" data-tm-tab data-src="/assets/products/tinymoments/zh-days.webp" data-alt="小小纪念日 · 重要日子列表">
+            <strong>重要日子 · 一眼看清</strong>
+            <span>暖色纸感排版区分即将到来与已过去，打开就看到最挂念的那一天。</span>
+          </button>
+          <button class="tm-tab-btn" type="button" role="tab" aria-selected="false" data-tm-tab data-src="/assets/products/tinymoments/zh-all.webp" data-alt="小小纪念日 · 全部纪念日汇总">
+            <strong>全部纪念日 · 清晰归档</strong>
+            <span>生日、纪念日、传统节日放在一起，不臃肿也不杂乱。</span>
+          </button>
+          <button class="tm-tab-btn" type="button" role="tab" aria-selected="false" data-tm-tab data-src="/assets/products/tinymoments/zh-lunar.webp" data-alt="小小纪念日 · 农历生日与闰月换算">
+            <strong>农历换算 · 告别手算</strong>
+            <span>录入一次农历日期，每年自动匹配对应公历，稳妥处理闰月规则。</span>
+          </button>
+          <button class="tm-tab-btn" type="button" role="tab" aria-selected="false" data-tm-tab data-src="/assets/products/tinymoments/zh-reminders.webp" data-alt="小小纪念日 · 多节点提前提醒">
+            <strong>提前提醒 · 从容准备</strong>
+            <span>支持提前 7 天、前一天和当天早上通知，有足够时间订蛋糕或寄礼物。</span>
+          </button>
+        </div>
+
+        <div class="tm-stage-frame">
+          <div class="tm-phone">
+            <img data-tm-stage-img data-zoom-src="/assets/products/tinymoments/zh-days.webp" data-zoom-alt="小小纪念日 · 重要日子列表" src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日 · 重要日子列表" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-section tm-section-soft">
+    <div class="tm-wrap">
+      <div class="tm-section-head reveal">
+        <p class="tm-kicker">Why Keepsake Paper</p>
+        <h2>为什么很多人卸载了满屏弹窗的倒数日</h2>
+      </div>
+      <div class="tm-pillars reveal">
+        <article class="tm-pillar">
+          <div class="tm-pillar-num">01 / LUNAR</div>
+          <h3>农历生日不再算错</h3>
+          <p>家人长辈习惯过农历，普通日历和英文倒数日软件往往不支持闰月与逐年换算。小小纪念日内置完整农历循环规则，记一次就省心很多年。</p>
+        </article>
+        <article class="tm-pillar">
+          <div class="tm-pillar-num">02 / QUIET</div>
+          <h3>零开屏广告与社交噪音</h3>
+          <p>打开只是你的日子，没有摇一摇跳转、没有付费弹窗轰炸，也没有强迫登录。桌面小组件像一张安静贴在书桌前的纸条。</p>
+        </article>
+        <article class="tm-pillar">
+          <div class="tm-pillar-num">03 / TIMING</div>
+          <h3>留出准备礼物的提前量</h3>
+          <p>当天才弹出来的提醒常常来不及订花或改行程。提前 7 天与前一天两道温柔提醒，让你从容安排每一次相聚。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-section" id="faq">
+    <div class="tm-wrap tm-faq-grid reveal">
+      <div>
+        <p class="tm-kicker">FAQ / 常见问题</p>
+        <h2 style="margin:0 0 12px;font-family:var(--tm-font-serif);font-size:clamp(26px,3vw,36px);line-height:1.22;">使用小小纪念日前，常见疑问解答。</h2>
+        <p style="margin:0;color:var(--tm-ink-2);font-size:15px;">更多农历生日换算技巧：<a href="/guides/lunar-birthday-countdown-reminder/" style="color:var(--tm-terracotta);font-weight:600;text-decoration:none;">在线农历换算与提醒指南 →</a></p>
+      </div>
+      <div class="tm-faq-list">
+        <details open>
+          <summary>小小纪念日支持农历生日和闰月吗？</summary>
+          <p>支持。你可以同时记录公历和农历生日、纪念日与传统节日，软件每年会自动完成公历日期换算，并正确处理闰月情形。</p>
+        </details>
+        <details>
+          <summary>可以在桌面或锁屏直接看到倒数日吗？</summary>
+          <p>可以。添加暖色纸感桌面小组件后，无需打开 App 就能一眼看到即将到来的倒数日与已过去的纪念天数。</p>
+        </details>
+        <details>
+          <summary>有广告或强制登录吗？</summary>
+          <p>没有。小小纪念日保持轻量、纯净无广告，打开即可记录，无需注册账号。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-section" style="padding-top:16px;">
+    <div class="tm-wrap">
+      <div class="tm-closing reveal">
+        <div>
+          <h2>别错过任何一个值得庆祝的日子。</h2>
+          <p>免费在 App Store 下载小小纪念日，把最挂念的日期安静放在桌面。</p>
+          <a class="tm-btn tm-btn-primary" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">App Store 免费下载 ↗</a>
+        </div>
+        <div class="tm-closing-qr">
+          <img src="/assets/products/tinymoments/qr-appstore.png" width="112" height="112" alt="扫码下载小小纪念日">
+          <span>iPhone 扫码安装</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/">Moretea Lab</a>
-   
-   <a href="/en/">EN</a>
+<footer class="tm-footer">
+  <div class="tm-wrap tm-footer-inner">
+    <span>© 2027 Moretea Lab</span>
+    <div class="tm-footer-links">
+      <a href="/guides/lunar-birthday-countdown-reminder/">农历换算与提醒指南</a>
+      <a href="https://moretea-lab.tech/">Moretea Lab 首页</a>
+      <a href="/en/tinymoments/">English</a>
+      <a href="/en/">EN Hub</a>
+    </div>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="小小纪念日">
- <div class="p-mobile-dock-info"><strong>小小纪念日</strong><span>iPhone · 桌面小组件 · 农历</span></div>
- <a class="p-mobile-dock-btn" href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">App Store ↗</a>
+
+<aside class="tm-mobile-dock" aria-label="小小纪念日">
+  <div><strong>小小纪念日</strong><span>iPhone · 农历 · 小组件</span></div>
+  <a href="https://apps.apple.com/app/id6796884084" target="_blank" rel="noopener">App Store ↗</a>
 </aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="放大预览">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="关闭">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日首页" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
+
+<dialog class="tm-lightbox" id="tm-lightbox" aria-label="放大查看截图">
+  <button class="tm-lightbox-close" type="button" data-tm-lb-close aria-label="关闭">×</button>
+  <img src="/assets/products/tinymoments/zh-days.webp" width="600" height="1300" alt="小小纪念日界面" data-tm-lb-img>
+  <p data-tm-lb-cap></p>
 </dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
-
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/tinymoments.js?v=20270102-bespoke"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
