@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f7f7f3"/><path d="M32 10v44M10 32h44M16 16l32 32M48 16L16 48" stroke="#507658" stroke-width="6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Moretea Lab">
+  <rect width="128" height="128" rx="28" fill="#16221b"/>
+  <path d="M36 62c0-18.5 14-34 38-38 2 22-8.5 41-29 45.5-5.5 1.2-9-2-9-7.5z" fill="#f5f3ec"/>
+  <path d="M92 54c0 22-14.5 38-39 42-2.2-15.5 4.2-29 17.5-36.5 6.8-3.8 14.5-5.5 21.5-5.5z" fill="#7ba383"/>
+  <path d="M34 86c16-14 34-23 56-29" fill="none" stroke="#16221b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="88" cy="34" r="7" fill="#d8cfbc"/>
+</svg>
