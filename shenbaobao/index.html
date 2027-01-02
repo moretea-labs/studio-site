@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F6F8FC">
-<title>肾宝保 — 腹透、血透与慢性肾病日常记录 App</title>
-<meta name="description" content="面向腹膜透析、血液透析与慢性肾病患者的 iPhone 日常健康记录工具，本地隐私保存超滤、血压、化验趋势与用药。">
+<meta name="theme-color" content="#f4f8fa">
+<title>肾宝保 — 腹透、血透、慢性肾病与肾移植日常记录 App</title>
+<meta name="description" content="面向慢性肾病、腹膜透析、血液透析与肾移植的 iPhone 日常健康记录 App，支持水入出与净超滤计算、化验单离线识别、用药余量提醒与一页复诊汇总，数据仅存本地。">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://moretea-lab.tech/shenbaobao/">
@@ -13,225 +13,439 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/shenbaobao/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/shenbaobao/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/shenbaobao.css?v=20270102">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="肾宝保 · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="肾宝保 — 腹透、血透与慢性肾病日常记录 App">
-<meta property="og:description" content="面向腹膜透析、血液透析与慢性肾病患者的 iPhone 日常健康记录工具，本地隐私保存超滤、血压、化验趋势与用药。">
+<meta property="og:title" content="肾宝保 — 腹透、血透、慢性肾病与肾移植日常记录 App">
+<meta property="og:description" content="面向慢性肾病、腹膜透析、血液透析与肾移植的 iPhone 日常健康记录 App，支持水入出与净超滤计算、化验单离线识别、用药余量提醒与一页复诊汇总，数据仅存本地。">
 <meta property="og:url" content="https://moretea-lab.tech/shenbaobao/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/og-shenbaobao-zh.png">
-<meta property="og:image:alt" content="肾宝保 iPhone 界面">
+<meta property="og:image:alt" content="肾宝保 iPhone 透析与肾病记录界面">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="肾宝保 — 腹透、血透与慢性肾病日常记录 App">
-<meta name="twitter:description" content="面向腹膜透析、血液透析与慢性肾病患者的 iPhone 日常健康记录工具，本地隐私保存超滤、血压、化验趋势与用药。">
+<meta name="twitter:title" content="肾宝保 — 腹透、血透、慢性肾病与肾移植日常记录 App">
+<meta name="twitter:description" content="面向慢性肾病、腹膜透析、血液透析与肾移植的 iPhone 日常健康记录 App，支持水入出与净超滤计算、化验单离线识别、用药余量提醒与一页复诊汇总，数据仅存本地。">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/og-shenbaobao-zh.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "肾宝保", "applicationCategory": "MedicalApplication", "operatingSystem": "iOS", "url": "https://moretea-lab.tech/shenbaobao/", "description": "面向腹膜透析、血液透析与慢性肾病患者的 iPhone 日常健康记录工具，本地隐私保存超滤、血压、化验趋势与用药。", "featureList": "腹透与血透超滤记录, 血压与体重趋势, 化验指标对比, 本地隐私存储", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://apps.apple.com/app/id6771288893"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/"}, {"@type": "ListItem", "position": 2, "name": "肾宝保", "item": "https://moretea-lab.tech/shenbaobao/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"肾宝保可以记录哪些日常数据？","acceptedAnswer":{"@type":"Answer","text":"支持记录每日饮水与尿量平衡、腹膜透析灌入引流与净超滤量、血透前后体重血压，以及肌酐、血钾、血磷等复查化验指标。"}},{"@type":"Question","name":"健康数据会上传到第三方服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。肾宝保采用本地优先存储策略，无需强制登录账号，无开屏广告，所有记录默认留在你的设备中。"}},{"@type":"Question","name":"复诊时怎么把日常记录整理给医生？","acceptedAnswer":{"@type":"Answer","text":"在肾宝保内可直接按日期范围汇总每日水入出净差值、晨起体重波动、透析超滤与血钾/血磷/肌酐等指标，导出整洁的复诊 PDF 摘要带去门诊沟通。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"肾宝保","softwareVersion":"1.1.0","applicationCategory":"MedicalApplication","operatingSystem":"iOS","url":"https://moretea-lab.tech/shenbaobao/","description":"面向慢性肾病、腹膜透析、血液透析与肾移植的 iPhone 日常健康记录 App，支持水入出与净超滤计算、化验单离线识别、用药余量提醒与一页复诊汇总，数据仅存本地。","featureList":["慢性肾病、腹透、血透与肾移植 4 种模式","饮水尿量与腹透灌入引流净超滤自动汇总","血肌酐、血钾、血磷等化验单离线识别与趋势曲线","日常用药排程、余量扣减与换液复查提醒","一页复诊摘要导出与 Apple Watch / 桌面小组件","纯本地离线存储，无需账号且无开屏广告"],"publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"downloadUrl":"https://apps.apple.com/app/id6771288893"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"肾宝保","item":"https://moretea-lab.tech/shenbaobao/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"肾宝保可以记录哪些日常数据？","acceptedAnswer":{"@type":"Answer","text":"支持慢性肾病、腹膜透析、血液透析与肾移植 4 种模式，可记录每日饮水与尿量平衡、腹透灌入引流与净超滤量、血透前后体重血压、肌酐/血钾/血磷等化验趋势，以及每日服药与药盒余量。"}},{"@type":"Question","name":"化验单需要手动一个个数字敲进去吗？","acceptedAnswer":{"@type":"Answer","text":"不用。肾宝保内置化验单离线 OCR 识别，拍下复查化验单后在本机直接提取常见肾病指标并自动绘制连续曲线，也支持手动微调和单位切换（µmol/L 与 mg/dL）。"}},{"@type":"Question","name":"复诊时怎么把日常记录整理给医生？","acceptedAnswer":{"@type":"Answer","text":"可按日期范围一键生成一页复诊摘要，汇总每日水入出净差值、晨起体重波动、透析超滤与血钾/血磷/肌酐等指标，方便在门诊直接出示或保存打印。"}},{"@type":"Question","name":"健康数据会上传到第三方服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。肾宝保采用本地优先存储策略，无需强制登录账号，无开屏广告，所有记录默认留在你的设备中。"}}]}</script>
 </head>
-<body class="theme-shenbaobao">
-<a class="skip-link" href="#main">跳转到主要内容</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/" aria-label="肾宝保">
-   <img class="p-brand-icon" src="/assets/products/shenbaobao/icon.webp" width="32" height="32" alt="肾宝保 icon">
-   <span>肾宝保</span>
-  </a>
-  <nav class="p-nav" aria-label="主导航">
-   <a class="hide-sm" href="https://moretea-lab.tech/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/en/shenbaobao/" lang="en">EN</a>
-   <a class="p-nav-cta" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">App Store</a>
-  </nav>
- </div>
+<body class="sbb-page">
+<a class="sbb-skip" href="#main">跳转到主要内容</a>
+
+<header class="sbb-header">
+  <div class="sbb-wrap sbb-header-inner">
+    <a class="sbb-brand" href="/shenbaobao/" aria-label="肾宝保">
+      <img class="sbb-brand-icon" src="/assets/products/shenbaobao/icon.webp" width="30" height="30" alt="肾宝保图标">
+      <span>肾宝保</span>
+      <span class="sbb-brand-sep">/</span>
+      <span class="sbb-brand-studio">Moretea Lab</span>
+    </a>
+    <nav class="sbb-nav" aria-label="主导航">
+      <a href="#modes">四种模式</a>
+      <a href="#desk">在线试算</a>
+      <a href="#features">核心功能</a>
+      <a href="#faq">FAQ</a>
+      <a href="/">Moretea Lab</a>
+      <a class="sbb-lang" href="/en/shenbaobao/" lang="en">EN</a>
+      <a class="sbb-nav-cta" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">App Store ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">iPhone · 腹透 · 血透 · 慢病</p>
-    <h1 id="hero-title">透析与日常，一屏清楚。</h1>
-    <p class="p-hero-sub">超滤、血压、化验趋势与用药提醒，数据全部留在本地。</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">前往 App Store 下载</a>
-     
+  <section class="sbb-hero" aria-labelledby="hero-title">
+    <div class="sbb-wrap sbb-hero-grid">
+      <div>
+        <div class="sbb-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><span>肾宝保</span></div>
+        <div class="sbb-eyebrow">
+          <img src="/assets/products/shenbaobao/icon.webp" width="26" height="26" alt="肾宝保应用图标">
+          <span>iOS · 腹透 · 血透 · CKD · 肾移植</span>
+          <small>v1.1.0 · 纯本地无广告</small>
+        </div>
+        <h1 id="hero-title">控水、超滤与复查趋势，<em>一屏记清楚</em>。</h1>
+        <p class="sbb-lead">把每日饮水尿量、腹透灌入引流、血透体重血压、用药余量与化验单曲线放进同一个本地档案。复诊时直接生成一页问诊摘要，不用再在纸本和手机相册里来回翻找。</p>
+        <ul class="sbb-pill-list">
+          <li>4 种肾病护理模式</li>
+          <li>水入出 &amp; 腹透净超滤</li>
+          <li>化验单离线识别</li>
+          <li>一页复诊摘要</li>
+          <li>Apple Watch &amp; 桌面小组件</li>
+        </ul>
+        <div class="sbb-cta-row" id="download">
+          <a class="sbb-btn sbb-btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">前往 App Store 下载 ↗</a>
+          <a class="sbb-btn sbb-btn-secondary" href="#desk">在线试算水入出</a>
+          <button type="button" class="sbb-qr-pill" data-zoom-src="/assets/products/shenbaobao/qr-appstore.png" data-zoom-alt="肾宝保 App Store 下载二维码" data-zoom-title="iPhone 扫码下载肾宝保" data-zoom-sub="使用 iPhone 相机扫描直达 App Store · 支持 iOS · 7 天免费体验">
+            <img src="/assets/products/shenbaobao/qr-appstore.png" width="44" height="44" alt="肾宝保 App Store 下载二维码">
+            <div>
+              <strong>iPhone 扫码安装</strong>
+              <span>点击放大二维码</span>
+            </div>
+          </button>
+        </div>
+        <div class="sbb-trust-strip">
+          <span><i class="sbb-trust-dot" aria-hidden="true"></i>新用户 7 天免费体验</span>
+          <span><i class="sbb-trust-dot" aria-hidden="true"></i>数据仅存本地，无需账号</span>
+          <span><i class="sbb-trust-dot" aria-hidden="true"></i>支持 µmol/L 与 mg/dL 自动换算</span>
+        </div>
+      </div>
+
+      <div class="sbb-stage-card">
+        <div class="sbb-phone-shell">
+          <div class="sbb-phone-screen" data-sbb-stage-zoom data-zoom-src="/assets/products/shenbaobao/home.webp" data-zoom-alt="肾宝保首页透析与水入出概览" data-zoom-title="每日概览与水入出" data-zoom-sub="饮水、尿量、腹透净超滤与体重血压集中呈现，打开即可核对。">
+            <img data-sbb-stage-img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保首页透析与水入出概览" fetchpriority="high">
+            <span class="sbb-zoom-badge">点击放大 ↗</span>
+          </div>
+        </div>
+        <div class="sbb-stage-caption">
+          <strong data-sbb-stage-title>每日概览与水入出</strong>
+          <p data-sbb-stage-desc>饮水、尿量、腹透净超滤与体重血压集中呈现，打开即可核对（点击截图可放大）。</p>
+        </div>
+        <div class="sbb-screen-tabs" role="tablist" aria-label="切换肾宝保真机界面">
+          <button type="button" class="sbb-screen-tab" role="tab" aria-selected="true"
+            data-src="/assets/products/shenbaobao/home.webp"
+            data-alt="肾宝保首页透析与水入出概览"
+            data-title="每日概览与水入出"
+            data-desc="饮水、尿量、腹透净超滤与体重血压集中呈现，打开即可核对（点击截图可放大）。">今日概览</button>
+          <button type="button" class="sbb-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/shenbaobao/trends.webp"
+            data-alt="肾宝保化验指标趋势曲线"
+            data-title="化验指标趋势曲线"
+            data-desc="肌酐、血钾、血磷与尿素氮连续成图，复查对比比翻纸质化验单更直接。">化验趋势</button>
+          <button type="button" class="sbb-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/shenbaobao/medication.webp"
+            data-alt="肾宝保用药管理与余量记录界面"
+            data-title="用药排程与药盒余量"
+            data-desc="按早中晚与隔日周期打卡服药，同步记录剩余片数，快吃完提前备药。">用药管理</button>
+          <button type="button" class="sbb-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/shenbaobao/reminders.webp"
+            data-alt="肾宝保换液与复查本地提醒界面"
+            data-title="换液、吃药与复查提醒"
+            data-desc="按个人透析与复查节律设置本地周期提醒，关键节点更稳妥。">周期提醒</button>
+        </div>
+      </div>
     </div>
-    
-   </div>
-   <div class="p-hero-visual"><div class="p-phone-cluster"><div class="p-phone-shot is-lead" data-zoom-src="/assets/products/shenbaobao/home.webp" data-zoom-alt="肾宝保首页透析概览"><img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保首页透析概览" fetchpriority="high"></div><div class="p-phone-shot" data-zoom-src="/assets/products/shenbaobao/trends.webp" data-zoom-alt="肾宝保化验与趋势"><img src="/assets/products/shenbaobao/trends.webp" width="600" height="1300" alt="肾宝保化验与趋势"></div></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="点开看看真实界面">
-  <div class="p-switcher-head">
-   <h2>点开看看真实界面</h2>
-   <p>点击左侧场景切换真机画面，点击图片可放大。</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="点开看看真实界面">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/shenbaobao/home.webp" data-tab-alt="肾宝保首页透析概览" data-tab-desktop="0"><strong>肾宝保首页透析概览</strong><span>超滤、血压、化验趋势与用药提醒，数据全部留在本地。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/shenbaobao/trends.webp" data-tab-alt="肾宝保化验与趋势" data-tab-desktop="0"><strong>肾宝保化验与趋势</strong><span>超滤、血压、化验趋势与用药提醒，数据全部留在本地。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/shenbaobao/medication.webp" data-tab-alt="肾宝保用药管理界面" data-tab-desktop="0"><strong>用药与每日记录，一屏核对</strong><span>日常服药、超滤出入量与体重血压集中管理，复诊时直接打开给医生看。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/shenbaobao/reminders.webp" data-tab-alt="肾宝保透析与用药提醒界面" data-tab-desktop="0"><strong>换液、吃药与复查，按时提醒</strong><span>按个人透析节律设定本地周期提醒，不打扰也更不易遗漏。</span></button>
-   </div>
-   <div class="p-switcher-stage" data-switcher-stage>
-    <img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保首页透析概览" data-switcher-img data-zoom-src="/assets/products/shenbaobao/home.webp" data-zoom-alt="肾宝保首页透析概览">
-    <span class="p-zoom-chip">点击放大 ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="sbb-section sbb-reveal" id="modes" aria-labelledby="modes-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">4 CARE MODES / 四种护理模式</p>
+        <h2 id="modes-title">按你的阶段切换界面，只显示真正要记的项目。</h2>
+        <p>不必被无关字段打扰，切换护理模式即可自动匹配对应的指标单位、记录入口与复诊汇总项。</p>
+      </div>
+      <div class="sbb-modes-grid">
+        <article class="sbb-mode-card">
+          <span class="sbb-mode-tag">PD · 腹膜透析</span>
+          <h3>灌入引流与净超滤</h3>
+          <p>逐袋记录腹透液浓度、灌入量与引流量，自动累加全天净超滤与尿量，快速核对每日水入出净差值。</p>
+        </article>
+        <article class="sbb-mode-card">
+          <span class="sbb-mode-tag">HD · 血液透析</span>
+          <h3>透析前后体重与控水</h3>
+          <p>记录透析间期体重增长、脱水量与透析前后血压，帮助掌握干体重区间与每日饮水上限。</p>
+        </article>
+        <article class="sbb-mode-card">
+          <span class="sbb-mode-tag">CKD · 慢性肾病</span>
+          <h3>指标趋势与规律服药</h3>
+          <p>长期追踪血肌酐、eGFR、尿蛋白、血压与日常饮水，结合服药打卡把每次复查变化连成曲线。</p>
+        </article>
+        <article class="sbb-mode-card">
+          <span class="sbb-mode-tag">TX · 肾移植</span>
+          <h3>准时服药与复查档案</h3>
+          <p>把免疫抑制剂准时打卡、药盒余量、体温血压与血药浓度/化验单统一归档，复诊沟通一目了然。</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
- <section class="p-showcases wrap" aria-label="产品界面展示">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>超滤和血压，记完就算好</h2><p>腹透灌入排出、血透脱水与早晚血压一屏录入，复诊打开就能给医生看。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/shenbaobao/home.webp" data-zoom-alt="肾宝保每日记录界面"><img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保每日记录界面" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>肌酐、血钾、磷钙趋势一眼看清</h2><p>把每次化验单记成连续曲线，指标波动比翻纸质化验单更直观。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/shenbaobao/trends.webp" data-zoom-alt="肾宝保指标趋势曲线"><img src="/assets/products/shenbaobao/trends.webp" width="600" height="1300" alt="肾宝保指标趋势曲线" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal"><div class="p-showcase-copy"><h2>用药与每日记录，一屏核对</h2><p>日常服药、超滤出入量与体重血压集中管理，复诊时直接打开给医生看。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/shenbaobao/medication.webp" data-zoom-alt="肾宝保用药管理界面"><img src="/assets/products/shenbaobao/medication.webp" width="840" height="1826" alt="肾宝保用药管理界面" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>换液、吃药与复查，按时提醒</h2><p>按个人透析节律设定本地周期提醒，不打扰也更不易遗漏。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/shenbaobao/reminders.webp" data-zoom-alt="肾宝保透析与用药提醒界面"><img src="/assets/products/shenbaobao/reminders.webp" width="840" height="1826" alt="肾宝保透析与用药提醒界面" loading="lazy" decoding="async"></div></article>
- </section>
+  <section class="sbb-section sbb-section-alt sbb-reveal" id="desk" aria-labelledby="desk-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">INTERACTIVE DESK / 在线体验核心计算</p>
+        <h2 id="desk-title">点几下试试：水入出、腹透净超滤与一页复诊摘要。</h2>
+        <p>数据全部在当前浏览器本地演算，不上传任何内容；安装 iPhone 版后可同步到 Apple Watch 与桌面小组件。</p>
+      </div>
+      <div class="sbb-desk" data-sbb-desk>
+        <div class="sbb-desk-top">
+          <div class="sbb-desk-tabs" role="group" aria-label="选择演示模式">
+            <button type="button" class="sbb-desk-tab" data-sbb-mode="pd" aria-pressed="true">腹膜透析 (PD)</button>
+            <button type="button" class="sbb-desk-tab" data-sbb-mode="ckd" aria-pressed="false">慢性肾病控水 (CKD)</button>
+          </div>
+          <button type="button" class="sbb-desk-reset" data-sbb-reset>重置示例数据</button>
+        </div>
 
- <section class="p-bento-wrap wrap reveal" aria-label="更多特性">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>腹透 / 血透记录</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>关键化验趋势</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>日常用药提醒</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>数据仅存本地</strong></li></ul>
- </section>
+        <div class="sbb-desk-grid">
+          <div>
+            <div class="sbb-metrics-row">
+              <div class="sbb-metric-box">
+                <small>今日总入量</small>
+                <strong data-sbb-intake>850 mL</strong>
+              </div>
+              <div class="sbb-metric-box is-teal">
+                <small data-sbb-uf-label>腹透累计净超滤</small>
+                <strong data-sbb-uf>+750 mL</strong>
+              </div>
+              <div class="sbb-metric-box is-teal" data-sbb-net-box>
+                <small>水入出净差值</small>
+                <strong data-sbb-net>-350 mL</strong>
+              </div>
+            </div>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>把复杂记录，留给顺手的工具。</h2>
-   <p>无需注册账号，打开即用。</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">前往 App Store 下载</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / 常见问题</p><h2>使用肾宝保前，常见疑问解答。</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>肾宝保可以记录哪些日常数据？</summary><p>支持记录每日饮水与尿量平衡、腹膜透析灌入引流与净超滤量、血透前后体重血压，以及肌酐、血钾、血磷等复查化验指标。</p></details>
-    <details><summary>健康数据会上传到第三方服务器吗？</summary><p>不会。肾宝保采用本地优先存储策略，无需强制登录账号，无开屏广告，所有记录默认留在你的设备中。</p></details>
-    <details><summary>复诊时怎么把日常记录整理给医生？</summary><p>在肾宝保内可直接按日期范围汇总每日水入出净差值、晨起体重波动、透析超滤与血钾/血磷/肌酐等指标，导出整洁的复诊 PDF 摘要带去门诊沟通。</p></details>
-   </div>
-  </div>
- </section>
- <section class="seo-section wrap" aria-label="延伸指南与免费工具">
-  <div class="seo-head">
-   <p class="seo-kicker">GUIDES &amp; TOOLS / 延伸指南与免费工具</p>
-   <h2>日常计算工具与相关健康应用</h2>
-  </div>
-  <div class="seo-related">
-   <a class="seo-related-card" href="/guides/dialysis-fluid-balance-tracking/"><strong>免费在线水入出与腹透净超滤计算器</strong><span>纯浏览器本地算术换算，整理每日饮水、尿量与腹透灌入引流差值。</span></a>
-   <a class="seo-related-card" href="/tools/egfr-creatinine-converter/"><strong>血肌酐 µmol/L ↔ mg/dL 换算与 eGFR 计算器</strong><span>全中文免登录，支持 CKD-EPI 2021 估算、常用化验单单位互转与本机复查趋势记录。</span></a>
-   <a class="seo-related-card" href="/avela/"><strong>一服药 Avela</strong><span>适合隔天服药、多时段剂量与药盒余量扣减提醒的离线用药助手。</span></a>
-  </div>
- </section>
+            <div class="sbb-budget-card">
+              <div class="sbb-budget-head">
+                <strong>今日饮水上限进度</strong>
+                <span data-sbb-budget-text>850 / 1500 mL (57%)</span>
+              </div>
+              <div class="sbb-bar-track"><div class="sbb-bar-fill" data-sbb-bar></div></div>
+            </div>
+
+            <div class="sbb-action-group">
+              <span class="sbb-action-label">快捷记录饮水 / 汤粥入量</span>
+              <div class="sbb-chip-row">
+                <button type="button" class="sbb-chip-btn" data-add-intake="150">+150 mL 一杯温水</button>
+                <button type="button" class="sbb-chip-btn" data-add-intake="250">+250 mL 汤/牛奶</button>
+                <button type="button" class="sbb-chip-btn" data-add-intake="100">+100 mL 水果含水</button>
+              </div>
+            </div>
+
+            <div class="sbb-action-group">
+              <span class="sbb-action-label">记录今日尿量</span>
+              <div class="sbb-chip-row">
+                <button type="button" class="sbb-chip-btn" data-add-urine="150">+150 mL 尿量</button>
+                <button type="button" class="sbb-chip-btn" data-add-urine="250">+250 mL 尿量</button>
+              </div>
+            </div>
+
+            <div class="sbb-action-group" data-sbb-pd-group>
+              <span class="sbb-action-label">添加一袋腹透换液（灌入 → 引流）</span>
+              <div class="sbb-chip-row">
+                <button type="button" class="sbb-chip-btn" data-add-exchange="1" data-fill="2000" data-drain="2350">2000 → 2350 mL (+350 UF)</button>
+                <button type="button" class="sbb-chip-btn" data-add-exchange="1" data-fill="2000" data-drain="2450">2000 → 2450 mL (+450 UF)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sbb-visit-card">
+            <div class="sbb-visit-head">
+              <strong>一页复诊摘要实时预览</strong>
+              <span class="sbb-visit-pill">LOCAL PREVIEW</span>
+            </div>
+            <pre class="sbb-visit-pre" data-sbb-summary></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-reveal" id="features" aria-labelledby="features-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">CORE CAPABILITIES / 核心能力</p>
+        <h2 id="features-title">为真实复诊场景而设计，不靠复杂表格折腾自己。</h2>
+      </div>
+      <div class="sbb-feat-grid">
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">01 / FLUID &amp; UF</div>
+          <h3>饮水、尿量与超滤自动算清</h3>
+          <p>录入每袋腹透灌入与引流量，或血透前后体重，自动计算累计净超滤与当日水入出差值，不用手算加减。</p>
+        </article>
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">02 / OFFLINE LAB OCR</div>
+          <h3>化验单离线识别与趋势曲线</h3>
+          <p>拍照即可在本机识别血肌酐、血钾、血磷、血红蛋白等常见项目，自动连成历史趋势图，支持 µmol/L 与 mg/dL 单位切换。</p>
+        </article>
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">03 / ONE-PAGE SUMMARY</div>
+          <h3>免费生成一页问诊摘要</h3>
+          <p>按日期范围自动汇总控水、超滤、体重血压与化验变化，生成整洁的一页摘要图或 PDF，门诊直接递给医生看。</p>
+        </article>
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">04 / MEDS &amp; STOCK</div>
+          <h3>多时段用药与余量提醒</h3>
+          <p>把降压药、磷结合剂、钙剂或抗排异药物按时段排好，打卡同步扣减余量，快吃完提前提醒开药。</p>
+        </article>
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">05 / WATCH &amp; WIDGETS</div>
+          <h3>Apple Watch 与桌面小组件</h3>
+          <p>喝完水或换完液抬腕、点桌即可记一笔，不用反复解锁打开层层菜单，更容易长期坚持。</p>
+        </article>
+        <article class="sbb-feat-card">
+          <div class="sbb-feat-num">06 / LOCAL-FIRST</div>
+          <h3>纯本地隐私，无开屏广告</h3>
+          <p>无需注册登录账号，没有开屏广告与信息流干扰，你的透析和化验档案默认保存在自己的设备上。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-section-alt sbb-reveal" aria-labelledby="gallery-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">REAL SCREENS / 真机界面一览</p>
+        <h2 id="gallery-title">四张真机截图，点击任意一张查看大图。</h2>
+      </div>
+      <div class="sbb-gallery-grid">
+        <article class="sbb-shot-card">
+          <div class="sbb-shot-frame" data-zoom-src="/assets/products/shenbaobao/home.webp" data-zoom-alt="肾宝保每日记录界面" data-zoom-title="每日记录与超滤概览" data-zoom-sub="水入出、超滤与血压一屏核对">
+            <img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保每日记录界面" loading="lazy" decoding="async">
+          </div>
+          <div><strong>今日透析与水入出</strong><span>灌入引流、饮水尿量与血压一屏看清。</span></div>
+        </article>
+        <article class="sbb-shot-card">
+          <div class="sbb-shot-frame" data-zoom-src="/assets/products/shenbaobao/trends.webp" data-zoom-alt="肾宝保化验指标趋势曲线" data-zoom-title="化验指标趋势曲线" data-zoom-sub="肌酐、血钾、血磷连续变化">
+            <img src="/assets/products/shenbaobao/trends.webp" width="600" height="1300" alt="肾宝保化验指标趋势曲线" loading="lazy" decoding="async">
+          </div>
+          <div><strong>化验单连续趋势</strong><span>肌酐、血钾、血磷波动比翻纸单更直观。</span></div>
+        </article>
+        <article class="sbb-shot-card">
+          <div class="sbb-shot-frame" data-zoom-src="/assets/products/shenbaobao/medication.webp" data-zoom-alt="肾宝保用药管理界面" data-zoom-title="日常用药与余量管理" data-zoom-sub="按时段打卡与库存预警">
+            <img src="/assets/products/shenbaobao/medication.webp" width="840" height="1826" alt="肾宝保用药管理界面" loading="lazy" decoding="async">
+          </div>
+          <div><strong>用药打卡与余量</strong><span>日常服药与透析记录放进同一档案。</span></div>
+        </article>
+        <article class="sbb-shot-card">
+          <div class="sbb-shot-frame" data-zoom-src="/assets/products/shenbaobao/reminders.webp" data-zoom-alt="肾宝保换液与用药提醒界面" data-zoom-title="换液、服药与复查提醒" data-zoom-sub="按个人节律设定本地周期提醒">
+            <img src="/assets/products/shenbaobao/reminders.webp" width="840" height="1826" alt="肾宝保换液与用药提醒界面" loading="lazy" decoding="async">
+          </div>
+          <div><strong>换液与复查提醒</strong><span>按个人节律设定本地周期提醒。</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-reveal" id="compare" aria-labelledby="compare-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">COMPARISON / 对比传统记录方式</p>
+        <h2 id="compare-title">比起纸质腹透本和微信备忘录，省在哪里？</h2>
+      </div>
+      <div class="sbb-table-wrap">
+        <table class="sbb-table">
+          <thead>
+            <tr>
+              <th>日常记录场景</th>
+              <th>纸质腹透本 / 表格</th>
+              <th>手机备忘录 / 微信</th>
+              <th class="is-sbb">肾宝保 iOS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>腹透净超滤与水入出</td>
+              <td>每袋手动减法，月底难统计</td>
+              <td>纯文字堆叠，无法自动累加</td>
+              <td class="is-sbb">录入自动算净超滤与每日水差值</td>
+            </tr>
+            <tr>
+              <td>复查化验单对比</td>
+              <td>一沓纸单来回翻找</td>
+              <td>相册截图分散，看不出曲线</td>
+              <td class="is-sbb">离线 OCR 录入 + 指标连续趋势图</td>
+            </tr>
+            <tr>
+              <td>门诊快速汇报</td>
+              <td>医生现场逐页翻本子</td>
+              <td>临时口述容易漏掉几天数据</td>
+              <td class="is-sbb">免费生成一页复诊摘要直接出示</td>
+            </tr>
+            <tr>
+              <td>隐私与广告</td>
+              <td>纸本易丢或忘带</td>
+              <td>容易与日常聊天混淆</td>
+              <td class="is-sbb">纯本地离线保存，免注册零开屏广告</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-section-alt sbb-reveal" id="faq" aria-labelledby="faq-title">
+    <div class="sbb-wrap sbb-faq-grid">
+      <div>
+        <p class="sbb-kicker">FAQ / 常见问题</p>
+        <h2 id="faq-title">下载肾宝保前，常见疑问解答。</h2>
+      </div>
+      <div class="sbb-faq-list">
+        <details open>
+          <summary>肾宝保可以记录哪些日常数据？</summary>
+          <p>支持慢性肾病、腹膜透析、血液透析与肾移植 4 种模式，可记录每日饮水与尿量平衡、腹透灌入引流与净超滤量、血透前后体重血压、肌酐/血钾/血磷等化验趋势，以及每日服药与药盒余量。</p>
+        </details>
+        <details>
+          <summary>化验单需要手动一个个数字敲进去吗？</summary>
+          <p>不用。肾宝保内置化验单离线 OCR 识别，拍下复查化验单后在本机直接提取常见肾病指标并自动绘制连续曲线，也支持手动微调和单位切换（µmol/L 与 mg/dL）。</p>
+        </details>
+        <details>
+          <summary>复诊时怎么把日常记录整理给医生？</summary>
+          <p>在肾宝保内可按日期范围一键生成一页复诊摘要，汇总每日水入出净差值、晨起体重波动、透析超滤与血钾/血磷/肌酐等指标，方便在门诊直接出示或保存打印。</p>
+        </details>
+        <details>
+          <summary>健康数据会上传到第三方服务器吗？</summary>
+          <p>不会。肾宝保采用本地优先存储策略，无需强制登录账号，无开屏广告，所有记录默认留在你的设备中。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-reveal" aria-labelledby="tools-title">
+    <div class="sbb-wrap">
+      <div class="sbb-section-head">
+        <p class="sbb-kicker">FREE TOOLS &amp; GUIDES / 免费在线工具与指南</p>
+        <h2 id="tools-title">先用免费网页工具换算，或查看相关健康应用</h2>
+      </div>
+      <div class="sbb-related-grid">
+        <a class="sbb-related-card" href="/guides/dialysis-fluid-balance-tracking/"><strong>免费在线水入出与腹透净超滤计算器</strong><span>纯浏览器本地算术换算，整理每日饮水、尿量与腹透灌入引流差值。</span></a>
+        <a class="sbb-related-card" href="/tools/egfr-creatinine-converter/"><strong>血肌酐 µmol/L ↔ mg/dL 换算与 eGFR 计算器</strong><span>全中文免登录，支持 CKD-EPI 2021 估算、常用化验单单位互转与本机复查趋势记录。</span></a>
+        <a class="sbb-related-card" href="/avela/"><strong>一服药 Avela</strong><span>适合隔天服药、多时段剂量与药盒余量扣减提醒的离线用药助手。</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbb-section sbb-reveal" aria-label="下载肾宝保">
+    <div class="sbb-wrap">
+      <div class="sbb-closing">
+        <div class="sbb-closing-copy">
+          <h2>把每天的控水、超滤与化验，整理成复诊能直接递给医生的一页。</h2>
+          <p>新用户享 7 天免费体验，无需注册账号，数据仅存本地。</p>
+          <a class="sbb-btn sbb-btn-primary" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">前往 App Store 下载 ↗</a>
+        </div>
+        <button type="button" class="sbb-closing-qr" data-zoom-src="/assets/products/shenbaobao/qr-appstore.png" data-zoom-alt="肾宝保 App Store 下载二维码" data-zoom-title="iPhone 扫码下载肾宝保" data-zoom-sub="使用 iPhone 相机扫描，直达 App Store 页面">
+          <img src="/assets/products/shenbaobao/qr-appstore.png" width="82" height="82" alt="肾宝保 App Store 下载二维码">
+          <div>
+            <strong>iPhone 扫码直达 App Store</strong>
+            <span>点击放大 · 适用于 iOS</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/">Moretea Lab</a>
-   <a href="/shenbaobao/support/">技术支持</a><a href="/shenbaobao/privacy/">隐私政策</a>
-   <a href="/en/">EN</a>
+<footer class="sbb-footer">
+  <div class="sbb-wrap sbb-footer-inner">
+    <a class="sbb-footer-brand" href="/">moretea<span>.</span>lab</a>
+    <nav class="sbb-footer-links" aria-label="站点链接">
+      <a href="/">Moretea Lab</a>
+      <a href="/shenbaobao/support/">技术支持</a>
+      <a href="/shenbaobao/privacy/">隐私政策</a>
+      <a href="/avela/">一服药 Avela</a>
+      <a href="/en/">EN</a>
+    </nav>
+    <small>© 2027 Moretea Lab</small>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="肾宝保">
- <div class="p-mobile-dock-info"><strong>肾宝保</strong><span>iPhone · 腹透 · 血透 · 慢病</span></div>
- <a class="p-mobile-dock-btn" href="https://apps.apple.com/app/id6771288893" target="_blank" rel="noopener">App Store ↗</a>
-</aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="放大预览">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="关闭">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/shenbaobao/home.webp" width="600" height="1300" alt="肾宝保首页透析概览" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
-</dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
+<div class="sbb-modal" data-sbb-modal aria-hidden="true" role="dialog" aria-label="图片放大预览">
+  <div class="sbb-modal-card">
+    <button type="button" class="sbb-modal-close" data-sbb-modal-close aria-label="关闭">×</button>
+    <img data-sbb-modal-img src="/assets/products/shenbaobao/qr-appstore.png" width="420" height="420" alt="肾宝保 App Store 二维码">
+    <strong data-sbb-modal-title></strong>
+    <p data-sbb-modal-sub></p>
+  </div>
+</div>
 
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/shenbaobao.js?v=20270102"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

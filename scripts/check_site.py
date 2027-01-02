@@ -186,7 +186,7 @@ def check_shenbaobao(source, url, lang):
     check(any(a.get("href") == "/shenbaobao/privacy/" for a in parsed.links), "Shenbaobao privacy policy: " + source)
     boundary = ("iOS" in html and "本地" in html) if lang == "zh-CN" else ("iOS" in html and "local" in html.lower())
     check(boundary, "Shenbaobao compatibility and local-first boundary: " + source)
-    check('class="p-showcases wrap"' in html and 'p-stage-band' in html and 'p-switcher-band' in html, "Shenbaobao visual-first sections: " + source)
+    check('/shenbaobao.css' in html and 'sbb-desk' in html and 'qr-appstore.png' in html, "Shenbaobao bespoke layout and desktop QR: " + source)
     expected_language_link = "/en/" if lang == "zh-CN" else "/"
     check(any(a.get("href") == expected_language_link for a in parsed.links), "Shenbaobao language switch: " + source)
     for a in parsed.links:
