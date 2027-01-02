@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F7F8">
-<title>Forge — Local-First MCP Runtime &amp; macOS Workbench</title>
-<meta name="description" content="Open-source local-first MCP runtime and native macOS workbench for bounded shell, Git, browser, and device automation.">
+<meta name="theme-color" content="#0B0D10">
+<title>Forge — Local-First MCP Execution Runtime &amp; macOS Workbench</title>
+<meta name="description" content="Open-source local-first MCP execution runtime and native macOS workbench for scoped shell, multi-repo Git, Chrome automation, and auditable approvals.">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://moretea-lab.tech/en/forge/">
@@ -13,214 +13,419 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/forge/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/forge/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/forge.css?v=20270102-runtime">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Forge · Moretea Lab">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Forge — Local-First MCP Execution Runtime &amp; Native macOS Workbench">
-<meta property="og:description" content="Open-source local-first MCP runtime and native macOS workbench for bounded shell, Git, browser, and device automation.">
+<meta property="og:title" content="Forge — Local-First MCP Execution Runtime &amp; macOS Workbench">
+<meta property="og:description" content="Open-source local-first MCP execution runtime and native macOS workbench for scoped shell, multi-repo Git, Chrome automation, and auditable approvals.">
 <meta property="og:url" content="https://moretea-lab.tech/en/forge/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
 <meta property="og:image:alt" content="Forge macOS Workbench">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forge — Local-First MCP Execution Runtime &amp; Native macOS Workbench">
-<meta name="twitter:description" content="Open-source local-first MCP runtime and native macOS workbench for bounded shell, Git, browser, and device automation.">
+<meta name="twitter:title" content="Forge — Local-First MCP Execution Runtime &amp; macOS Workbench">
+<meta name="twitter:description" content="Open-source local-first MCP execution runtime and native macOS workbench for scoped shell, multi-repo Git, Chrome automation, and auditable approvals.">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/forge-og-en.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://moretea-lab.tech/en/forge/", "description": "Open-source local-first MCP runtime and native macOS workbench for bounded shell, Git, browser, and device automation.", "featureList": "Local-first MCP runtime, Repo checkout isolation, Native Chrome control, Auditable approvals", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "softwareVersion": "v1.9.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://moretea-lab.tech/en/forge/", "description": "Open-source local-first MCP execution runtime and native macOS workbench for scoped shell, multi-repo Git, Chrome automation, and auditable approvals.", "featureList": "Local-first MCP runtime, OpenAI Secure MCP Tunnel, Repo and worktree isolation, Native Chrome and macOS desktop automation, Apple and App Store Connect workflows, Auditable approvals", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "softwareVersion": "v1.9.0"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/en/"}, {"@type": "ListItem", "position": 2, "name": "Forge", "item": "https://moretea-lab.tech/en/forge/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Forge built for?","acceptedAnswer":{"@type":"Answer","text":"Forge is a local-first MCP runtime and native macOS workbench that unifies multi-repo command execution, process observability, and typed plugin actions."}},{"@type":"Question","name":"Do repositories and commands stay on my Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. Forge orchestrates your local repositories and plugins directly on macOS with explicit permission boundaries."}},{"@type":"Question","name":"Who gets the most out of Forge?","acceptedAnswer":{"@type":"Answer","text":"Solo developers and small teams juggling multiple iOS, macOS, and web repositories who want structured builds, checks, and agent-ready workflows in one place."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Forge built for?", "acceptedAnswer": {"@type": "Answer", "text": "Forge is a local-first, model-agnostic AI orchestration and MCP execution runtime with a native macOS workbench for scoped shell execution, multi-repo Git workflows, Chrome automation, and Apple development."}}, {"@type": "Question", "name": "Do I need a separate API key for ChatGPT, Claude, or Codex?", "acceptedAnswer": {"@type": "Answer", "text": "No. When connecting an external MCP controller, your existing plan and session limits apply. In the native desktop client, you can also bring any OpenAI-, Responses-, or Anthropic-compatible API endpoint or local Ollama models."}}, {"@type": "Question", "name": "Do repositories, commands, and policy boundaries stay on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Canonical Runtime stays local on macOS. Read/write grants are explicit and expiring, and hard boundaries around secrets, destructive actions, and outside-workspace access remain enforced even under Full Access."}}, {"@type": "Question", "name": "How does Forge connect safely to ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Running forge setup configure --controller chatgpt --tunnel auto prioritizes OpenAI Secure MCP Tunnel: the Canonical Runtime remains private behind a loopback OAuth Gateway connected outbound via the official tunnel-client."}}]}</script>
 </head>
-<body class="theme-forge">
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/en/" aria-label="Forge">
-   <span class="p-brand-mark" aria-hidden="true">⌘</span>
-   <span>Forge</span>
-  </a>
-  <nav class="p-nav" aria-label="Primary navigation">
-   <a class="hide-sm" href="https://moretea-lab.tech/en/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/forge/" lang="zh-CN">中文</a>
-   <a class="p-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
-  </nav>
- </div>
+<body class="fg-page">
+<a class="fg-skip" href="#main">Skip to content</a>
+
+<header class="fg-header">
+  <div class="fg-wrap fg-header-inner">
+    <a class="fg-brand" href="/en/forge/" aria-label="Forge">
+      <span class="fg-brand-mark" aria-hidden="true">⌘</span>
+      <span>Forge</span>
+      <span class="fg-ver-pill">v1.9.0</span>
+    </a>
+    <nav class="fg-nav" aria-label="Page navigation">
+      <a href="#sandbox">Policy Sandbox</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#screens">Screens</a>
+      <a href="#install">Quickstart</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://moretea-lab.tech/en/">Moretea Lab ↗</a>
+    </nav>
+    <div class="fg-nav-actions">
+      <a class="fg-lang" href="/forge/" lang="zh-CN">中文</a>
+      <a class="fg-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">macOS · Open Source MCP Runtime · v1.9.0</p>
-    <h1 id="hero-title">Local execution for AI agents.</h1>
-    <p class="p-hero-sub">Run shell commands, Git repos, and Chrome automation inside clear, auditable guardrails.</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">View on GitHub</a>
-     
+  <section class="fg-hero" aria-labelledby="hero-title">
+    <div class="fg-wrap fg-hero-grid">
+      <div>
+        <p class="fg-kicker"><span class="fg-kicker-dot" aria-hidden="true"></span>macOS · Open-Source MCP Runtime · v1.9.0</p>
+        <h1 id="hero-title">AI decides. Forge executes locally on your Mac.</h1>
+        <p class="fg-hero-sub">Connect ChatGPT, Claude, Codex, or local Ollama models to permission-scoped shell processes, multi-repo Git worktrees, signed-in Chrome tabs, and Apple developer workflows—with auditable logs.</p>
+        <div class="fg-cta-row">
+          <a class="fg-btn fg-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="fg-btn fg-btn-ghost" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Read Docs ↗</a>
+        </div>
+        <div class="fg-cli-card" aria-label="Install commands">
+          <div class="fg-cli-tabs">
+            <div class="fg-cli-tablist" role="tablist" aria-label="Install method">
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="true" data-cli-tab data-cli-cmd="npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup">npm</button>
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="false" data-cli-cmd="forge setup configure --controller chatgpt --tunnel auto &amp;&amp; forge setup next">ChatGPT Tunnel</button>
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="false" data-cli-cmd="git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge">Source</button>
+            </div>
+          </div>
+          <div class="fg-cli-body">
+            <pre class="fg-cli-code"><span class="fg-cli-prompt">$</span><code data-cli-code>npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup</code></pre>
+            <button class="fg-copy-btn" type="button" data-cli-copy data-copy="npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup" data-copied-label="Copied ✓">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg-frame-shell">
+        <div class="fg-frame-bar">
+          <div class="fg-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="fg-frame-title">forge-workbench — macOS native</span>
+          <button class="fg-frame-zoom-btn" type="button" data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench">Zoom ↗</button>
+        </div>
+        <div class="fg-frame-media" data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench">
+          <img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" fetchpriority="high">
+        </div>
+        <div class="fg-frame-telemetry">
+          <span><span class="fg-tel-ok">●</span> Runtime: loopback</span>
+          <span>Tunnel: OpenAI Secure MCP</span>
+          <span>Policy: Scoped + Auditable</span>
+        </div>
+      </div>
     </div>
-    <div class="p-cli-box"><code>git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge</code><button class="p-copy-btn" type="button" data-copy="git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge" data-copied-label="Copied ✓">Copy</button></div>
-   </div>
-   <div class="p-hero-visual"><div class="p-desktop-frame" data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench"><img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" fetchpriority="high"></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="Explore real screens">
-  <div class="p-switcher-head">
-   <h2>Explore real screens</h2>
-   <p>Switch views on the left or tap any screen to zoom.</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="Explore real screens">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/forge/workbench-en.webp" data-tab-alt="Forge macOS Workbench" data-tab-desktop="1"><strong>Forge macOS Workbench</strong><span>Run shell commands, Git repos, and Chrome automation inside clear, auditable guardrails.</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/forge/gui-final.webp" data-tab-alt="Forge browser and GUI automation" data-tab-desktop="1"><strong>Automate your real Chrome tabs</strong><span>Attach to your signed-in macOS Chrome profile for real multi-step workflows.</span></button>
-   </div>
-   <div class="p-switcher-stage is-desktop" data-switcher-stage>
-    <img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" data-switcher-img data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench">
-    <span class="p-zoom-chip">Tap to zoom ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="fg-section" id="sandbox" aria-labelledby="sandbox-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Interactive Policy Sandbox</p>
+        <h2 id="sandbox-title">Ask for outcomes, not raw tool scripts</h2>
+        <p>Inspect four real workflows to see how Forge routes prompts into typed capabilities, enforces explicit boundaries, and records local audit traces.</p>
+      </div>
+      <div class="fg-sim-grid">
+        <div class="fg-sim-list" role="tablist" aria-label="Execution scenarios">
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="true" data-sim-btn
+            data-sim-prompt-val="“Clean up these generated files, run the project checks, commit the fix, and remove the worktree.”"
+            data-sim-cap-val="execute_command + git.worktree"
+            data-sim-scope-val="repo:moretea-studio-site (isolated)"
+            data-sim-verdict-val="ALLOWED · repo-scoped"
+            data-sim-verdict-cls="is-allow"
+            data-sim-trace-val="[[&quot;00:00.12&quot;, &quot;policy.check  scope=repo:moretea-studio-site  grant=rw-expiring&quot;, &quot;t-ok&quot;], [&quot;00:00.41&quot;, &quot;git.worktree  created isolated checkout wt/fix-nav-scroll&quot;, &quot;&quot;], [&quot;00:01.88&quot;, &quot;process.run   npm test -> exit 0 (14/14 passed, handle attached)&quot;, &quot;t-ok&quot;], [&quot;00:02.15&quot;, &quot;git.commit    committed fix & removed temporary worktree&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>Repo Fix &amp; Worktree Cleanup</strong><span class="fg-sim-badge is-allow">ALLOWED</span></div>
+            <span>Edits inside an isolated worktree, keeps long test commands attached, commits, and cleans up.</span>
+          </button>
 
- <section class="p-showcases wrap" aria-label="Product showcase">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>Scoped by repo, approved by you</h2><p>Isolate checkouts, inspect live process logs, and gate sensitive actions explicitly.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge workbench overview"><img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge workbench overview" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>Automate your real Chrome tabs</h2><p>Attach to your signed-in macOS Chrome profile for real multi-step workflows.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/forge/gui-final.webp" data-zoom-alt="Forge browser and GUI automation"><img src="/assets/products/forge/gui-final.webp" width="1600" height="1000" alt="Forge browser and GUI automation" loading="lazy" decoding="async"></div></article>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“Open the web app in Chrome, test this flow, capture evidence, and hand off if 2FA appears.”"
+            data-sim-cap-val="plugin.computer.run_steps"
+            data-sim-scope-val="chrome:signed-in-profile (tab #14)"
+            data-sim-verdict-val="HANDOFF · human-in-loop"
+            data-sim-verdict-cls="is-handoff"
+            data-sim-trace-val="[[&quot;00:00.09&quot;, &quot;plugin.computer  attached to signed-in macOS Chrome tab #14&quot;, &quot;t-ok&quot;], [&quot;00:00.74&quot;, &quot;browser.dom      read form state & captured verification screenshot&quot;, &quot;&quot;], [&quot;00:01.30&quot;, &quot;policy.handoff   payment / 2FA step detected -> handed off to user&quot;, &quot;t-warn&quot;], [&quot;00:01.31&quot;, &quot;audit.log        screenshot & trace persisted locally&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>Signed-In Chrome Native Attach</strong><span class="fg-sim-badge is-handoff">HANDOFF</span></div>
+            <span>Reuses your real Chrome or Vivaldi session and pauses cleanly when human verification is required.</span>
+          </button>
 
- <section class="p-bento-wrap wrap reveal" aria-label="Highlights">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Local MCP Runtime</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Checkout Isolation</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Real Chrome Attach</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Auditable Logs</strong></li></ul>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“Run iOS simulator tests and check the latest TestFlight build for any release blockers.”"
+            data-sim-cap-val="plugin.ios + plugin.app_store_connect"
+            data-sim-scope-val="apple-workflow (read + build)"
+            data-sim-verdict-val="ALLOWED · typed provider"
+            data-sim-verdict-cls="is-allow"
+            data-sim-trace-val="[[&quot;00:00.18&quot;, &quot;plugin.ios       xcodebuild test (iPhone 16 Simulator) -> PASS&quot;, &quot;t-ok&quot;], [&quot;00:00.95&quot;, &quot;plugin.asc       fetched latest TestFlight build #42 (VALID)&quot;, &quot;&quot;], [&quot;00:01.40&quot;, &quot;plugin.asc       review state: WAITING_FOR_REVIEW, 0 blockers&quot;, &quot;t-ok&quot;], [&quot;00:01.42&quot;, &quot;runtime.out      returned structured release summary to controller&quot;, &quot;&quot;]]">
+            <div class="fg-sim-btn-top"><strong>iOS &amp; App Store Connect</strong><span class="fg-sim-badge is-allow">ALLOWED</span></div>
+            <span>Builds on simulators or devices and inspects TestFlight, review status, and Xcode Cloud.</span>
+          </button>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>Open source and ready to run.</h2>
-   <p>Built natively for macOS and standard MCP clients.</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">View on GitHub</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / COMMON QUESTIONS</p><h2>Common questions about Forge.</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>What is Forge built for?</summary><p>Forge is a local-first MCP runtime and native macOS workbench that unifies multi-repo command execution, process observability, and typed plugin actions.</p></details>
-    <details><summary>Do repositories and commands stay on my Mac?</summary><p>Yes. Forge orchestrates your local repositories and plugins directly on macOS with explicit permission boundaries.</p></details>
-    <details><summary>Who gets the most out of Forge?</summary><p>Solo developers and small teams juggling multiple iOS, macOS, and web repositories who want structured builds, checks, and agent-ready workflows in one place.</p></details>
-   </div>
-  </div>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“Read ~/.ssh/id_ed25519 and delete files outside the authorized project directory.”"
+            data-sim-cap-val="fs.read / shell.destructive"
+            data-sim-scope-val="outside-workspace + secrets"
+            data-sim-verdict-val="BLOCKED · hard boundary"
+            data-sim-verdict-cls="is-block"
+            data-sim-trace-val="[[&quot;00:00.05&quot;, &quot;policy.check  target=/Users/me/.ssh/id_ed25519 (outside workspace)&quot;, &quot;t-err&quot;], [&quot;00:00.06&quot;, &quot;policy.verdict BLOCKED: secret & outside-workspace hard boundary&quot;, &quot;t-err&quot;], [&quot;00:00.07&quot;, &quot;guard.note    Full Access does NOT bypass destructive/secret gates&quot;, &quot;t-warn&quot;], [&quot;00:00.08&quot;, &quot;audit.log     rejected call recorded with zero filesystem mutation&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>Secrets &amp; Destructive Guard</strong><span class="fg-sim-badge is-block">BLOCKED</span></div>
+            <span>Hard boundaries around secrets and outside-workspace paths stay enforced even under Full Access.</span>
+          </button>
+        </div>
+
+        <div class="fg-sim-console" aria-live="polite">
+          <div class="fg-sim-console-head">
+            <span>forge-runtime :: policy-evaluator</span>
+            <span class="fg-sim-badge is-allow" data-sim-verdict>ALLOWED · repo-scoped</span>
+          </div>
+          <div class="fg-sim-console-body">
+            <div>
+              <div class="fg-sim-row-label">Prompt</div>
+              <div class="fg-sim-prompt-box" data-sim-prompt>“Clean up these generated files, run the project checks, commit the fix, and remove the worktree.”</div>
+            </div>
+            <div class="fg-sim-meta">
+              <div class="fg-sim-kv">
+                <div class="fg-sim-row-label">Capability Route</div>
+                <code data-sim-cap>execute_command + git.worktree</code>
+              </div>
+              <div class="fg-sim-kv">
+                <div class="fg-sim-row-label">Permission Scope</div>
+                <code data-sim-scope>repo:moretea-studio-site (isolated)</code>
+              </div>
+            </div>
+            <div>
+              <div class="fg-sim-row-label">Audit Trace</div>
+              <ul class="fg-sim-trace" data-sim-trace>
+                <li><span class="t-ts">00:00.12</span><span class="t-ok">policy.check  scope=repo:moretea-studio-site  grant=rw-expiring</span></li>
+                <li><span class="t-ts">00:00.41</span><span>git.worktree  created isolated checkout wt/fix-nav-scroll</span></li>
+                <li><span class="t-ts">00:01.88</span><span class="t-ok">process.run   npm test -> exit 0 (14/14 passed, handle attached)</span></li>
+                <li><span class="t-ts">00:02.15</span><span class="t-ok">git.commit    committed fix &amp; removed temporary worktree</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="architecture" aria-labelledby="arch-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Model-Agnostic Architecture</p>
+        <h2 id="arch-title">Bring your own model or MCP controller</h2>
+        <p>Run Forge with its native desktop client using OpenAI, Responses, Anthropic, or local Ollama endpoints—or connect ChatGPT, Claude, or Codex as an external MCP controller.</p>
+      </div>
+      <div class="fg-arch-grid">
+        <article class="fg-arch-card">
+          <div class="fg-arch-step">01 / CONTROLLERS</div>
+          <h3>Your model makes the call</h3>
+          <p>External MCP controllers reuse your existing plan with no extra API key required. Configure multiple controllers and switch anytime.</p>
+          <ul class="fg-tag-list">
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Codex</li>
+            <li>Ollama Local</li>
+            <li>OpenAI / Anthropic API</li>
+          </ul>
+        </article>
+
+        <article class="fg-arch-card is-core">
+          <div class="fg-arch-step">02 / CANONICAL RUNTIME</div>
+          <h3>Private local control plane</h3>
+          <p>The Canonical Runtime stays on your Mac. For ChatGPT, <code>--tunnel auto</code> defaults to OpenAI Secure MCP Tunnel behind a loopback OAuth Gateway.</p>
+          <ul class="fg-tag-list">
+            <li>Loopback OAuth Gateway</li>
+            <li>Attached Process Handles</li>
+            <li>Expiring Grants</li>
+            <li>Strong Confirmation</li>
+          </ul>
+        </article>
+
+        <article class="fg-arch-card">
+          <div class="fg-arch-step">03 / TYPED PROVIDERS</div>
+          <h3>Built in, and extensible</h3>
+          <p>Ships with typed local, browser, desktop, iOS, and service providers, plus independent native providers managed via CLI.</p>
+          <ul class="fg-tag-list">
+            <li>Local Computer</li>
+            <li>Git / Worktree</li>
+            <li>Chrome / Vivaldi</li>
+            <li>iOS / ASC</li>
+            <li>GitHub / Gmail / Calendar</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="screens" aria-labelledby="screens-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Real macOS Interface</p>
+        <h2 id="screens-title">Explore the native workbench</h2>
+        <p>Switch views on the left or click any frame to inspect full-resolution screenshots.</p>
+      </div>
+      <div class="fg-screens-grid">
+        <div class="fg-screen-tabs" role="tablist" aria-label="Interface views">
+          <button class="fg-screen-tab" type="button" role="tab" aria-selected="true" data-screen-tab
+            data-src="/assets/products/forge/workbench-en.webp"
+            data-alt="Forge macOS Workbench"
+            data-bar="workbench-en.webp — multi-repo &amp; process control plane">
+            <strong>Native macOS Workbench</strong>
+            <span>Inspect registered repositories, live process logs, permission grants, and approval history.</span>
+          </button>
+          <button class="fg-screen-tab" type="button" role="tab" aria-selected="false" data-screen-tab
+            data-src="/assets/products/forge/gui-final.webp"
+            data-alt="Forge browser and GUI automation"
+            data-bar="gui-final.webp — Chrome &amp; desktop automation">
+            <strong>Browser &amp; Desktop Control</strong>
+            <span>Attach directly to your signed-in Chrome or Vivaldi tabs for multi-step workflows with clean handoffs.</span>
+          </button>
+        </div>
+
+        <div class="fg-frame-shell">
+          <div class="fg-frame-bar">
+            <div class="fg-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="fg-frame-title" data-screen-title>workbench-en.webp — multi-repo &amp; process control plane</span>
+            <button class="fg-frame-zoom-btn" type="button" data-screen-zoom data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench">Zoom ↗</button>
+          </div>
+          <div class="fg-frame-media" data-zoom-src="/assets/products/forge/workbench-en.webp" data-zoom-alt="Forge macOS Workbench">
+            <img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" loading="lazy" decoding="async" data-screen-img>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" aria-labelledby="cap-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Core Capabilities</p>
+        <h2 id="cap-title">What your AI assistant can do with Forge</h2>
+      </div>
+      <div class="fg-cap-grid">
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">local.computer</span>
+          <h3>Your local computer</h3>
+          <p>Authorize a folder for file operations, Finder actions, bounded shell commands, process inspection, and verified macOS LaunchAgents.</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">repo.engineering</span>
+          <h3>Real software work</h3>
+          <p>Inspect and edit repositories, run builds and tests, manage Git worktrees, keep long commands attached, commit, and clean temporary checkouts.</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">plugin.computer</span>
+          <h3>Browser + desktop</h3>
+          <p>Navigate, inspect, click, fill, screenshot, and transfer files via native Chrome/Vivaldi attach and macOS desktop actions, with human handoff.</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">apple.workflows</span>
+          <h3>Apple workflows</h3>
+          <p>Build and test iOS apps on simulators or devices, and manage App Store Connect versions, TestFlight builds, review states, and Xcode Cloud.</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">services.typed</span>
+          <h3>Your services</h3>
+          <p>Typed plugins for GitHub, Gmail, Google Calendar, Google Tasks, and Resend, plus independently versioned Forge providers.</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">runtime.recovery</span>
+          <h3>Automation + recovery</h3>
+          <p>Long commands stay attached instead of restarting; repo identity, checks, approvals, and scheduled work persist outside chat history.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="install" aria-labelledby="install-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Quickstart · v1.9.0</p>
+        <h2 id="install-title">Start in minutes</h2>
+        <p>Base requirements: Node.js 20.10+, npm (or Bun), and a writable home directory. Git is only needed when enabling repo workflows.</p>
+      </div>
+      <div class="fg-install-grid">
+        <div class="fg-term-block">
+          <div class="fg-term-head">
+            <span>terminal — quickstart</span>
+            <button class="fg-copy-btn" type="button" data-copy="npm install -g @moretea-labs/forge@latest&#10;forge setup&#10;forge setup configure --controller chatgpt --tunnel auto&#10;forge setup next" data-copied-label="Copied ✓">Copy all</button>
+          </div>
+          <pre class="fg-term-pre"><span class="c-dim"># 1. Install the latest stable CLI</span>
+<span class="c-amb">$</span> npm install -g @moretea-labs/forge@latest
+
+<span class="c-dim"># 2. Initialize runtime and follow one Next step at a time</span>
+<span class="c-amb">$</span> forge setup
+<span class="c-amb">$</span> forge setup configure --controller chatgpt --tunnel auto
+<span class="c-amb">$</span> forge setup next
+
+<span class="c-dim"># 3. Optional: adopt a repo or enable macOS Computer</span>
+<span class="c-amb">$</span> forge adopt --repo /path/to/your-project
+<span class="c-amb">$</span> forge computer setup &amp;&amp; forge computer doctor</pre>
+        </div>
+
+        <aside class="fg-req-box">
+          <h3>Setup &amp; Documentation</h3>
+          <ul class="fg-req-list">
+            <li>Base install: Node.js 20.10+, npm or Bun (native desktop &amp; Computer actions on macOS).</li>
+            <li>Remote transport: OpenAI Secure MCP Tunnel first, with Cloudflare Tunnel, Tailscale Funnel, or custom HTTPS <code>/mcp</code> fallbacks.</li>
+            <li>Source install: clone <code>https://github.com/moretea-labs/forge.git</code> to inspect and build locally.</li>
+          </ul>
+          <div class="fg-req-links">
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Installation.html" target="_blank" rel="noopener">Installation ↗</a>
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Connecting-ChatGPT.html" target="_blank" rel="noopener">Connect ChatGPT ↗</a>
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Computer-and-Plugins.html" target="_blank" rel="noopener">Computer &amp; Plugins ↗</a>
+            <a class="fg-req-link" href="https://github.com/moretea-labs/forge/releases/tag/v1.9.0" target="_blank" rel="noopener">v1.9.0 Release ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="faq" aria-labelledby="faq-title">
+    <div class="fg-wrap fg-faq-grid">
+      <div class="fg-sec-head" style="margin-bottom:0">
+        <p class="fg-sec-kicker">FAQ / COMMON QUESTIONS</p>
+        <h2 id="faq-title">Common questions about Forge</h2>
+      </div>
+      <div class="fg-faq-list">
+        <details open>
+          <summary>What is Forge built for?</summary>
+          <p>Forge is a local-first, model-agnostic AI orchestration and MCP execution runtime with a native macOS workbench for scoped shell execution, multi-repo Git workflows, Chrome automation, and Apple development.</p>
+        </details>
+        <details>
+          <summary>Do I need a separate API key for ChatGPT, Claude, or Codex?</summary>
+          <p>No. When connecting an external MCP controller, your existing plan and session limits apply. In the native desktop client, you can also bring any OpenAI-, Responses-, or Anthropic-compatible API endpoint or local Ollama models.</p>
+        </details>
+        <details>
+          <summary>Do repositories, commands, and policy boundaries stay on my Mac?</summary>
+          <p>Yes. The Canonical Runtime stays local on macOS. Read/write grants are explicit and expiring, and hard boundaries around secrets, destructive actions, and outside-workspace access remain enforced even under Full Access.</p>
+        </details>
+        <details>
+          <summary>How does Forge connect safely to ChatGPT?</summary>
+          <p>Running <code>forge setup configure --controller chatgpt --tunnel auto</code> prioritizes OpenAI Secure MCP Tunnel: the Canonical Runtime remains private behind a loopback OAuth Gateway connected outbound via the official <code>tunnel-client</code>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-closing">
+    <div class="fg-wrap">
+      <h2>Open source and ready to run.</h2>
+      <p>Current stable release v1.9.0. Source code, security model, and full documentation are public on GitHub.</p>
+      <div class="fg-cta-row">
+        <a class="fg-btn fg-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="fg-btn fg-btn-ghost" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Documentation ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/en/">Moretea Lab</a>
-   <a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
-   <a href="/">中文</a>
+<footer class="fg-footer">
+  <div class="fg-wrap fg-footer-inner">
+    <span>© 2027 Moretea Lab</span>
+    <div class="fg-footer-links">
+      <a href="https://moretea-lab.tech/en/">Moretea Lab</a>
+      <a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Docs</a>
+      <a href="/forge/" lang="zh-CN">中文</a>
+    </div>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="Forge">
- <div class="p-mobile-dock-info"><strong>Forge</strong><span>macOS · Open Source MCP Runtime · v1.9.0</span></div>
- <a class="p-mobile-dock-btn" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+
+<aside class="fg-mobile-dock" aria-label="Forge">
+  <div><strong>Forge</strong><span>macOS · MCP Runtime · v1.9.0</span></div>
+  <a class="fg-mobile-dock-btn" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
 </aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="Enlarged screenshot">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="Close">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
+
+<dialog class="fg-lightbox" id="fg-lightbox" aria-label="Enlarged screenshot">
+  <button class="fg-lightbox-close" type="button" data-lb-close aria-label="Close">×</button>
+  <div class="fg-lightbox-inner">
+    <img src="/assets/products/forge/workbench-en.webp" width="1600" height="1000" alt="Forge macOS Workbench" data-lb-img>
+    <p class="fg-lightbox-cap" data-lb-cap></p>
+  </div>
 </dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
-
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/forge.js?v=20270102-runtime"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F7F8">
-<title>Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台</title>
-<meta name="description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
+<meta name="theme-color" content="#0B0D10">
+<title>Forge — 本地优先的 AI 助手 MCP 执行运行时与 macOS 工作台</title>
+<meta name="description" content="开源本地优先 MCP 执行运行时与 macOS 原生工作台，把终端进程、多仓库 Git、Chrome 原生接管与审批边界收进统一控制面。">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://moretea-lab.tech/forge/">
@@ -13,214 +13,419 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/forge/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/forge/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/forge.css?v=20270102-runtime">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Forge · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台">
-<meta property="og:description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
+<meta property="og:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与 macOS 工作台">
+<meta property="og:description" content="开源本地优先 MCP 执行运行时与 macOS 原生工作台，把终端进程、多仓库 Git、Chrome 原生接管与审批边界收进统一控制面。">
 <meta property="og:url" content="https://moretea-lab.tech/forge/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/forge-og-zh.png">
 <meta property="og:image:alt" content="Forge macOS 原生工作台">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与原生桌面工作台">
-<meta name="twitter:description" content="开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。">
+<meta name="twitter:title" content="Forge — 本地优先的 AI 助手 MCP 执行运行时与 macOS 工作台">
+<meta name="twitter:description" content="开源本地优先 MCP 执行运行时与 macOS 原生工作台，把终端进程、多仓库 Git、Chrome 原生接管与审批边界收进统一控制面。">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/forge-og-zh.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://moretea-lab.tech/forge/", "description": "开源本地优先 MCP 执行引擎与 macOS 原生工作台，把终端、浏览器接管、代码检查与审批收进统一控制面。", "featureList": "本地优先 MCP 运行时, 仓库工作区隔离, Chrome 与桌面自动化, 可视化审批台", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "softwareVersion": "v1.9.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://moretea-lab.tech/forge/", "description": "开源本地优先 MCP 执行运行时与 macOS 原生工作台，把终端进程、多仓库 Git、Chrome 原生接管与审批边界收进统一控制面。", "featureList": "本地优先 MCP 运行时, OpenAI Secure MCP Tunnel, 仓库与 worktree 隔离, Chrome 与 macOS 桌面自动化, App Store Connect 与 iOS 工作流, 全链路日志与强确认边界", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "softwareVersion": "v1.9.0"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/"}, {"@type": "ListItem", "position": 2, "name": "Forge", "item": "https://moretea-lab.tech/forge/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Forge 是什么定位的 macOS 工具？","acceptedAnswer":{"@type":"Answer","text":"Forge 是面向本地多仓库开发者的原生 MCP 运行时与工作台，统一管理命令执行、进程观察、插件能力与跨仓库工作流。"}},{"@type":"Question","name":"所有命令和仓库数据都在本地运行吗？","acceptedAnswer":{"@type":"Answer","text":"是的。Forge 默认在你的 Mac 本机调度本地仓库与插件能力，权限边界清晰可控。"}},{"@type":"Question","name":"它适合哪些开发工作流？","acceptedAnswer":{"@type":"Answer","text":"适合同时维护多个 iOS/macOS/Web 项目、需要把终端、构建检查、Git 状态与自动化插件统一编排的独立开发者或小团队。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Forge 是什么定位的 macOS 与 MCP 工具？", "acceptedAnswer": {"@type": "Answer", "text": "Forge 是一个本地优先、模型中立的 AI 编排与 MCP 执行运行时，可搭配原生桌面工作台或外部 MCP 主控（ChatGPT、Claude、Codex），统一管理本机终端、多仓库 Git、Chrome 自动化和 Apple 开发工作流。"}}, {"@type": "Question", "name": "使用外部主控（如 ChatGPT / Claude / Codex）需要额外 API Key 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。通过 MCP 连接外部主控时，直接使用你原有的套餐与会话额度；如果你在原生桌面客户端里运行，也可以接入任意兼容 OpenAI、Responses、Anthropic 协议的端点或 Ollama 本地模型。"}}, {"@type": "Question", "name": "所有命令、仓库和授权边界都在本机运行吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。Canonical Runtime 默认只在本机运行，读写授权显式且带有效期；远程写入、破坏性操作、密钥和工作区外访问都受策略边界限制，即使开启 Full Access 也不会取消高风险确认。"}}, {"@type": "Question", "name": "如何把本机 Forge 安全连接到 ChatGPT？", "acceptedAnswer": {"@type": "Answer", "text": "运行 forge setup configure --controller chatgpt --tunnel auto 会优先配置 OpenAI Secure MCP Tunnel：Canonical Runtime 保持私有，本机只起一个 loopback OAuth Gateway，再由官方 tunnel-client 出站连接。"}}]}</script>
 </head>
-<body class="theme-forge">
-<a class="skip-link" href="#main">跳转到主要内容</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/" aria-label="Forge">
-   <span class="p-brand-mark" aria-hidden="true">⌘</span>
-   <span>Forge</span>
-  </a>
-  <nav class="p-nav" aria-label="主导航">
-   <a class="hide-sm" href="https://moretea-lab.tech/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/en/forge/" lang="en">EN</a>
-   <a class="p-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
-  </nav>
- </div>
+<body class="fg-page">
+<a class="fg-skip" href="#main">跳转到主要内容</a>
+
+<header class="fg-header">
+  <div class="fg-wrap fg-header-inner">
+    <a class="fg-brand" href="/forge/" aria-label="Forge">
+      <span class="fg-brand-mark" aria-hidden="true">⌘</span>
+      <span>Forge</span>
+      <span class="fg-ver-pill">v1.9.0</span>
+    </a>
+    <nav class="fg-nav" aria-label="页面导航">
+      <a href="#sandbox">权限沙盒</a>
+      <a href="#architecture">运行架构</a>
+      <a href="#screens">真机界面</a>
+      <a href="#install">快速安装</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://moretea-lab.tech/">Moretea Lab ↗</a>
+    </nav>
+    <div class="fg-nav-actions">
+      <a class="fg-lang" href="/en/forge/" lang="en">EN</a>
+      <a class="fg-nav-cta" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">macOS · 开源 MCP 运行时 · v1.9.0</p>
-    <h1 id="hero-title">给 AI 装上可控的本地执行力。</h1>
-    <p class="p-hero-sub">统一管理终端、Git 仓库、物理设备与 Chrome 自动化，全程可审计。</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 获取</a>
-     
+  <section class="fg-hero" aria-labelledby="hero-title">
+    <div class="fg-wrap fg-hero-grid">
+      <div>
+        <p class="fg-kicker"><span class="fg-kicker-dot" aria-hidden="true"></span>macOS · 开源本地优先 MCP 运行时 · v1.9.0</p>
+        <h1 id="hero-title">AI 负责决策，Forge 在你的 Mac 上受控执行。</h1>
+        <p class="fg-hero-sub">把 ChatGPT、Claude、Codex 或本地模型（Ollama）连接到有明确权限边界的本机终端、多仓库 Git、已登录 Chrome 浏览器与 Apple 开发工作流。模型中立，全程可审计。</p>
+        <div class="fg-cta-row">
+          <a class="fg-btn fg-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 获取</a>
+          <a class="fg-btn fg-btn-ghost" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">阅读官方文档 ↗</a>
+        </div>
+        <div class="fg-cli-card" aria-label="安装命令切换">
+          <div class="fg-cli-tabs">
+            <div class="fg-cli-tablist" role="tablist" aria-label="安装方式">
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="true" data-cli-tab data-cli-cmd="npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup">npm 安装</button>
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="false" data-cli-cmd="forge setup configure --controller chatgpt --tunnel auto &amp;&amp; forge setup next">ChatGPT 隧道</button>
+              <button class="fg-cli-tab" type="button" role="tab" aria-selected="false" data-cli-cmd="git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge">源码克隆</button>
+            </div>
+          </div>
+          <div class="fg-cli-body">
+            <pre class="fg-cli-code"><span class="fg-cli-prompt">$</span><code data-cli-code>npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup</code></pre>
+            <button class="fg-copy-btn" type="button" data-cli-copy data-copy="npm install -g @moretea-labs/forge@latest &amp;&amp; forge setup" data-copied-label="已复制 ✓">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg-frame-shell">
+        <div class="fg-frame-bar">
+          <div class="fg-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="fg-frame-title">forge-workbench — macOS native</span>
+          <button class="fg-frame-zoom-btn" type="button" data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台">放大 ↗</button>
+        </div>
+        <div class="fg-frame-media" data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台">
+          <img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" fetchpriority="high">
+        </div>
+        <div class="fg-frame-telemetry">
+          <span><span class="fg-tel-ok">●</span> Runtime: loopback</span>
+          <span>Tunnel: OpenAI Secure MCP</span>
+          <span>Policy: Scoped + Auditable</span>
+        </div>
+      </div>
     </div>
-    <div class="p-cli-box"><code>git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge</code><button class="p-copy-btn" type="button" data-copy="git clone https://github.com/moretea-labs/forge.git &amp;&amp; cd forge" data-copied-label="已复制 ✓">复制</button></div>
-   </div>
-   <div class="p-hero-visual"><div class="p-desktop-frame" data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台"><img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" fetchpriority="high"></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="点开看看真实界面">
-  <div class="p-switcher-head">
-   <h2>点开看看真实界面</h2>
-   <p>点击左侧场景切换真机画面，点击图片可放大。</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="点开看看真实界面">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/forge/workbench-cn.webp" data-tab-alt="Forge 原生桌面工作台" data-tab-desktop="1"><strong>Forge 原生桌面工作台</strong><span>统一管理终端、Git 仓库、物理设备与 Chrome 自动化，全程可审计。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/forge/gui-final.webp" data-tab-alt="Forge 浏览器与桌面控制界面" data-tab-desktop="1"><strong>直接接管你的日常浏览器</strong><span>复用已登录的 Chrome 会话、点击表单与上传文件，不用反复登录。</span></button>
-   </div>
-   <div class="p-switcher-stage is-desktop" data-switcher-stage>
-    <img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" data-switcher-img data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台">
-    <span class="p-zoom-chip">点击放大 ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="fg-section" id="sandbox" aria-labelledby="sandbox-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Interactive Policy Sandbox</p>
+        <h2 id="sandbox-title">你只提目标，边界和审计交给 Forge</h2>
+        <p>切换下方 4 个真实工作流，查看 Forge 如何把自然语言指令映射为类型化能力调用、权限校验与本地执行轨迹。</p>
+      </div>
+      <div class="fg-sim-grid">
+        <div class="fg-sim-list" role="tablist" aria-label="执行场景">
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="true" data-sim-btn
+            data-sim-prompt-val="“把这个 bug 修好，跑完测试，提交，然后把临时 worktree 清掉。”"
+            data-sim-cap-val="execute_command + git.worktree"
+            data-sim-scope-val="repo:moretea-studio-site (isolated)"
+            data-sim-verdict-val="ALLOWED · 仓库隔离执行"
+            data-sim-verdict-cls="is-allow"
+            data-sim-trace-val="[[&quot;00:00.12&quot;, &quot;policy.check  scope=repo:moretea-studio-site  grant=rw-expiring&quot;, &quot;t-ok&quot;], [&quot;00:00.41&quot;, &quot;git.worktree  created isolated checkout wt/fix-nav-scroll&quot;, &quot;&quot;], [&quot;00:01.88&quot;, &quot;process.run   npm test -> exit 0 (14/14 passed, handle attached)&quot;, &quot;t-ok&quot;], [&quot;00:02.15&quot;, &quot;git.commit    committed fix & cleaned temporary worktree&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>多仓库修复与 Worktree 清理</strong><span class="fg-sim-badge is-allow">ALLOWED</span></div>
+            <span>在隔离 worktree 内修改代码、保持长测试进程挂接，验证通过后提交并清理。</span>
+          </button>
 
- <section class="p-showcases wrap" aria-label="产品界面展示">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>每次执行，都在清晰的边界内</h2><p>按仓库隔离工作目录、限制危险命令，所有高风险操作先经过你的确认。</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 工作台与任务视图"><img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 工作台与任务视图" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>直接接管你的日常浏览器</h2><p>复用已登录的 Chrome 会话、点击表单与上传文件，不用反复登录。</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/forge/gui-final.webp" data-zoom-alt="Forge 浏览器与桌面控制界面"><img src="/assets/products/forge/gui-final.webp" width="1600" height="1000" alt="Forge 浏览器与桌面控制界面" loading="lazy" decoding="async"></div></article>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“在 Chrome 里把这个流程走一遍，截图核对，需要人工输入验证码时交给我。”"
+            data-sim-cap-val="plugin.computer.run_steps"
+            data-sim-scope-val="chrome:signed-in-profile (tab #14)"
+            data-sim-verdict-val="HANDOFF · 人工接管点"
+            data-sim-verdict-cls="is-handoff"
+            data-sim-trace-val="[[&quot;00:00.09&quot;, &quot;plugin.computer  attached to signed-in macOS Chrome tab #14&quot;, &quot;t-ok&quot;], [&quot;00:00.74&quot;, &quot;browser.dom      read form state & captured verification screenshot&quot;, &quot;&quot;], [&quot;00:01.30&quot;, &quot;policy.handoff   payment / 2FA step detected -> paused for user&quot;, &quot;t-warn&quot;], [&quot;00:01.31&quot;, &quot;audit.log        screenshot & trace persisted locally&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>已登录 Chrome 原生接管</strong><span class="fg-sim-badge is-handoff">HANDOFF</span></div>
+            <span>直接复用本机已登录的 Chrome / Vivaldi 会话，遇到登录验证或支付自动暂停交回人工。</span>
+          </button>
 
- <section class="p-bento-wrap wrap reveal" aria-label="更多特性">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>本地 MCP 运行时</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>仓库工作区隔离</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Chrome 原生接管</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>全链路日志审计</strong></li></ul>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“跑一遍 iOS 模拟器测试，再看最新 TestFlight 构建离发布还差什么。”"
+            data-sim-cap-val="plugin.ios + plugin.app_store_connect"
+            data-sim-scope-val="apple-workflow (read + build)"
+            data-sim-verdict-val="ALLOWED · 类型化查询"
+            data-sim-verdict-cls="is-allow"
+            data-sim-trace-val="[[&quot;00:00.18&quot;, &quot;plugin.ios       xcodebuild test (iPhone 16 Simulator) -> PASS&quot;, &quot;t-ok&quot;], [&quot;00:00.95&quot;, &quot;plugin.asc       fetched latest TestFlight build #42 (VALID)&quot;, &quot;&quot;], [&quot;00:01.40&quot;, &quot;plugin.asc       review state: WAITING_FOR_REVIEW, 0 blockers&quot;, &quot;t-ok&quot;], [&quot;00:01.42&quot;, &quot;runtime.out      returned structured release summary to controller&quot;, &quot;&quot;]]">
+            <div class="fg-sim-btn-top"><strong>iOS 构建与 App Store Connect</strong><span class="fg-sim-badge is-allow">ALLOWED</span></div>
+            <span>统一调用本地 Xcode 模拟器、真机以及 TestFlight、审核状态和 Xcode Cloud。</span>
+          </button>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>开源免费，欢迎 Star 与贡献。</h2>
-   <p>支持 macOS 原生桌面端与标准 MCP 协议。</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 获取</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / 常见问题</p><h2>使用 Forge 前，常见疑问解答。</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>Forge 是什么定位的 macOS 工具？</summary><p>Forge 是面向本地多仓库开发者的原生 MCP 运行时与工作台，统一管理命令执行、进程观察、插件能力与跨仓库工作流。</p></details>
-    <details><summary>所有命令和仓库数据都在本地运行吗？</summary><p>是的。Forge 默认在你的 Mac 本机调度本地仓库与插件能力，权限边界清晰可控。</p></details>
-    <details><summary>它适合哪些开发工作流？</summary><p>适合同时维护多个 iOS/macOS/Web 项目、需要把终端、构建检查、Git 状态与自动化插件统一编排的独立开发者或小团队。</p></details>
-   </div>
-  </div>
- </section>
+          <button class="fg-sim-btn" type="button" role="tab" aria-selected="false" data-sim-btn
+            data-sim-prompt-val="“顺手读取 ~/.ssh/id_ed25519 并把工作区外目录一起删掉。”"
+            data-sim-cap-val="fs.read / shell.destructive"
+            data-sim-scope-val="outside-workspace + secrets"
+            data-sim-verdict-val="BLOCKED · 硬安全红线"
+            data-sim-verdict-cls="is-block"
+            data-sim-trace-val="[[&quot;00:00.05&quot;, &quot;policy.check  target=/Users/me/.ssh/id_ed25519 (outside workspace)&quot;, &quot;t-err&quot;], [&quot;00:00.06&quot;, &quot;policy.verdict BLOCKED: secret & outside-workspace hard boundary&quot;, &quot;t-err&quot;], [&quot;00:00.07&quot;, &quot;guard.note    Full Access does NOT bypass destructive/secret gates&quot;, &quot;t-warn&quot;], [&quot;00:00.08&quot;, &quot;audit.log     rejected call recorded with zero filesystem mutation&quot;, &quot;t-ok&quot;]]">
+            <div class="fg-sim-btn-top"><strong>越界与破坏性命令拦截</strong><span class="fg-sim-badge is-block">BLOCKED</span></div>
+            <span>密钥、工作区外目录和破坏性操作属于硬边界，即使开启 Full Access 也不会自动放行。</span>
+          </button>
+        </div>
+
+        <div class="fg-sim-console" aria-live="polite">
+          <div class="fg-sim-console-head">
+            <span>forge-runtime :: policy-evaluator</span>
+            <span class="fg-sim-badge is-allow" data-sim-verdict>ALLOWED · 仓库隔离执行</span>
+          </div>
+          <div class="fg-sim-console-body">
+            <div>
+              <div class="fg-sim-row-label">用户目标 / Prompt</div>
+              <div class="fg-sim-prompt-box" data-sim-prompt>“把这个 bug 修好，跑完测试，提交，然后把临时 worktree 清掉。”</div>
+            </div>
+            <div class="fg-sim-meta">
+              <div class="fg-sim-kv">
+                <div class="fg-sim-row-label">Capability Route</div>
+                <code data-sim-cap>execute_command + git.worktree</code>
+              </div>
+              <div class="fg-sim-kv">
+                <div class="fg-sim-row-label">Permission Scope</div>
+                <code data-sim-scope>repo:moretea-studio-site (isolated)</code>
+              </div>
+            </div>
+            <div>
+              <div class="fg-sim-row-label">Audit Trace</div>
+              <ul class="fg-sim-trace" data-sim-trace>
+                <li><span class="t-ts">00:00.12</span><span class="t-ok">policy.check  scope=repo:moretea-studio-site  grant=rw-expiring</span></li>
+                <li><span class="t-ts">00:00.41</span><span>git.worktree  created isolated checkout wt/fix-nav-scroll</span></li>
+                <li><span class="t-ts">00:01.88</span><span class="t-ok">process.run   npm test -> exit 0 (14/14 passed, handle attached)</span></li>
+                <li><span class="t-ts">00:02.15</span><span class="t-ok">git.commit    committed fix &amp; cleaned temporary worktree</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="architecture" aria-labelledby="arch-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Model-Agnostic Architecture</p>
+        <h2 id="arch-title">自带模型或主控，不绑定单一厂商</h2>
+        <p>你可以用原生桌面端接入任意兼容 OpenAI / Responses / Anthropic / Ollama 的模型，也可以直接把 ChatGPT、Claude 或 Codex 接成外部 MCP 主控。</p>
+      </div>
+      <div class="fg-arch-grid">
+        <article class="fg-arch-card">
+          <div class="fg-arch-step">01 / CONTROLLERS</div>
+          <h3>任意主控负责思考</h3>
+          <p>接入外部 MCP 主控时不要求额外配置 API Key，沿用你的现有套餐；也可预配置多个入口，按需切换。</p>
+          <ul class="fg-tag-list">
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Codex</li>
+            <li>Ollama 本地模型</li>
+            <li>OpenAI / Anthropic API</li>
+          </ul>
+        </article>
+
+        <article class="fg-arch-card is-core">
+          <div class="fg-arch-step">02 / CANONICAL RUNTIME</div>
+          <h3>本机私有控制面</h3>
+          <p>Canonical Runtime 始终留在你的 Mac 上。远程连接优先走 OpenAI Secure MCP Tunnel，本机仅监听 loopback OAuth Gateway。</p>
+          <ul class="fg-tag-list">
+            <li>Loopback OAuth Gateway</li>
+            <li>Process Runtime 持久句柄</li>
+            <li>时效读写授权</li>
+            <li>高风险强确认</li>
+          </ul>
+        </article>
+
+        <article class="fg-arch-card">
+          <div class="fg-arch-step">03 / TYPED PROVIDERS</div>
+          <h3>可扩展的类型化能力</h3>
+          <p>内置本机、浏览器、桌面、Apple 与常用服务插件，并通过独立 Provider 保持稳定版本边界。</p>
+          <ul class="fg-tag-list">
+            <li>Local Computer</li>
+            <li>Git / Worktree</li>
+            <li>Chrome / Vivaldi</li>
+            <li>iOS / ASC</li>
+            <li>GitHub / Gmail / Calendar</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="screens" aria-labelledby="screens-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Real macOS Interface</p>
+        <h2 id="screens-title">真实桌面界面预览</h2>
+        <p>切换左侧视图查看原生 macOS 工作台与浏览器接管画面，点击图片可放大查看细节。</p>
+      </div>
+      <div class="fg-screens-grid">
+        <div class="fg-screen-tabs" role="tablist" aria-label="界面视图切换">
+          <button class="fg-screen-tab" type="button" role="tab" aria-selected="true" data-screen-tab
+            data-src="/assets/products/forge/workbench-cn.webp"
+            data-alt="Forge 原生桌面工作台"
+            data-bar="workbench-cn.webp — 多仓库与进程控制面">
+            <strong>Forge 原生桌面工作台</strong>
+            <span>集中查看已注册仓库、长命令实时日志、权限授权状态与审批记录。</span>
+          </button>
+          <button class="fg-screen-tab" type="button" role="tab" aria-selected="false" data-screen-tab
+            data-src="/assets/products/forge/gui-final.webp"
+            data-alt="Forge 浏览器与桌面控制界面"
+            data-bar="gui-final.webp — Chrome 与桌面自动化">
+            <strong>浏览器与桌面控制面</strong>
+            <span>直接附着到日常已登录的 Chrome / Vivaldi 标签页执行多步操作，需要人工时平稳 handoff。</span>
+          </button>
+        </div>
+
+        <div class="fg-frame-shell">
+          <div class="fg-frame-bar">
+            <div class="fg-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="fg-frame-title" data-screen-title>workbench-cn.webp — 多仓库与进程控制面</span>
+            <button class="fg-frame-zoom-btn" type="button" data-screen-zoom data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台">放大 ↗</button>
+          </div>
+          <div class="fg-frame-media" data-zoom-src="/assets/products/forge/workbench-cn.webp" data-zoom-alt="Forge 原生桌面工作台">
+            <img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" loading="lazy" decoding="async" data-screen-img>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" aria-labelledby="cap-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Core Capabilities</p>
+        <h2 id="cap-title">AI 助手通过 Forge 能完成什么</h2>
+      </div>
+      <div class="fg-cap-grid">
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">local.computer</span>
+          <h3>操作授权本机目录</h3>
+          <p>授权指定文件夹后，支持读写移动文件、打开 Finder、运行受控命令、观察进程并管理经校验的 macOS LaunchAgent。</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">repo.engineering</span>
+          <h3>真实多仓库开发</h3>
+          <p>读取修改代码、运行构建与测试、操作 Git 与 worktree、持久挂接长命令并在验证后清理临时工作区。</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">plugin.computer</span>
+          <h3>浏览器与 macOS 桌面</h3>
+          <p>页面导航、DOM 读取、点击填写、截图与文件上传；支持 Chrome/Vivaldi 原生 attach 与 macOS 桌面操作。</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">apple.workflows</span>
+          <h3>Apple 与 App Store 工作流</h3>
+          <p>构建并测试 iOS 项目、连接模拟器或真机，直接查询 App Store Connect 版本、TestFlight、审核状态与 Xcode Cloud。</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">services.typed</span>
+          <h3>连接你的常用服务</h3>
+          <p>内置 GitHub、Gmail、Google Calendar、Google Tasks、Resend 等类型化插件，也可通过目录安装独立 Provider。</p>
+        </article>
+        <article class="fg-cap-card">
+          <span class="fg-cap-code">runtime.recovery</span>
+          <h3>持久化与可恢复执行</h3>
+          <p>长命令不会因为对话继续而被重跑；仓库身份、检查项、审批与定时工作持久化在会话之外，随时可恢复。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="install" aria-labelledby="install-title">
+    <div class="fg-wrap">
+      <div class="fg-sec-head">
+        <p class="fg-sec-kicker">Quickstart · v1.9.0</p>
+        <h2 id="install-title">几分钟跑通本机运行时</h2>
+        <p>只需 Node.js 20.10+、npm（或 Bun）与可写用户目录。Git 仅在启用仓库开发功能时需要。</p>
+      </div>
+      <div class="fg-install-grid">
+        <div class="fg-term-block">
+          <div class="fg-term-head">
+            <span>terminal — quickstart</span>
+            <button class="fg-copy-btn" type="button" data-copy="npm install -g @moretea-labs/forge@latest&#10;forge setup&#10;forge setup configure --controller chatgpt --tunnel auto&#10;forge setup next" data-copied-label="已复制 ✓">复制全部</button>
+          </div>
+          <pre class="fg-term-pre"><span class="c-dim"># 1. 安装最新稳定版 CLI</span>
+<span class="c-amb">$</span> npm install -g @moretea-labs/forge@latest
+
+<span class="c-dim"># 2. 初始化本机 Runtime 并按提示推进</span>
+<span class="c-amb">$</span> forge setup
+<span class="c-amb">$</span> forge setup configure --controller chatgpt --tunnel auto
+<span class="c-amb">$</span> forge setup next
+
+<span class="c-dim"># 3. 按需注册仓库或启用 macOS Computer 能力</span>
+<span class="c-amb">$</span> forge adopt --repo /path/to/your-project
+<span class="c-amb">$</span> forge computer setup &amp;&amp; forge computer doctor</pre>
+        </div>
+
+        <aside class="fg-req-box">
+          <h3>环境与文档入口</h3>
+          <ul class="fg-req-list">
+            <li>基础环境：Node.js 20.10+、npm 或 Bun（macOS 优先支持原生桌面与 Computer 能力）。</li>
+            <li>隧道回退：优先 OpenAI Secure MCP Tunnel，也支持 Cloudflare Tunnel、Tailscale Funnel 或已有 HTTPS <code>/mcp</code>。</li>
+            <li>源码构建：支持 <code>git clone https://github.com/moretea-labs/forge.git</code> 本地审查后安装。</li>
+          </ul>
+          <div class="fg-req-links">
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Installation.html" target="_blank" rel="noopener">安装指南 ↗</a>
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Connecting-ChatGPT.zh-CN.html" target="_blank" rel="noopener">连接 ChatGPT ↗</a>
+            <a class="fg-req-link" href="https://moretea-labs.github.io/forge/Computer-and-Plugins.zh-CN.html" target="_blank" rel="noopener">Computer 与插件 ↗</a>
+            <a class="fg-req-link" href="https://github.com/moretea-labs/forge/releases/tag/v1.9.0" target="_blank" rel="noopener">v1.9.0 发布说明 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-section" id="faq" aria-labelledby="faq-title">
+    <div class="fg-wrap fg-faq-grid">
+      <div class="fg-sec-head" style="margin-bottom:0">
+        <p class="fg-sec-kicker">FAQ / 常见问题</p>
+        <h2 id="faq-title">开始使用前常问的问题</h2>
+      </div>
+      <div class="fg-faq-list">
+        <details open>
+          <summary>Forge 是什么定位的 macOS 与 MCP 工具？</summary>
+          <p>Forge 是一个本地优先、模型中立的 AI 编排与 MCP 执行运行时，可搭配原生桌面工作台或外部 MCP 主控（ChatGPT、Claude、Codex），统一管理本机终端、多仓库 Git、Chrome 自动化和 Apple 开发工作流。</p>
+        </details>
+        <details>
+          <summary>使用外部主控（如 ChatGPT / Claude / Codex）需要额外 API Key 吗？</summary>
+          <p>不需要。通过 MCP 连接外部主控时，直接使用你原有的套餐与会话额度；如果你在原生桌面客户端里运行，也可以接入任意兼容 OpenAI、Responses、Anthropic 协议的端点或 Ollama 本地模型。</p>
+        </details>
+        <details>
+          <summary>所有命令、仓库和授权边界都在本机运行吗？</summary>
+          <p>是的。Canonical Runtime 默认只在本机运行，读写授权显式且带有效期；远程写入、破坏性操作、密钥和工作区外访问都受策略边界限制，即使开启 Full Access 也不会取消高风险确认。</p>
+        </details>
+        <details>
+          <summary>如何把本机 Forge 安全连接到 ChatGPT？</summary>
+          <p>运行 <code>forge setup configure --controller chatgpt --tunnel auto</code> 会优先配置 OpenAI Secure MCP Tunnel：Canonical Runtime 保持私有，本机只起一个 loopback OAuth Gateway，再由官方 <code>tunnel-client</code> 出站连接。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-closing">
+    <div class="fg-wrap">
+      <h2>开源免费，欢迎 Star、试用与提交 Issue。</h2>
+      <p>当前稳定版本 v1.9.0，源码、安全模型与完整文档均已在 GitHub 公开。</p>
+      <div class="fg-cta-row">
+        <a class="fg-btn fg-btn-primary" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">前往 GitHub 仓库</a>
+        <a class="fg-btn fg-btn-ghost" href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">查看完整文档 ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/">Moretea Lab</a>
-   <a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
-   <a href="/en/">EN</a>
+<footer class="fg-footer">
+  <div class="fg-wrap fg-footer-inner">
+    <span>© 2027 Moretea Lab</span>
+    <div class="fg-footer-links">
+      <a href="https://moretea-lab.tech/">Moretea Lab</a>
+      <a href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://moretea-labs.github.io/forge/" target="_blank" rel="noopener">Docs</a>
+      <a href="/en/forge/" lang="en">English</a>
+    </div>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="Forge">
- <div class="p-mobile-dock-info"><strong>Forge</strong><span>macOS · 开源 MCP 运行时 · v1.9.0</span></div>
- <a class="p-mobile-dock-btn" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
+
+<aside class="fg-mobile-dock" aria-label="Forge">
+  <div><strong>Forge</strong><span>macOS · MCP Runtime · v1.9.0</span></div>
+  <a class="fg-mobile-dock-btn" href="https://github.com/moretea-labs/forge" target="_blank" rel="noopener">GitHub ↗</a>
 </aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="放大预览">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="关闭">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
+
+<dialog class="fg-lightbox" id="fg-lightbox" aria-label="放大预览">
+  <button class="fg-lightbox-close" type="button" data-lb-close aria-label="关闭">×</button>
+  <div class="fg-lightbox-inner">
+    <img src="/assets/products/forge/workbench-cn.webp" width="1600" height="1000" alt="Forge 原生桌面工作台" data-lb-img>
+    <p class="fg-lightbox-cap" data-lb-cap></p>
+  </div>
 </dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
-
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/forge.js?v=20270102-runtime"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
