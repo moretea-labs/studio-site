@@ -1727,3 +1727,29 @@
 @media (max-width: 860px) {
   .seo-scenarios, .seo-intent-grid, .seo-related { grid-template-columns: 1fr; }
 }
+
+/* Wave 2 Avela Meds Calm Clinical Elevation (2027-01-02) */
+body.sub-theme-avela .sub-hero-wrap {
+  background:
+    radial-gradient(760px 440px at 78% 18%, rgba(16, 185, 129, 0.11) 0%, transparent 68%),
+    radial-gradient(640px 400px at 14% 12%, rgba(37, 99, 235, 0.08) 0%, transparent 66%),
+    linear-gradient(180deg, #F4FAF7 0%, #FAF9F6 100%);
+  border-bottom: 1px solid rgba(15, 118, 110, 0.09);
+}
+body.sub-theme-avela .sub-hero h1 em {
+  font-style: normal;
+  color: #0F766E;
+}
+body.sub-theme-avela .sub-stage-phones img {
+  border-radius: 30px;
+  box-shadow: 0 24px 56px -14px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.07);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.sub-theme-avela .sub-stage-phones img:hover {
+  transform: translateY(-4px);
+}
+body.sub-theme-avela .sub-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 118, 110, 0.10);
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.07);
+}

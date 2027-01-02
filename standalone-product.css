@@ -800,3 +800,65 @@ body.theme-tempovela .p-hero-band .p-hero-meta,
 body.theme-tempovela .p-hero-band .p-hero-meta span {
   color: #B8AFA4;
 }
+
+/* Wave 2 Per-Product Visual Differentiation (2027-01-02) */
+body.theme-forge .p-hero-band {
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    radial-gradient(820px 440px at 50% -60px, rgba(37, 99, 235, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, #0D1117 0%, #141923 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+  color: #F3F6FA;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.theme-forge .p-hero-band .p-kicker {
+  font-family: var(--font-mono);
+  color: #60A5FA;
+}
+body.theme-forge .p-hero-band .p-hero-lead {
+  color: #CBD5E1;
+}
+body.theme-forge .p-hero-band .p-btn-primary {
+  background: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.36);
+}
+body.theme-forge .p-hero-band .p-btn-primary:hover {
+  background: #3B82F6;
+}
+body.theme-forge .p-hero-band .p-btn-ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: #F3F6FA;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+body.theme-forge .p-hero-band .p-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+body.theme-forge .p-hero-band .p-hero-meta,
+body.theme-forge .p-hero-band .p-hero-meta span {
+  color: #94A3B8;
+}
+
+body.theme-shenbaobao .p-hero-band {
+  background:
+    radial-gradient(900px 460px at 50% -100px, rgba(37, 99, 235, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, #F0F5FF 0%, #F8FAFE 100%);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+}
+body.theme-shenbaobao .p-hero-center h1 {
+  letter-spacing: -0.03em;
+  color: #0F172A;
+}
+
+body.theme-tinymoments .p-hero-band {
+  background:
+    radial-gradient(740px 420px at 22% 0%, rgba(244, 114, 182, 0.12) 0%, transparent 65%),
+    radial-gradient(740px 420px at 80% 10%, rgba(251, 146, 60, 0.14) 0%, transparent 65%),
+    #FBF8F3;
+}
+body.theme-tinymoments .p-hero-center h1 {
+  font-family: "New York", "Iowan Old Style", Georgia, "Songti SC", serif;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
