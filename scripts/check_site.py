@@ -199,6 +199,31 @@ def check_shenbaobao(source, url, lang):
     print("PASS", url, "public product scope, local-first privacy, App Store CTA and bilingual SEO")
 
 
+
+def check_shinkokusnap(source, url, lang, lang_switch):
+    html = (ROOT / source).read_text(encoding="utf8")
+    parsed = SitePage()
+    parsed.feed(html)
+    description = parsed.meta.get("description", "")
+    check('lang="' + lang + '"' in html, "ShinkokuSnap language: " + source)
+    check(parsed.h1 == 1 and parsed.titles == 1, "ShinkokuSnap title/headings: " + source)
+    check(parsed.canonical == [url], "ShinkokuSnap canonical: " + source)
+    check({"ja", "en", "x-default"} <= set(parsed.languages), "ShinkokuSnap hreflang: " + source)
+    check(60 <= len(description) <= 200, "ShinkokuSnap description length: " + source)
+    check('class="theme-shinkokusnap"' in html, "ShinkokuSnap theme class: " + source)
+    check("standalone-product.css?v=20270102-wave3" in html, "ShinkokuSnap Wave 3 CSS cache-bust: " + source)
+    check(any(schema.get("@type") == "FAQPage" for schema in parsed.schemas), "ShinkokuSnap FAQPage schema: " + source)
+    check(parsed.meta.get("og:url") == url and len(parsed.meta.get("og:description", "")) >= 30, "ShinkokuSnap Open Graph: " + source)
+    check(any(a.get("href") == lang_switch for a in parsed.links), "ShinkokuSnap language switch: " + source)
+    for a in parsed.links:
+        href = a.get("href", "")
+        check(href.startswith(("/", "#", "https://", "mailto:")), "unsafe ShinkokuSnap href: " + str(a))
+        if href.startswith("#"):
+            check(href[1:] in parsed.ids, "broken ShinkokuSnap in-page navigation: " + href + " in " + source)
+        if a.get("target") == "_blank":
+            check("noopener" in a.get("rel", ""), "ShinkokuSnap noopener: " + str(a))
+    print("PASS", url, "ShinkokuSnap Wave 3 theme, FAQPage JSON-LD, bilingual SEO and links")
+
 def run():
     check_home("", "zh-CN")
     check_home("en/", "en")
@@ -315,6 +340,13 @@ def run():
     for source, url, lang in shenbao_specs:
         check_shenbaobao(source, url, lang)
 
+    shinkoku_specs = [
+        ("shinkokusnap/index.html", "https://moretea-lab.tech/shinkokusnap/", "ja", "/en/shinkokusnap/"),
+        ("en/shinkokusnap/index.html", "https://moretea-lab.tech/en/shinkokusnap/", "en", "/shinkokusnap/"),
+    ]
+    for source, url, lang, lang_switch in shinkoku_specs:
+        check_shinkokusnap(source, url, lang, lang_switch)
+
     subpage_specs = [
         ("avela/index.html", "https://moretea-lab.tech/avela/", "zh-CN", "/en/avela/"),
         ("en/avela/index.html", "https://moretea-lab.tech/en/avela/", "en", "/avela/"),
@@ -370,6 +402,8 @@ def run():
         "https://moretea-lab.tech/en/leafspan/",
         "https://moretea-lab.tech/tinymoments/",
         "https://moretea-lab.tech/en/tinymoments/",
+        "https://moretea-lab.tech/shinkokusnap/",
+        "https://moretea-lab.tech/en/shinkokusnap/",
         "https://moretea-lab.tech/veilspace/privacy/",
         "https://moretea-lab.tech/veilspace/support/",
     }
