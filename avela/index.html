@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#fafaf7">
 <title>一服药 Avela — 吃药提醒、隔日排药与药盒余量管理 App</title>
 <meta name="description" content="一服药（Avela）是一款无广告的 iPhone 吃药提醒与药盒余量管理 App，支持隔天/周期排药、打卡自动扣减药片余量、锁屏实时活动、拍照录入与复诊导出。">
 <meta name="author" content="Moretea Lab">
@@ -13,8 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/avela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/avela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=20261208-product-hub">
-<link rel="stylesheet" href="/product-site.css?v=20270102-wave2">
+<link rel="stylesheet" href="/avela.css?v=20270102">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moretea Lab">
 <meta property="og:locale" content="zh_CN">
@@ -33,119 +32,312 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"一服药 Avela","item":"https://moretea-lab.tech/avela/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"和 iPhone 自带提醒事项或闹钟相比，一服药 Avela 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"系统闹钟和提醒事项无法自动扣减药片库存，也不容易同时管理隔天吃药、早中晚多时段剂量与漏服顺延。Avela 每次打卡自动扣减药盒余量并在快吃完时提醒补药，还能导出完整服药记录给医生复诊。"}},{"@type":"Question","name":"支持隔天吃药、按周几服药或复杂剂量吗？","acceptedAnswer":{"@type":"Answer","text":"支持。除了每日固定时段，Avela 支持隔日（每 2 天/N 天）、按周指定星期几、以及临时加服补记，适合华法林、激素减量或慢性病长期用药。"}},{"@type":"Question","name":"药快吃完了会提前提醒补药吗？","acceptedAnswer":{"@type":"Answer","text":"会的。在录入药品时填入当前片数与警戒阈值，每次确认服药后余量自动扣减，低于阈值时提前提示去医院或药店补药。"}},{"@type":"Question","name":"需要注册账号或上传健康数据到云端吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Avela 无需注册登录、完全离线可用、无开屏广告，所有服药记录仅保存在你的设备上。"}},{"@type":"Question","name":"可以导出记录给医生看吗？","acceptedAnswer":{"@type":"Answer","text":"支持一键导出近期用药计划与实际打卡时间明细，方便复诊时向医生说明依从性和调药依据。"}}]}</script>
 </head>
-<body class="sub-page sub-theme-avela">
-<a class="skip-link" href="#main">跳转到内容</a>
-<header class="site-header wrap">
- <a class="brand" href="/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
- <nav class="site-nav" aria-label="主导航"><a href="/#products">全部产品</a><a href="#features">功能</a><a href="#compare">对比</a><a href="#faq">FAQ</a><a class="language-link" href="/en/avela/" lang="en">EN</a></nav>
+<body class="av-page">
+<a class="av-skip" href="#main">跳转到正文</a>
+
+<header class="av-header">
+  <div class="av-wrap av-header-inner">
+    <a class="av-brand" href="/avela/" aria-label="一服药 Avela">
+      <img class="av-brand-icon" src="/assets/avela-icon.jpg" width="30" height="30" alt="一服药 Avela 图标">
+      <span>一服药 Avela</span>
+      <span class="av-brand-sep">/</span>
+      <span class="av-brand-studio">Moretea Lab</span>
+    </a>
+    <nav class="av-nav" aria-label="主导航">
+      <a href="#desk">交互演示</a>
+      <a href="#features">核心功能</a>
+      <a href="#compare">对比</a>
+      <a href="#faq">FAQ</a>
+      <a href="/#products">全部产品</a>
+      <a class="av-lang" href="/en/avela/" lang="en">EN</a>
+      <a class="av-nav-cta" href="https://apps.apple.com/cn/app/id6775778505" target="_blank" rel="noopener">App Store ↗</a>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
- <div class="sub-hero-wrap">
-  <section class="sub-hero wrap" aria-labelledby="avela-title">
-   <div>
-    <div class="sub-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><span>一服药 Avela</span></div>
-    <div class="sub-wordmark"><img src="/assets/avela-icon.jpg" width="56" height="56" alt="一服药 Avela 应用图标"><div><span>一服药 Avela</span><small>IPHONE · V1.0.7 · 国区可下载</small></div></div>
-    <h1 id="avela-title">吃药提醒、<br>隔日排药与<em>药盒余量</em>。</h1>
-    <ul class="feature-chips"><li>隔日/按周排药</li><li>自动扣减余量</li><li>锁屏实时活动</li><li>离线无广告</li><li>复诊导出</li></ul>
-    <div class="sub-actions" id="download">
-     <a class="hub-button hub-button-primary" href="https://apps.apple.com/cn/app/id6775778505" target="_blank" rel="noopener">App Store 下载 ↗</a>
-     <a class="hub-button hub-button-ghost" href="/guides/medication-reminder-every-other-day/">隔天吃药设置指南</a>
+  <section class="av-hero" aria-labelledby="avela-title">
+    <div class="av-wrap av-hero-grid">
+      <div>
+        <div class="av-breadcrumb"><a href="/">Moretea Lab</a><span>/</span><span>一服药 Avela</span></div>
+        <div class="av-eyebrow">
+          <img src="/assets/avela-icon.jpg" width="28" height="28" alt="一服药 Avela 图标">
+          <span>iPhone 吃药提醒与药盒管理</span>
+          <small>v1.0.7 · 纯本地无广告</small>
+        </div>
+        <h1 id="avela-title">吃药提醒、隔日排药与<em>药盒余量</em>，一屏管清楚。</h1>
+        <p class="av-lead">专为长期用药、半片剂量、隔天交替与帮家人管药设计。不弹开屏广告、不强制注册账号，每次打卡自动扣减剩余片数，快吃完提前提醒补药，复诊一键导出记录。</p>
+        <ul class="av-pill-list">
+          <li>隔天 / 按周 / 多时段排药</li>
+          <li>打卡自动扣减药片余量</li>
+          <li>半片与精准剂量</li>
+          <li>锁屏实时活动一键打卡</li>
+          <li>纯本地离线 · 零广告</li>
+        </ul>
+        <div class="av-cta-row" id="download">
+          <a class="av-btn av-btn-primary" href="https://apps.apple.com/cn/app/id6775778505" target="_blank" rel="noopener">在 App Store 免费下载 ↗</a>
+          <a class="av-btn av-btn-secondary" href="#desk">在线试一下扣减逻辑</a>
+          <button type="button" class="av-qr-pill" data-zoom-src="/assets/products/avela/qr-appstore.png" data-zoom-alt="一服药 Avela App Store 下载二维码" data-zoom-title="iPhone 扫码下载一服药 Avela" data-zoom-sub="支持 iOS 17 及以上系统 · 免费下载 · 无开屏广告">
+            <img src="/assets/products/avela/qr-appstore.png" width="44" height="44" alt="一服药 Avela App Store 二维码">
+            <div>
+              <strong>iPhone 扫码安装</strong>
+              <span>点击放大二维码</span>
+            </div>
+          </button>
+        </div>
+        <div class="av-trust-strip">
+          <span><i class="av-trust-dot" aria-hidden="true"></i>iOS 17+ 原生 SwiftUI</span>
+          <span><i class="av-trust-dot" aria-hidden="true"></i>数据仅存本机，不上传云端</span>
+          <span><i class="av-trust-dot" aria-hidden="true"></i>支持复诊用药明细导出</span>
+        </div>
+      </div>
+
+      <div class="av-stage-card">
+        <div class="av-phone-shell">
+          <div class="av-phone-screen" data-av-stage-zoom data-zoom-src="/assets/products/avela/zh-today.webp" data-zoom-alt="一服药 Avela 今日服药时间线界面" data-zoom-title="今日服药时间线" data-zoom-sub="按早、中、晚、睡前清晰排列，一键打卡或顺延">
+            <img data-av-stage-img src="/assets/products/avela/zh-today.webp" width="560" height="1218" alt="一服药 Avela 今日服药时间线界面">
+          </div>
+        </div>
+        <div class="av-stage-caption">
+          <strong data-av-stage-title>今日服药时间线</strong>
+          <p data-av-stage-desc>早、中、晚、睡前分区明确，未服与已服状态一眼区分（点击截图可放大）。</p>
+        </div>
+        <div class="av-screen-tabs" role="tablist" aria-label="切换应用界面截图">
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="true"
+            data-src="/assets/products/avela/zh-today.webp"
+            data-alt="一服药 Avela 今日服药时间线界面"
+            data-title="今日服药时间线"
+            data-desc="早、中、晚、睡前分区明确，未服与已服状态一眼区分（点击截图可放大）。">今日时间线</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-reminder.webp"
+            data-alt="一服药 Avela 用药提醒与顺延设置界面"
+            data-title="强提醒与延迟顺延"
+            data-desc="锁屏实时活动与重复提醒，忙碌时一键顺延 15 分钟不漏服。">准时提醒</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-plan.webp"
+            data-alt="一服药 Avela 隔日与复杂周期排药设置界面"
+            data-title="隔日与复杂周期排药"
+            data-desc="支持隔天、每 N 天、指定星期几与临时补记，不再靠脑子记单双日。">隔日排药</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-stock.webp"
+            data-alt="一服药 Avela 药盒库存余量界面"
+            data-title="药盒余量自动扣减"
+            data-desc="每次打卡自动减去对应片数，药盒还剩几天一目了然。">药盒余量</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-restock.webp"
+            data-alt="一服药 Avela 低余量补药预警界面"
+            data-title="低余量提前补药预警"
+            data-desc="低于设定警戒片数自动提醒，赶在断药前安排复诊或购药。">补药预警</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-dose.webp"
+            data-alt="一服药 Avela 半片与精细剂量录入界面"
+            data-title="半片与精细剂量"
+            data-desc="原生支持 0.5 片、1/4 片、毫克与毫升等常见医嘱单位。">半片剂量</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/zh-review.webp"
+            data-alt="一服药 Avela 复诊用药记录回顾界面"
+            data-title="复诊回顾与导出"
+            data-desc="近期打卡趋势与实际服药时间清晰汇总，复诊给医生看省心直观。">复诊导出</button>
+        </div>
+      </div>
     </div>
-   </div>
-   <div class="sub-stage">
-    <div class="sub-stage-phones">
-     <img src="/assets/avela-reminder.webp" width="560" height="1218" alt="一服药 Avela 定时提醒界面">
-     <img src="/assets/avela-today.webp" width="560" height="1218" alt="一服药 Avela 今日服药打卡界面">
-    </div>
-   </div>
   </section>
- </div>
 
- <section class="sub-section wrap" id="features">
-  <div class="sub-bento">
-   <article class="sub-card" data-reveal><span class="sub-card-num">01 / TODAY</span><h3>今日时间轴与实时活动</h3><p>早、中、晚、睡前按时段排开，支持锁屏实时活动（Live Activity）直接查看下一顿并一键打卡或顺延。</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">02 / SCHEDULE</span><h3>隔天、按周与多周期排药</h3><p>支持每日多次、隔日服药、按周几服药与临时补记，不再需要靠脑子记“今天是不是单双日”。</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">03 / STOCK</span><h3>药盒余量自动扣减与补药提醒</h3><p>确认服药后自动扣减对应片数，药盒余量低于设定天数时提前提醒，避免断药。</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">04 / PRIVACY</span><h3>拍照录入 · 复诊导出 · 无广告</h3><p>无需注册登录、纯本地离线运行、零开屏广告，支持拍照识别药盒并导出完整服药明细用于复诊。</p></article>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="desk" aria-labelledby="desk-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">INTERACTIVE DEMO / 交互体验</p>
+        <h2 id="desk-title">点一下“打卡已服”，看看隔日排药与库存自动扣减怎么协同工作。</h2>
+        <p>切换“今日 / 明日（隔日）”，观察隔天药品如何自动跳过停药日，以及半片打卡后如何触发低余量补药提示。</p>
+      </div>
 
- <section class="seo-section wrap" id="scenarios">
-  <div class="seo-head">
-   <p class="seo-kicker">USE CASES / 适用人群与场景</p>
-   <h2>把每天“有没有吃药”的焦虑降到最低</h2>
-   <p>无论是需要长期规律服药的慢性病管理，还是多种药物交叉、隔天吃一次的复杂医嘱，都可以用清晰的时间轴接管。</p>
-  </div>
-  <div class="seo-scenarios">
-   <article class="seo-scenario-card">
-    <p class="seo-kicker">场景 01</p>
-    <h3>隔天服药与周周期医嘱</h3>
-    <p>系统自带闹钟很难优雅解决“隔天吃半片”或“每周一三五服用”。在 Avela 里设好周期，到点只展示今天真正该吃的药和剂量。</p>
-   </article>
-   <article class="seo-scenario-card">
-    <p class="seo-kicker">场景 02</p>
-    <h3>防止重复吃药与漏服</h3>
-    <p>吃过之后在锁屏或首页点一次打卡，记录精确服药时间；家里长辈常忘记“刚才到底吃没吃”，打开时间轴一眼确认。</p>
-   </article>
-   <article class="seo-scenario-card">
-    <p class="seo-kicker">场景 03</p>
-    <h3>药盒余量预警与复诊导出</h3>
-    <p>提前知道某种药还够吃几天，赶在周末或节假日停诊前开药；复诊时直接导出近期服药历史，省去口头回忆。</p>
-   </article>
-  </div>
- </section>
+      <div class="av-desk" data-av-desk>
+        <div class="av-desk-bar">
+          <div class="av-day-toggle" role="group" aria-label="切换日期查看隔日排药">
+            <button type="button" class="av-day-btn" data-av-day="0" aria-pressed="true">今天（单日 · 隔日用药日）</button>
+            <button type="button" class="av-day-btn" data-av-day="1" aria-pressed="false">明天（双日 · 隔日停药日）</button>
+          </div>
+          <div class="av-desk-metrics">
+            <span>当日进度 <strong data-av-progress>0 / 3</strong></span>
+            <button type="button" class="av-desk-reset" data-av-reset>重置演示</button>
+          </div>
+        </div>
+        <div class="av-desk-body">
+          <div class="av-dose-list" data-av-dose-list></div>
+          <div class="av-desk-side">
+            <div class="av-side-block">
+              <h3>补药警戒状态</h3>
+              <div class="av-alert-box" data-av-alert></div>
+            </div>
+            <div class="av-side-block">
+              <h3>复诊导出明细预览</h3>
+              <pre class="av-log-box" data-av-log></pre>
+            </div>
+            <p class="av-desk-note">注：以上为界面交互演示示例，具体用药方案与剂量请严格遵医嘱。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
- <section class="seo-section wrap" id="compare">
-  <div class="seo-head">
-   <p class="seo-kicker">COMPARISON / 对比系统工具</p>
-   <h2>为什么不用 iOS 自带“提醒事项”或“健康”？</h2>
-  </div>
-  <div class="seo-compare-wrap">
-   <table class="seo-compare-table">
-    <thead>
-     <tr><th>对比维度</th><th>一服药 Avela</th><th>iOS 提醒事项 / 闹钟</th><th>常见带广告吃药 App</th></tr>
-    </thead>
-    <tbody>
-     <tr><td>药盒余量扣减</td><td>打卡自动扣片数，低余量预警</td><td>不支持库存与补药提醒</td><td>部分支持，但常绑定会员墙</td></tr>
-     <tr><td>隔日/复杂周期</td><td>原生支持隔天、按周、临时补记</td><td>闹钟仅支持按周几，易混淆单双日</td><td>界面繁杂，设置步骤冗长</td></tr>
-     <tr><td>隐私与账号</td><td>纯本地离线，无需注册登录</td><td>本地或 iCloud 同步</td><td>普遍强制手机号登录并收集健康画像</td></tr>
-     <tr><td>广告干扰</td><td>完全零广告，打开即打卡</td><td>无广告，但和日常待办混在一起</td><td>开屏广告频繁，长辈易误点下载</td></tr>
-    </tbody>
-   </table>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="features" aria-labelledby="features-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">CORE CAPABILITIES / 核心能力</p>
+        <h2 id="features-title">把每天真正会踩坑的 4 件事做到顺手。</h2>
+      </div>
+      <div class="av-bento">
+        <article class="av-card">
+          <span class="av-card-num">01 / 今日时间线</span>
+          <h3>锁屏 Live Activity 一键打卡或顺延</h3>
+          <p>早、中、晚、睡前按时段归组，提醒弹出时不用解锁进 App 翻找，在锁屏就能点“已服”或“顺延 15 分钟”，也不怕误触关闭闹钟后彻底忘记。</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">02 / 复杂周期</span>
+          <h3>隔天、每 N 天、按周与半片剂量原生支持</h3>
+          <p>针对华法林、优甲乐、激素减量或慢性病多药并行，直接配置隔日交替、指定星期几、半片/四分之一片和临时补记，不用在系统闹钟里手动开关。</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">03 / 药盒余量</span>
+          <h3>打卡自动扣片数，断药前提前提醒补药</h3>
+          <p>建药时填入当前剩余片数与警戒线，之后每次确认服药自动扣减。快吃完前提前提示加入补药清单，避免周末或出差时才发现断药。</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">04 / 隐私与复诊</span>
+          <h3>纯本地离线存储，复诊一键导出记录</h3>
+          <p>无需手机号注册、无开屏广告、无健康数据上传。所有记录只存在你的 iPhone 本地，复诊前可以一键导出近期用药计划和实际打卡时间给医生参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / 常见问题</p><h2>使用一服药 Avela 前，常见疑问解答。</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>和 iPhone 自带提醒事项或闹钟相比，一服药 Avela 有什么区别？</summary><p>系统闹钟和提醒事项无法自动扣减药片库存，也不容易同时管理隔天吃药、早中晚多时段剂量与漏服顺延。Avela 每次打卡自动扣减药盒余量并在快吃完时提醒补药，还能导出完整服药记录给医生复诊。</p></details>
-    <details><summary>支持隔天吃药、按周几服药或复杂剂量吗？</summary><p>支持。除了每日固定时段，Avela 支持隔日（每 2 天/N 天）、按周指定星期几、以及临时加服补记，适合华法林、激素减量或慢性病长期用药。</p></details>
-    <details><summary>药快吃完了会提前提醒补药吗？</summary><p>会的。在录入药品时填入当前片数与警戒阈值，每次确认服药后余量自动扣减，低于阈值时提前提示去医院或药店补药。</p></details>
-    <details><summary>需要注册账号或上传健康数据到云端吗？</summary><p>不需要。Avela 无需注册登录、完全离线可用、无开屏广告，所有服药记录仅保存在你的设备上。</p></details>
-    <details><summary>可以导出记录给医生看吗？</summary><p>支持一键导出近期用药计划与实际打卡时间明细，方便复诊时向医生说明依从性和调药依据。</p></details>
-   </div>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="compare" aria-labelledby="compare-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">COMPARISON / 方案对比</p>
+        <h2 id="compare-title">为什么不用系统闹钟或带广告的服药软件？</h2>
+      </div>
+      <div class="av-table-wrap">
+        <table class="av-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>一服药 Avela</th>
+              <th>iPhone 闹钟 / 提醒事项</th>
+              <th>常见广告类吃药 App</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>药盒余量</td>
+              <td>每次打卡自动扣减 + 低余量补药预警</td>
+              <td>无库存统计，容易临时断药</td>
+              <td>常需开通高价订阅才解锁</td>
+            </tr>
+            <tr>
+              <td>隔日与半片</td>
+              <td>原生支持隔天/每 N 天/按周与 0.5 片</td>
+              <td>隔日交替极易记混或漏改</td>
+              <td>表单冗长，老年人难上手</td>
+            </tr>
+            <tr>
+              <td>隐私与账号</td>
+              <td>100% 本地离线，无需注册登录</td>
+              <td>本地 / iCloud</td>
+              <td>强制手机号注册与健康画像</td>
+            </tr>
+            <tr>
+              <td>干扰与广告</td>
+              <td>零开屏广告、零弹窗推销</td>
+              <td>无广告</td>
+              <td>频繁开屏广告与资讯流干扰</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
- <section class="seo-section wrap" aria-label="延伸指南与相关产品">
-  <div class="seo-head">
-   <p class="seo-kicker">GUIDES &amp; MORE / 延伸指南与产品</p>
-   <h2>相关指南与健康记录工具</h2>
-  </div>
-  <div class="seo-related">
-   <a class="seo-related-card" href="/tools/medication-schedule-planner/"><strong>免费在线排药表与隔日服药日历</strong><span>支持隔日/单双日交替/服停周期、药盒余量推算、A4 打印与 .ics 导出。</span></a>
-   <a class="seo-related-card" href="/guides/medication-reminder-every-other-day/"><strong>隔天吃药怎么设置提醒不漏服？</strong><span>拆解隔日/按周服药与药盒库存管理的实用方法。</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/yong-yao-yu-liang-ji-suan/"><strong>用药余量与补药日期计算器</strong><span>输入当前片数与频次，快速估算下一次补药时间。</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/yao-pin-ku-cun/"><strong>药盒库存管理专题</strong><span>按片数追踪余量，在断药前提前安排复诊开药。</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/chang-qi-yong-yao/"><strong>长期用药与多时段方案</strong><span>把慢性病与多药交叉的日常服药计划整理清楚。</span></a>
-   <a class="seo-related-card" href="/shenbaobao/"><strong>肾宝保</strong><span>面向慢性肾病、腹透与血透的水入出、用药与复查记录工具。</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/support/"><strong>使用支持与隐私说明</strong><span>查看常见帮助、联系方式与纯本地隐私政策。</span></a>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="faq" aria-labelledby="faq-title">
+    <div class="av-wrap av-faq-grid">
+      <div>
+        <p class="av-kicker">FAQ / 常见问题</p>
+        <h2 id="faq-title">下载前你可能关心的几个问题。</h2>
+      </div>
+      <div class="av-faq-list">
+        <details open><summary>和 iPhone 自带提醒事项或闹钟相比，一服药 Avela 有什么区别？</summary><p>系统闹钟和提醒事项无法自动扣减药片库存，也不容易同时管理隔天吃药、早中晚多时段剂量与漏服顺延。Avela 每次打卡自动扣减药盒余量并在快吃完时提醒补药，还能导出完整服药记录给医生复诊。</p></details>
+        <details><summary>支持隔天吃药、按周几服药或复杂剂量吗？</summary><p>支持。除了每日固定时段，Avela 支持隔日（每 2 天/N 天）、按周指定星期几、以及临时加服补记，适合华法林、激素减量或慢性病长期用药。</p></details>
+        <details><summary>药快吃完了会提前提醒补药吗？</summary><p>会的。在录入药品时填入当前片数与警戒阈值，每次确认服药后余量自动扣减，低于阈值时提前提示去医院或药店补药。</p></details>
+        <details><summary>需要注册账号或上传健康数据到云端吗？</summary><p>不需要。Avela 无需注册登录、完全离线可用、无开屏广告，所有服药记录仅保存在你的设备上。</p></details>
+        <details><summary>可以导出记录给医生看吗？</summary><p>支持一键导出近期用药计划与实际打卡时间明细，方便复诊时向医生说明依从性和调药依据。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-section av-reveal" aria-label="延伸指南与相关产品">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">FREE TOOLS &amp; GUIDES / 免费在线工具与指南</p>
+        <h2>先用免费网页工具排表，或查看更多用药指南</h2>
+      </div>
+      <div class="av-related-grid">
+        <a class="av-related-card" href="/tools/medication-schedule-planner/"><strong>免费在线排药表与隔日服药日历</strong><span>支持隔日/单双日交替/服停周期、药盒余量推算、A4 打印与 .ics 导出。</span></a>
+        <a class="av-related-card" href="/guides/medication-reminder-every-other-day/"><strong>隔天吃药怎么设置提醒不漏服？</strong><span>拆解隔日/按周服药与药盒库存管理的实用方法。</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/yong-yao-yu-liang-ji-suan/"><strong>用药余量与补药日期计算器</strong><span>输入当前片数与频次，快速估算下一次补药时间。</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/yao-pin-ku-cun/"><strong>药盒库存管理专题</strong><span>按片数追踪余量，在断药前提前安排复诊开药。</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/chang-qi-yong-yao/"><strong>长期用药与多时段方案</strong><span>把慢性病与多药交叉的日常服药计划整理清楚。</span></a>
+        <a class="av-related-card" href="/shenbaobao/"><strong>肾宝保</strong><span>面向慢性肾病、腹透与血透的水入出、用药与复查记录工具。</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/support/"><strong>使用支持与隐私说明</strong><span>查看常见帮助、联系方式与纯本地隐私政策。</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-section av-reveal" aria-label="下载一服药 Avela">
+    <div class="av-wrap">
+      <div class="av-closing">
+        <div class="av-closing-copy">
+          <h2>把每天的药放进清楚的时间线里。</h2>
+          <p>免费下载一服药 Avela，零广告、免注册、离线可用。装好 1 分钟就能建好第一张排药表。</p>
+          <a class="av-btn av-btn-primary" href="https://apps.apple.com/cn/app/id6775778505" target="_blank" rel="noopener">前往 App Store 下载 ↗</a>
+        </div>
+        <button type="button" class="av-closing-qr" data-zoom-src="/assets/products/avela/qr-appstore.png" data-zoom-alt="一服药 Avela App Store 下载二维码" data-zoom-title="iPhone 扫码下载一服药 Avela" data-zoom-sub="使用 iPhone 相机扫描，直达 App Store 页面">
+          <img src="/assets/products/avela/qr-appstore.png" width="78" height="78" alt="一服药 Avela App Store 下载二维码">
+          <div>
+            <strong>iPhone 扫码直达 App Store</strong>
+            <span>点击放大 · 适用于 iOS 17+</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="链接"><a href="/">首页</a><a href="/forge/">Forge</a><a href="/asc-release-mcp/">ASC Release MCP</a><a href="/tempovela/">TempoVela</a><a href="/shenbaobao/">肾宝保</a><a href="/tinymoments/">小小纪念日</a><a href="/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
-<script src="/hub.js" defer></script>
+
+<footer class="av-footer">
+  <div class="av-wrap av-footer-inner">
+    <a class="av-footer-brand" href="/">moretea<span>.</span>lab</a>
+    <nav class="av-footer-links" aria-label="站点链接">
+      <a href="/">首页</a>
+      <a href="/forge/">Forge</a>
+      <a href="/asc-release-mcp/">ASC Release MCP</a>
+      <a href="/tempovela/">TempoVela</a>
+      <a href="/shenbaobao/">肾宝保</a>
+      <a href="/tinymoments/">小小纪念日</a>
+      <a href="/leafspan/">Leafspan</a>
+    </nav>
+    <small>© 2026 Moretea Lab</small>
+  </div>
+</footer>
+
+<div class="av-modal" data-av-modal aria-hidden="true" role="dialog" aria-label="图片放大预览">
+  <div class="av-modal-card">
+    <button type="button" class="av-modal-close" data-av-modal-close aria-label="关闭">×</button>
+    <img data-av-modal-img src="/assets/products/avela/qr-appstore.png" width="420" height="420" alt="一服药 Avela App Store 二维码">
+    <strong data-av-modal-title></strong>
+    <p data-av-modal-sub></p>
+  </div>
+</div>
+
+<script defer src="/avela.js?v=20270102"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

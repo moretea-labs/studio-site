@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#fafaf7">
 <title>Avela Meds — Pill Reminder &amp; Stock Tracker | Moretea Lab</title>
 <meta name="description" content="Avela Meds is an offline, ad-free iPhone pill reminder and stock tracker with every-other-day schedules, Live Activities, refill alerts, and visit export.">
 <meta name="author" content="Moretea Lab">
@@ -13,8 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/avela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/avela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=20261208-product-hub">
-<link rel="stylesheet" href="/product-site.css?v=20270102-wave2">
+<link rel="stylesheet" href="/avela.css?v=20270102">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moretea Lab">
 <meta property="og:locale" content="en_US">
@@ -33,93 +32,311 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Avela Meds","item":"https://moretea-lab.tech/en/avela/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use Avela Meds instead of Apple Reminders or Alarms?","acceptedAnswer":{"@type":"Answer","text":"Alarms and generic reminders cannot deduct pill inventory, track missed vs snoozed doses cleanly, or handle every-other-day regimens without cluttering your to-do list. Avela deducts stock automatically and exports clean adherence logs for doctor visits."}},{"@type":"Question","name":"Does Avela support every-other-day or custom weekly schedules?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can configure multiple times per day, every N days (including every other day), specific weekdays, and as-needed doses."}},{"@type":"Question","name":"Does Avela require an account or upload health data?","acceptedAnswer":{"@type":"Answer","text":"No. Avela works 100% offline on your iPhone with no account sign-up, no cloud tracking, and zero ads."}}]}</script>
 </head>
-<body class="sub-page sub-theme-avela">
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
- <a class="brand" href="/en/" aria-label="Moretea Lab"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">moretea<span class="brand-dot">.</span><small>LAB</small></span></a>
- <nav class="site-nav" aria-label="Main navigation"><a href="/en/#products">Products</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a class="language-link" href="/avela/" lang="zh-CN">中文</a></nav>
+<body class="av-page">
+<a class="av-skip" href="#main">Skip to content</a>
+
+<header class="av-header">
+  <div class="av-wrap av-header-inner">
+    <a class="av-brand" href="/en/avela/" aria-label="Avela Meds">
+      <img class="av-brand-icon" src="/assets/avela-icon.jpg" width="30" height="30" alt="Avela Meds app icon">
+      <span>Avela Meds</span>
+      <span class="av-brand-sep">/</span>
+      <span class="av-brand-studio">Moretea Lab</span>
+    </a>
+    <nav class="av-nav" aria-label="Main navigation">
+      <a href="#desk">Live Demo</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+      <a href="/en/#products">Products</a>
+      <a class="av-lang" href="/avela/" lang="zh-CN">中文</a>
+      <a class="av-nav-cta" href="https://apps.apple.com/us/app/id6775778505" target="_blank" rel="noopener">App Store ↗</a>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
- <div class="sub-hero-wrap">
-  <section class="sub-hero wrap" aria-labelledby="avela-title">
-   <div>
-    <div class="sub-breadcrumb"><a href="/en/">Moretea Lab</a><span>/</span><span>Avela Meds</span></div>
-    <div class="sub-wordmark"><img src="/assets/avela-icon.jpg" width="56" height="56" alt="Avela Meds app icon"><div><span>Avela Meds</span><small>IPHONE · V1.0.7</small></div></div>
-    <h1 id="avela-title">Calm pill reminders<br>&amp; <em>stock tracking</em>.</h1>
-    <ul class="feature-chips"><li>Every-other-day &amp; weekly</li><li>Auto stock deduction</li><li>Live Activities</li><li>Offline &amp; ad-free</li><li>Visit export</li></ul>
-    <div class="sub-actions" id="download">
-     <a class="hub-button hub-button-primary" href="https://apps.apple.com/us/app/id6775778505" target="_blank" rel="noopener">Download on App Store ↗</a>
-     <a class="hub-button hub-button-ghost" href="/en/#products">All Products</a>
+  <section class="av-hero" aria-labelledby="avela-title">
+    <div class="av-wrap av-hero-grid">
+      <div>
+        <div class="av-breadcrumb"><a href="/en/">Moretea Lab</a><span>/</span><span>Avela Meds</span></div>
+        <div class="av-eyebrow">
+          <img src="/assets/avela-icon.jpg" width="28" height="28" alt="Avela Meds app icon">
+          <span>iPhone Pill Reminder &amp; Stock Tracker</span>
+          <small>v1.0.7 · Offline &amp; Ad-Free</small>
+        </div>
+        <h1 id="avela-title">Daily pills, every-other-day schedules, and <em>bottle stock</em> — kept straight.</h1>
+        <p class="av-lead">Built for recurring regimens, half-tablet doses, alternating days, and family caregiving. No account sign-up, no ads, and every logged dose automatically subtracts from your remaining supply so you refill before running out.</p>
+        <ul class="av-pill-list">
+          <li>Every-other-day &amp; weekly cycles</li>
+          <li>Automatic stock deduction</li>
+          <li>Half-tablet doses</li>
+          <li>Lock screen Live Activities</li>
+          <li>100% offline · zero ads</li>
+        </ul>
+        <div class="av-cta-row" id="download">
+          <a class="av-btn av-btn-primary" href="https://apps.apple.com/us/app/id6775778505" target="_blank" rel="noopener">Download on App Store ↗</a>
+          <a class="av-btn av-btn-secondary" href="#desk">Try Stock Deduction Demo</a>
+          <button type="button" class="av-qr-pill" data-zoom-src="/assets/products/avela/qr-appstore.png" data-zoom-alt="Avela Meds App Store QR code" data-zoom-title="Scan on iPhone to install Avela Meds" data-zoom-sub="iOS 17+ · Free download · Zero ads, no account required">
+            <img src="/assets/products/avela/qr-appstore.png" width="44" height="44" alt="Avela Meds App Store QR code">
+            <div>
+              <strong>Scan on iPhone</strong>
+              <span>Click to enlarge QR</span>
+            </div>
+          </button>
+        </div>
+        <div class="av-trust-strip">
+          <span><i class="av-trust-dot" aria-hidden="true"></i>Native SwiftUI for iOS 17+</span>
+          <span><i class="av-trust-dot" aria-hidden="true"></i>On-device storage, zero cloud tracking</span>
+          <span><i class="av-trust-dot" aria-hidden="true"></i>Clean visit export for doctor appointments</span>
+        </div>
+      </div>
+
+      <div class="av-stage-card">
+        <div class="av-phone-shell">
+          <div class="av-phone-screen" data-av-stage-zoom data-zoom-src="/assets/products/avela/en-today.webp" data-zoom-alt="Avela Meds today medication timeline screen" data-zoom-title="Today's Medication Timeline" data-zoom-sub="Morning, noon, evening, and bedtime doses on one calm screen">
+            <img data-av-stage-img src="/assets/products/avela/en-today.webp" width="560" height="1218" alt="Avela Meds today medication timeline screen">
+          </div>
+        </div>
+        <div class="av-stage-caption">
+          <strong data-av-stage-title>Today's Medication Timeline</strong>
+          <p data-av-stage-desc>Morning, noon, evening, and bedtime grouped clearly — tap the screenshot to zoom.</p>
+        </div>
+        <div class="av-screen-tabs" role="tablist" aria-label="Switch app screenshots">
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="true"
+            data-src="/assets/products/avela/en-today.webp"
+            data-alt="Avela Meds today medication timeline screen"
+            data-title="Today's Medication Timeline"
+            data-desc="Morning, noon, evening, and bedtime grouped clearly — tap the screenshot to zoom.">Today</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-reminder.webp"
+            data-alt="Avela Meds reminder and snooze screen"
+            data-title="Reliable Reminders &amp; Snooze"
+            data-desc="Lock screen Live Activities let you mark taken or snooze 15 minutes without unlocking.">Reminders</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-plan.webp"
+            data-alt="Avela Meds flexible every-other-day schedule screen"
+            data-title="Every-Other-Day &amp; Custom Cycles"
+            data-desc="Configure every N days, specific weekdays, or as-needed doses without calendar clutter.">Schedules</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-stock.webp"
+            data-alt="Avela Meds pill box stock tracking screen"
+            data-title="Automatic Pill Box Stock"
+            data-desc="Each logged dose deducts from your bottle count automatically.">Stock</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-restock.webp"
+            data-alt="Avela Meds low-stock refill alert screen"
+            data-title="Low-Stock Refill Alerts"
+            data-desc="Get notified ahead of time when a bottle drops below your safety threshold.">Refill Alert</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-dose.webp"
+            data-alt="Avela Meds half-tablet dose entry screen"
+            data-title="Half-Tablet &amp; Exact Doses"
+            data-desc="Native support for 0.5 tablets, quarter tabs, mg, and mL.">Doses</button>
+          <button type="button" class="av-screen-tab" role="tab" aria-selected="false"
+            data-src="/assets/products/avela/en-review.webp"
+            data-alt="Avela Meds adherence review and visit export screen"
+            data-title="Visit Review &amp; Export"
+            data-desc="Export clean adherence history and timestamps for your next doctor visit.">Visit Export</button>
+        </div>
+      </div>
     </div>
-   </div>
-   <div class="sub-stage">
-    <div class="sub-stage-phones">
-     <img src="/assets/avela-reminder-en.webp" width="560" height="1218" alt="Avela Meds reminder schedule screen">
-     <img src="/assets/avela-today-en.webp" width="560" height="1218" alt="Avela Meds today medication timeline">
-    </div>
-   </div>
   </section>
- </div>
 
- <section class="sub-section wrap" id="features">
-  <div class="sub-bento">
-   <article class="sub-card" data-reveal><span class="sub-card-num">01 / TODAY</span><h3>Clear Daily Timeline</h3><p>Morning, noon, evening, and bedtime doses organized on one calm timeline with lock screen Live Activity check-ins.</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">02 / SCHEDULE</span><h3>Every-Other-Day &amp; Custom Cycles</h3><p>Supports multi-dose daily schedules, every-N-day intervals, specific weekdays, and quick as-needed entries.</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">03 / STOCK</span><h3>Automatic Pill Box Deduction</h3><p>Each logged dose subtracts from your bottle count and warns you before you run out.</p></article>
-   <article class="sub-card" data-reveal><span class="sub-card-num">04 / PRIVACY</span><h3>Offline, Private &amp; Exportable</h3><p>No sign-up, zero ads, photo-assisted entry, and clean medication history export for doctor appointments.</p></article>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="desk" aria-labelledby="desk-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">INTERACTIVE DEMO</p>
+        <h2 id="desk-title">Tap "Mark taken" to see QOD scheduling and live stock deduction in action.</h2>
+        <p>Switch between Today and Tomorrow (QOD) to see how every-other-day regimens skip off-days automatically while half-tablet check-ins trigger low-stock refill alerts.</p>
+      </div>
 
- <section class="seo-section wrap" id="compare">
-  <div class="seo-head">
-   <p class="seo-kicker">COMPARISON</p>
-   <h2>Why Avela Meds instead of Apple Reminders or ad-heavy trackers?</h2>
-  </div>
-  <div class="seo-compare-wrap">
-   <table class="seo-compare-table">
-    <thead>
-     <tr><th>Feature</th><th>Avela Meds</th><th>iOS Reminders / Alarms</th><th>Ad-Supported Pill Apps</th></tr>
-    </thead>
-    <tbody>
-     <tr><td>Pill Inventory</td><td>Auto-deducts per dose + low-stock alert</td><td>No inventory tracking</td><td>Often locked behind subscriptions</td></tr>
-     <tr><td>Every-Other-Day</td><td>Native every-N-day &amp; weekday schedules</td><td>Easy to lose track of alternating days</td><td>Cluttered setup screens</td></tr>
-     <tr><td>Privacy</td><td>100% local on-device, no account needed</td><td>Local / iCloud</td><td>Mandatory login &amp; data profiling</td></tr>
-     <tr><td>Ads</td><td>Zero ads or popups</td><td>Zero ads</td><td>Frequent full-screen ads</td></tr>
-    </tbody>
-   </table>
-  </div>
- </section>
+      <div class="av-desk" data-av-desk>
+        <div class="av-desk-bar">
+          <div class="av-day-toggle" role="group" aria-label="Switch day for every-other-day schedule">
+            <button type="button" class="av-day-btn" data-av-day="0" aria-pressed="true">Today (QOD On-Day)</button>
+            <button type="button" class="av-day-btn" data-av-day="1" aria-pressed="false">Tomorrow (QOD Off-Day)</button>
+          </div>
+          <div class="av-desk-metrics">
+            <span>Progress <strong data-av-progress>0 / 3</strong></span>
+            <button type="button" class="av-desk-reset" data-av-reset>Reset</button>
+          </div>
+        </div>
+        <div class="av-desk-body">
+          <div class="av-dose-list" data-av-dose-list></div>
+          <div class="av-desk-side">
+            <div class="av-side-block">
+              <h3>Refill Threshold Status</h3>
+              <div class="av-alert-box" data-av-alert></div>
+            </div>
+            <div class="av-side-block">
+              <h3>Visit Export Preview</h3>
+              <pre class="av-log-box" data-av-log></pre>
+            </div>
+            <p class="av-desk-note">Interactive UI illustration only. Always follow your clinician's prescribed dosing schedule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ</p><h2>Frequently asked questions.</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>Why use Avela Meds instead of Apple Reminders or Alarms?</summary><p>Alarms and generic reminders cannot deduct pill inventory, track missed vs snoozed doses cleanly, or handle every-other-day regimens without cluttering your to-do list. Avela deducts stock automatically and exports clean adherence logs for doctor visits.</p></details>
-    <details><summary>Does Avela support every-other-day or custom weekly schedules?</summary><p>Yes. You can configure multiple times per day, every N days (including every other day), specific weekdays, and as-needed doses.</p></details>
-    <details><summary>Does Avela require an account or upload health data?</summary><p>No. Avela works 100% offline on your iPhone with no account sign-up, no cloud tracking, and zero ads.</p></details>
-   </div>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="features" aria-labelledby="features-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">CORE CAPABILITIES</p>
+        <h2 id="features-title">Four practical details that make daily adherence stick.</h2>
+      </div>
+      <div class="av-bento">
+        <article class="av-card">
+          <span class="av-card-num">01 / TODAY</span>
+          <h3>Clear Daily Timeline &amp; Live Activities</h3>
+          <p>Morning, noon, evening, and bedtime doses stay organized on one calm timeline. Mark taken or snooze 15 minutes right from your lock screen without getting lost in menus.</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">02 / SCHEDULE</span>
+          <h3>Every-Other-Day, Weekly &amp; Half-Tablet Doses</h3>
+          <p>Handles multi-dose daily regimens, every-N-day intervals, specific weekdays, 0.5-tablet splits, and quick as-needed entries cleanly.</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">03 / STOCK</span>
+          <h3>Automatic Pill Box Deduction &amp; Refill Alerts</h3>
+          <p>Enter your starting bottle count and warning threshold once. Every confirmed dose subtracts automatically and flags refills before you run out.</p>
+        </article>
+        <article class="av-card">
+          <span class="av-card-num">04 / PRIVACY</span>
+          <h3>100% Offline, Ad-Free &amp; Visit-Ready Export</h3>
+          <p>No sign-up, zero ads, and no cloud profiling. Your medication log stays on your iPhone and exports cleanly when you walk into a doctor appointment.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
- <section class="seo-section wrap" aria-label="Guides and Tools">
-  <div class="seo-head">
-   <p class="seo-kicker">GUIDES &amp; TOOLS</p>
-   <h2>Medication tools &amp; guides</h2>
-  </div>
-  <div class="seo-related">
-   <a class="seo-related-card" href="/tools/medication-schedule-planner/"><strong>Free Printable Medication Schedule &amp; QOD Planner</strong><span>Plan daily, every-other-day, alternating-dose, and cycling meds with refill countdown, A4 print, and .ics export.</span></a>
-   <a class="seo-related-card" href="/guides/avela-vs-apple-health-medications/"><strong>Avela vs Apple Health Medications</strong><span>Compare pill inventory deduction, refill alerts, and complex schedules.</span></a>
-   <a class="seo-related-card" href="/guides/medisafe-alternative-offline-iphone/"><strong>Best Offline Medisafe Alternative (2026)</strong><span>Compare Avela Meds vs Medisafe ($4.99/mo), Apple Health, and MyTherapy on privacy, ads, and flexible dosing.</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/en/refill-calculator/"><strong>Medication Refill Calculator</strong><span>Estimate your next refill date from remaining pills and dose frequency.</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/en/pill-reminder/"><strong>Pill Reminder Guide</strong><span>Set up reliable reminders for daily and multi-slot routines.</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/en/complex-medication-schedule/"><strong>Complex Medication Schedules</strong><span>Organize every-other-day, weekly, and as-needed doses clearly.</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/en/medication-inventory/"><strong>Medication Inventory Guide</strong><span>Keep track of remaining supply before running low on refills.</span></a>
-   <a class="seo-related-card" href="https://avela.moretea-lab.tech/en/support/"><strong>Support &amp; Privacy Policy</strong><span>Get help or review how offline-only local data storage works.</span></a>
-  </div>
- </section>
+  <section class="av-section av-reveal" id="compare" aria-labelledby="compare-title">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">COMPARISON</p>
+        <h2 id="compare-title">Why Avela Meds instead of Apple Reminders or ad-heavy trackers?</h2>
+      </div>
+      <div class="av-table-wrap">
+        <table class="av-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Avela Meds</th>
+              <th>iOS Reminders / Alarms</th>
+              <th>Ad-Supported Pill Apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pill Inventory</td>
+              <td>Auto-deducts per dose + low-stock alert</td>
+              <td>No inventory tracking</td>
+              <td>Often locked behind subscriptions</td>
+            </tr>
+            <tr>
+              <td>Every-Other-Day</td>
+              <td>Native every-N-day &amp; weekday schedules</td>
+              <td>Easy to lose track of alternating days</td>
+              <td>Cluttered setup screens</td>
+            </tr>
+            <tr>
+              <td>Privacy</td>
+              <td>100% local on-device, no account needed</td>
+              <td>Local / iCloud</td>
+              <td>Mandatory login &amp; data profiling</td>
+            </tr>
+            <tr>
+              <td>Ads</td>
+              <td>Zero ads or popups</td>
+              <td>Zero ads</td>
+              <td>Frequent full-screen ads</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-section av-reveal" id="faq" aria-labelledby="faq-title">
+    <div class="av-wrap av-faq-grid">
+      <div>
+        <p class="av-kicker">FAQ</p>
+        <h2 id="faq-title">Frequently asked questions.</h2>
+      </div>
+      <div class="av-faq-list">
+        <details open><summary>Why use Avela Meds instead of Apple Reminders or Alarms?</summary><p>Alarms and generic reminders cannot deduct pill inventory, track missed vs snoozed doses cleanly, or handle every-other-day regimens without cluttering your to-do list. Avela deducts stock automatically and exports clean adherence logs for doctor visits.</p></details>
+        <details><summary>Does Avela support every-other-day or custom weekly schedules?</summary><p>Yes. You can configure multiple times per day, every N days (including every other day), specific weekdays, and as-needed doses.</p></details>
+        <details><summary>Does Avela require an account or upload health data?</summary><p>No. Avela works 100% offline on your iPhone with no account sign-up, no cloud tracking, and zero ads.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-section av-reveal" aria-label="Guides and Tools">
+    <div class="av-wrap">
+      <div class="av-section-head">
+        <p class="av-kicker">GUIDES &amp; TOOLS</p>
+        <h2>Free browser medication tools &amp; guides</h2>
+      </div>
+      <div class="av-related-grid">
+        <a class="av-related-card" href="/tools/medication-schedule-planner/"><strong>Free Printable Medication Schedule &amp; QOD Planner</strong><span>Plan daily, every-other-day, alternating-dose, and cycling meds with refill countdown, A4 print, and .ics export.</span></a>
+        <a class="av-related-card" href="/guides/avela-vs-apple-health-medications/"><strong>Avela vs Apple Health Medications</strong><span>Compare pill inventory deduction, refill alerts, and complex schedules.</span></a>
+        <a class="av-related-card" href="/guides/medisafe-alternative-offline-iphone/"><strong>Best Offline Medisafe Alternative (2026)</strong><span>Compare Avela Meds vs Medisafe ($4.99/mo), Apple Health, and MyTherapy on privacy, ads, and flexible dosing.</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/en/refill-calculator/"><strong>Medication Refill Calculator</strong><span>Estimate your next refill date from remaining pills and dose frequency.</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/en/pill-reminder/"><strong>Pill Reminder Guide</strong><span>Set up reliable reminders for daily and multi-slot routines.</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/en/complex-medication-schedule/"><strong>Complex Medication Schedules</strong><span>Organize every-other-day, weekly, and as-needed doses clearly.</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/en/medication-inventory/"><strong>Medication Inventory Guide</strong><span>Keep track of remaining supply before running low on refills.</span></a>
+        <a class="av-related-card" href="https://avela.moretea-lab.tech/en/support/"><strong>Support &amp; Privacy Policy</strong><span>Get help or review how offline-only local data storage works.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-section av-reveal" aria-label="Download Avela Meds">
+    <div class="av-wrap">
+      <div class="av-closing">
+        <div class="av-closing-copy">
+          <h2>Keep your daily schedule and bottle stock calm and clear.</h2>
+          <p>Free on the App Store for iPhone (iOS 17+). Zero ads, no sign-up, and 100% offline.</p>
+          <a class="av-btn av-btn-primary" href="https://apps.apple.com/us/app/id6775778505" target="_blank" rel="noopener">Download on App Store ↗</a>
+        </div>
+        <button type="button" class="av-closing-qr" data-zoom-src="/assets/products/avela/qr-appstore.png" data-zoom-alt="Avela Meds App Store QR code" data-zoom-title="Scan on iPhone to install Avela Meds" data-zoom-sub="Point your iPhone camera to open Avela Meds on the App Store">
+          <img src="/assets/products/avela/qr-appstore.png" width="78" height="78" alt="Avela Meds App Store QR code">
+          <div>
+            <strong>Scan on iPhone</strong>
+            <span>Click to enlarge · iOS 17+</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><a class="footer-brand" href="/en/">moretea<span>.</span>lab</a><p>macOS &amp; iPhone</p><nav aria-label="Links"><a href="/en/">Home</a><a href="/en/forge/">Forge</a><a href="/en/asc-release-mcp/">ASC Release MCP</a><a href="/en/tempovela/">TempoVela</a><a href="/en/shenbaobao/">Shenbaobao</a><a href="/en/tinymoments/">Tiny Moments</a><a href="/en/leafspan/">Leafspan</a></nav><small>© 2026 Moretea Lab</small></div></footer>
-<script src="/hub.js" defer></script>
+
+<footer class="av-footer">
+  <div class="av-wrap av-footer-inner">
+    <a class="av-footer-brand" href="/en/">moretea<span>.</span>lab</a>
+    <nav class="av-footer-links" aria-label="Links">
+      <a href="/en/">Home</a>
+      <a href="/en/forge/">Forge</a>
+      <a href="/en/asc-release-mcp/">ASC Release MCP</a>
+      <a href="/en/tempovela/">TempoVela</a>
+      <a href="/en/shenbaobao/">Shenbaobao</a>
+      <a href="/en/tinymoments/">Tiny Moments</a>
+      <a href="/en/leafspan/">Leafspan</a>
+    </nav>
+    <small>© 2026 Moretea Lab</small>
+  </div>
+</footer>
+
+<div class="av-modal" data-av-modal aria-hidden="true" role="dialog" aria-label="Image preview">
+  <div class="av-modal-card">
+    <button type="button" class="av-modal-close" data-av-modal-close aria-label="Close">×</button>
+    <img data-av-modal-img src="/assets/products/avela/qr-appstore.png" width="420" height="420" alt="Avela Meds App Store QR code">
+    <strong data-av-modal-title></strong>
+    <p data-av-modal-sub></p>
+  </div>
+</div>
+
+<script defer src="/avela.js?v=20270102"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
