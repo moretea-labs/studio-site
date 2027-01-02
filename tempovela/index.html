@@ -41,7 +41,7 @@
       <img src="/assets/products/tempovela/icon.webp" alt="TempoVela 应用图标" width="192" height="192">
       <span class="tv-brand-meta">
         <span class="tv-brand-name">TempoVela</span>
-        <span class="tv-brand-tag">声学练琴控制台</span>
+        <span class="tv-brand-tag">节拍 · 调音 · 看谱</span>
       </span>
     </a>
     <nav class="tv-nav" aria-label="页面导航">
@@ -63,17 +63,17 @@
   <section class="tv-hero">
     <div class="tv-wrap tv-hero-grid">
       <div>
-        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>iOS 原生 · AVAudioEngine 零漂移 · 全离线 · 零广告</div>
-        <h1>把节拍锁死，<br>把音准听透。</h1>
-        <p class="tv-hero-lead">像真正的桌面声学硬件一样打开即用：零漂移专业节拍器（含 180 BPM 超慢跑预设）、吉他/古琴/琵琶自定义定弦调音、洞箫与口琴压音跟练，以及支持反复记号展开的离线乐谱舞台。</p>
+        <div class="tv-kicker"><span class="tv-kicker-dot" aria-hidden="true"></span>iPhone 离线可用 · 无广告 · 不用登录</div>
+        <h1>练琴、调音、看谱，<br>打开就能用。</h1>
+        <p class="tv-hero-lead">一个安静的 iPhone 练习工具：节拍器带 180 BPM 超慢跑预设，调音支持吉他、古琴、琵琶和二胡，也能练洞箫气息、口琴压音，导入本地乐谱直接跟拍滚动。</p>
 
-        <div class="tv-console" id="tv-console" aria-label="在线声学硬件控制台">
+        <div class="tv-console" id="tv-console" aria-label="在线节拍与定音试听">
           <div class="tv-console-bar">
             <div class="tv-mode-tabs" role="tablist" aria-label="控制台模式">
               <button type="button" class="tv-mode-tab is-active" data-mode="metro" role="tab">节拍器</button>
               <button type="button" class="tv-mode-tab" data-mode="pitch" role="tab">定音笛</button>
             </div>
-            <span class="tv-console-status">Web Audio 实时发声</span>
+            <span class="tv-console-status">网页试听</span>
           </div>
 
           <div class="tv-pane" data-pane="metro">
@@ -115,7 +115,7 @@
             <div class="tv-chip-group" aria-label="常用速度预设">
               <button type="button" class="tv-chip-btn tv-preset" data-bpm="68">68 · 古琴慢练</button>
               <button type="button" class="tv-chip-btn tv-preset" data-bpm="92">92 · 洞箫</button>
-              <button type="button" class="tv-chip-btn tv-preset is-active" data-bpm="120">120 · 标准律动</button>
+              <button type="button" class="tv-chip-btn tv-preset is-active" data-bpm="120">120 · 常用速度</button>
               <button type="button" class="tv-chip-btn tv-preset" data-bpm="180">180 · 超慢跑</button>
             </div>
           </div>
@@ -148,10 +148,10 @@
 
       <div class="tv-hero-stage">
         <div class="tv-device">
-          <img id="tv-hero-img" src="/assets/products/tempovela/zh-metronome.webp" alt="TempoVela 零漂移节拍器 iPhone 界面" width="840" height="1826" fetchpriority="high">
+          <img id="tv-hero-img" src="/assets/products/tempovela/zh-metronome.webp" alt="TempoVela 节拍器 iPhone 界面" width="840" height="1826" fetchpriority="high">
         </div>
         <div class="tv-stage-switcher" aria-label="切换真机界面预览">
-          <button type="button" class="tv-stage-btn is-active" data-src="/assets/products/tempovela/zh-metronome.webp" data-alt="TempoVela 零漂移节拍器 iPhone 界面"><strong>01</strong><span>节拍器</span></button>
+          <button type="button" class="tv-stage-btn is-active" data-src="/assets/products/tempovela/zh-metronome.webp" data-alt="TempoVela 节拍器 iPhone 界面"><strong>01</strong><span>节拍器</span></button>
           <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-tuner.webp" data-alt="TempoVela 高精度调音器界面"><strong>02</strong><span>调音台</span></button>
           <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-xiao.webp" data-alt="TempoVela 洞箫与口琴压音跟练界面"><strong>03</strong><span>洞箫/口琴</span></button>
           <button type="button" class="tv-stage-btn" data-src="/assets/products/tempovela/zh-score.webp" data-alt="TempoVela 离线乐谱舞台界面"><strong>04</strong><span>看谱台</span></button>
@@ -166,28 +166,28 @@
     <div class="tv-wrap">
       <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">真实练琴场景</p>
-          <h2>按你的真实练习方式切换。</h2>
+          <p class="tv-sec-eyebrow">常用场景</p>
+          <h2>不同练习场景，看看怎么用。</h2>
         </div>
-        <p class="tv-sec-sub">点开下方场景，直接看 TempoVela 在超慢跑、民乐定弦、吹奏音准与离线看谱里如何解决问题。</p>
+        <p class="tv-sec-sub">点开对应标签，看看平时练琴或慢跑时会用到哪些功能。</p>
       </div>
 
       <div class="tv-scenario-tabs" role="tablist" aria-label="练习场景切换">
-        <button type="button" class="tv-sc-tab is-active" data-sc="jog" role="tab">180 BPM 超慢跑与律动</button>
-        <button type="button" class="tv-sc-tab" data-sc="tuner" role="tab">吉他、古琴与琵琶定弦</button>
+        <button type="button" class="tv-sc-tab is-active" data-sc="jog" role="tab">慢跑配速与练琴打拍</button>
+        <button type="button" class="tv-sc-tab" data-sc="tuner" role="tab">吉他、古琴与琵琶调音</button>
         <button type="button" class="tv-sc-tab" data-sc="wind" role="tab">洞箫与 G Blues 口琴压音</button>
-        <button type="button" class="tv-sc-tab" data-sc="score" role="tab">离线 MusicXML 看谱舞台</button>
+        <button type="button" class="tv-sc-tab" data-sc="score" role="tab">本地乐谱自动滚屏</button>
       </div>
 
       <div class="tv-scenario-card" data-sc-card="jog">
         <div>
-          <span class="tv-sc-badge">场景 01 · 零漂移底层音频引擎</span>
-          <h3>连跑 45 分钟 180 BPM，一拍都不飘。</h3>
-          <p>普通用 UI 定时器实现的节拍器，跑几分钟就会出现肉耳可闻的抖动。TempoVela 直接基于 iOS AVAudioEngine 采样级调度，无论是超慢跑步频还是高密度细分练习都严丝合缝。</p>
+          <span class="tv-sc-badge">节拍器</span>
+          <h3>需要稳拍的时候跟得住，随时改速度也顺手。</h3>
+          <p>练难点小节时先放慢，熟练了再一点点提速；出门慢跑切到 180 BPM 预设也能一直稳着走。声音通过 iOS 原生音频引擎调度，放后台听同样稳定。</p>
           <ul class="tv-sc-points">
-            <li><strong>180 预设</strong><span>一键切到 180 BPM 超慢跑步频，息屏后台依然稳定输出。</span></li>
-            <li><strong>实时细分</strong><span>四分、八分、三连音与十六分重音随时切换，不中断当前小节。</span></li>
-            <li><strong>纯净无扰</strong><span>零开屏广告、零中途插屏，把注意力完整留给呼吸与律动。</span></li>
+            <li><strong>180 预设</strong><span>点一下就能切到常用的超慢跑步频，锁屏放口袋也能听。</span></li>
+            <li><strong>拍型切换</strong><span>四分、八分、三连音和十六分重音都能按需改，不用停下来重新设。</span></li>
+            <li><strong>没有广告</strong><span>没有开屏和弹窗打断，打开就是节拍界面。</span></li>
           </ul>
         </div>
         <div class="tv-sc-visual">
@@ -197,9 +197,9 @@
 
       <div class="tv-scenario-card" data-sc-card="tuner" hidden>
         <div>
-          <span class="tv-sc-badge">场景 02 · ±0.1 音分高精度测音</span>
-          <h3>吉他、古琴、二胡与琵琶自定义定弦，远看一眼读准。</h3>
-          <p>暗色高对比度表盘专为谱架远距阅读优化，内置常用民乐与吉他定弦模板，也支持自由微调 A4 基准频率。</p>
+          <span class="tv-sc-badge">调音器</span>
+          <h3>常用乐器和民乐定弦都有，放在谱架上也能看清。</h3>
+          <p>深色表盘在房间灯光下不刺眼，指针和音分数字够大。除了十二平均律和吉他，也整理了古琴、琵琶和二胡的定弦。</p>
           <ul class="tv-sc-points">
             <li><strong>民乐定弦</strong><span>内置吉他、古琴正调/紧五弦、琵琶与二胡常用定弦预设。</span></li>
             <li><strong>快速锁定</strong><span>低延迟本地麦克风测音，拨弦后迅速稳定显示音分偏差。</span></li>
@@ -213,9 +213,9 @@
 
       <div class="tv-scenario-card" data-sc-card="wind" hidden>
         <div>
-          <span class="tv-sc-badge">场景 03 · 吹奏音准轨迹</span>
-          <h3>把洞箫长音稳度与 G Blues 口琴压音深度直接画出来。</h3>
-          <p>普通指针调音器面对吹奏乐器容易剧烈跳动。TempoVela 用清晰的目标音高带展示实时气息变化，帮你稳定洞箫口风、精准踩中第二把位口琴压音。</p>
+          <span class="tv-sc-badge">洞箫与口琴</span>
+          <h3>吹洞箫长音、练口琴压音，音高变化看得见。</h3>
+          <p>吹奏乐器用普通指针调音经常晃得看不清。这里会画出连续的音高轨迹和目标位置，练长音稳度和第二把位 G Blues 压音更容易找到感觉。</p>
           <ul class="tv-sc-points">
             <li><strong>洞箫专项</strong><span>针对竹箫泛音与气息控音优化的实时音高轨迹视图。</span></li>
             <li><strong>蓝调压音</strong><span>清晰标注第二把位 G Blues 口琴半音与全音吸气压音目标带。</span></li>
@@ -229,9 +229,9 @@
 
       <div class="tv-scenario-card tv-score-stage" data-sc-card="score" hidden>
         <div>
-          <span class="tv-sc-badge">场景 04 · 离线乐谱舞台</span>
-          <h3>双手留在乐器上，本地 MusicXML / PDF 乐谱自己跟着节拍走。</h3>
-          <p>导入本地乐谱即刻离线打开，连续平滑滚屏同步当前 BPM，自动展开反复记号与房子跳越，难点乐句随手框选降速循环。</p>
+          <span class="tv-sc-badge">乐谱库</span>
+          <h3>导入自己的乐谱，练的时候不用腾手翻页。</h3>
+          <p>支持本地导入 MusicXML、MXL、PDF 和 Guitar Pro。看谱时可以直接调速度、反复滚屏，遇到不熟的小节也能圈出来放慢多练几遍。</p>
           <ul class="tv-sc-points">
             <li><strong>多格式导入</strong><span>原生支持 MusicXML、MXL、PDF 与 Guitar Pro 本地导入。</span></li>
             <li><strong>反复展开</strong><span>自动处理 D.S./D.C. 与反复跳越，长曲目连贯演奏不手翻。</span></li>
@@ -239,7 +239,7 @@
           </ul>
         </div>
         <div class="tv-sc-visual">
-          <img src="/assets/products/tempovela/zh-score.webp" alt="TempoVela 离线乐谱舞台真机界面" width="840" height="1826" loading="lazy">
+          <img src="/assets/products/tempovela/zh-score.webp" alt="TempoVela 离线乐谱滚动界面" width="840" height="1826" loading="lazy">
         </div>
       </div>
     </div>
@@ -251,43 +251,43 @@
     <div class="tv-wrap">
       <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">三联乐器机架</p>
-          <h2>三大专业模块，收进一块安静的屏幕。</h2>
+          <p class="tv-sec-eyebrow">功能一览</p>
+          <h2>平时练琴要用的，放在一个 App 里。</h2>
         </div>
-        <p class="tv-sec-sub">为真实谱架暗光环境与零切屏练琴打磨，拒绝多余装饰。</p>
+        <p class="tv-sec-sub">不用在节拍器、调音器和看谱软件之间来回切换。</p>
       </div>
 
       <div class="tv-rack">
         <article class="tv-bay">
-          <div class="tv-bay-head"><span>BAY 01 · 调音台</span><span>±0.1 音分</span></div>
+          <div class="tv-bay-head"><span>调音</span><span>±0.1 音分</span></div>
           <div class="tv-bay-body">
             <h3>吉他、古琴、琵琶与十二平均律</h3>
             <p>自定义民乐定弦与高对比音分指针，谱架远距一眼看清偏高或偏低。</p>
           </div>
           <div class="tv-bay-screen">
-            <img src="/assets/products/tempovela/zh-tuner.webp" alt="TempoVela 高精度调音器机架展示" width="840" height="1826" loading="lazy">
+            <img src="/assets/products/tempovela/zh-tuner.webp" alt="TempoVela 调音器界面" width="840" height="1826" loading="lazy">
           </div>
         </article>
 
         <article class="tv-bay">
-          <div class="tv-bay-head"><span>BAY 02 · 吹奏音准</span><span>实时轨迹</span></div>
+          <div class="tv-bay-head"><span>洞箫 / 口琴</span><span>音高轨迹</span></div>
           <div class="tv-bay-body">
             <h3>洞箫与 G Blues 口琴压音</h3>
             <p>把气息波动与吸气压音深度实时可视化，长音与压音练得明明白白。</p>
           </div>
           <div class="tv-bay-screen">
-            <img src="/assets/products/tempovela/zh-xiao.webp" alt="TempoVela 洞箫与口琴压音机架展示" width="840" height="1826" loading="lazy">
+            <img src="/assets/products/tempovela/zh-xiao.webp" alt="TempoVela 洞箫与口琴压音界面" width="840" height="1826" loading="lazy">
           </div>
         </article>
 
         <article class="tv-bay">
-          <div class="tv-bay-head"><span>BAY 03 · 练习课</span><span>阶梯训练</span></div>
+          <div class="tv-bay-head"><span>练习课</span><span>日常基本功</span></div>
           <div class="tv-bay-body">
             <h3>节奏细分与民乐跟练课程</h3>
-            <p>拆解日常基本功的阶梯训练，无账号门槛，无中途广告打断手感。</p>
+            <p>按节奏和音准整理的小节练习，打开就能练，不需要注册账号。</p>
           </div>
           <div class="tv-bay-screen">
-            <img src="/assets/products/tempovela/zh-courses.webp" alt="TempoVela 节奏与民乐练习课机架展示" width="840" height="1826" loading="lazy">
+            <img src="/assets/products/tempovela/zh-courses.webp" alt="TempoVela 节奏与民乐练习课界面" width="840" height="1826" loading="lazy">
           </div>
         </article>
       </div>
@@ -300,8 +300,8 @@
     <div class="tv-wrap">
       <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">直白对比</p>
-          <h2>为什么练琴的人会换掉广告节拍器。</h2>
+          <p class="tv-sec-eyebrow">使用体验</p>
+          <h2>和一般免费节拍器有什么不同</h2>
         </div>
       </div>
       <div class="tv-compare">
@@ -315,12 +315,12 @@
           </ul>
         </div>
         <div class="tv-cmp-card is-tv">
-          <h3>TempoVela 声学练琴台</h3>
+          <h3>TempoVela</h3>
           <ul class="tv-cmp-list">
-            <li><span class="tv-cmp-mark is-good">✓</span><span>全程零开屏广告、零横幅、零登录墙，点开图标 1 秒进入节拍。</span></li>
-            <li><span class="tv-cmp-mark is-good">✓</span><span>iOS AVAudioEngine 采样级零漂移调度，内置 180 BPM 超慢跑预设。</span></li>
-            <li><span class="tv-cmp-mark is-good">✓</span><span>节拍器、±0.1 音分民乐调音、洞箫/口琴压音与离线看谱同屏协同。</span></li>
-            <li><span class="tv-cmp-mark is-good">✓</span><span>全本地离线运行，麦克风音频与本地乐谱文件绝不上传云端。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>没有开屏广告和弹窗，打开就是练习界面，不用注册登录。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>原生音频引擎发声稳定，长时跟练或 180 BPM 慢跑不容易跑偏。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>节拍、调音、洞箫/口琴音准和本地乐谱放在同一个 App 里。</span></li>
+            <li><span class="tv-cmp-mark is-good">✓</span><span>完全离线可用，麦克风测音和乐谱都在手机本地处理。</span></li>
           </ul>
         </div>
       </div>
@@ -333,15 +333,15 @@
     <div class="tv-wrap">
       <div class="tv-sec-head">
         <div>
-          <p class="tv-sec-eyebrow">硬核规格与免费网页工具</p>
-          <h2>电脑前也能直接用我们的免费声学工具。</h2>
+          <p class="tv-sec-eyebrow">技术与网页工具</p>
+          <h2>在电脑前也可以先试试网页小工具。</h2>
         </div>
       </div>
       <div class="tv-matrix">
         <div class="tv-cell">
           <div class="tv-cell-k">音频时钟</div>
           <h3>AVAudioEngine</h3>
-          <p>采样级精准调度，长时间练琴与 180 BPM 超慢跑始终稳定不漂移。</p>
+          <p>用 iOS 原生音频引擎调度发声，慢练、变速和长时练习都更稳。</p>
         </div>
         <div class="tv-cell">
           <div class="tv-cell-k">隐私与离线</div>
@@ -401,8 +401,8 @@
     <div class="tv-wrap">
       <div class="tv-final-cta">
         <div>
-          <h2>把真正安静的声学练琴台放上谱架。</h2>
-          <p>前往 App Store 下载 TempoVela iOS 版——零广告、免登录、全离线，打开即练。</p>
+          <h2>现在就可以在 iPhone 上试试 TempoVela。</h2>
+          <p>无广告、不用注册，离线打开就能练琴、调音和看谱。</p>
         </div>
         <div class="tv-final-actions">
           <button type="button" class="tv-qr-card" data-open-qr aria-label="放大下载二维码">
@@ -430,7 +430,7 @@
 <div class="tv-mobile-bar" aria-label="快捷下载">
   <div class="tv-mobile-bar-meta">
     <strong>TempoVela iOS</strong>
-    <span>零漂移 · 全离线 · 零广告</span>
+    <span>离线可用 · 无广告</span>
   </div>
   <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
 </div>
