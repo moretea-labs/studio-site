@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tempovela.css?v=20270102-v2">
+<link rel="stylesheet" href="/tempovela.css?v=20270102-v3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TempoVela · Moretea Lab">
 <meta property="og:locale" content="en_US">
@@ -53,6 +53,7 @@
     </nav>
     <div class="tv-header-actions">
       <a class="tv-lang" href="/tempovela/" lang="zh-CN">中文</a>
+      <button type="button" class="tv-qr-nav-btn" data-open-qr>QR Code</button>
       <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
     </div>
   </div>
@@ -137,6 +138,10 @@
 
         <div class="tv-cta-row">
           <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Download on the App Store</a>
+          <button type="button" class="tv-qr-pill" data-open-qr aria-label="Enlarge App Store QR code">
+            <img src="/assets/products/tempovela/qr-appstore.png" alt="TempoVela App Store download QR code" width="420" height="420">
+            <span class="tv-qr-pill-meta"><strong>Scan with iPhone</strong><span>Click to enlarge QR</span></span>
+          </button>
           <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">Full-Screen Web Metronome →</a>
         </div>
       </div>
@@ -399,7 +404,13 @@
           <h2>Put a real practice bench on your music stand.</h2>
           <p>Download TempoVela for iOS—zero ads, zero account walls, and ready offline in under a second.</p>
         </div>
-        <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Get TempoVela on App Store</a>
+        <div class="tv-final-actions">
+          <button type="button" class="tv-qr-card" data-open-qr aria-label="Enlarge App Store QR code">
+            <img src="/assets/products/tempovela/qr-appstore.png" alt="Scan to download TempoVela on iPhone" width="420" height="420" loading="lazy">
+            <span class="tv-qr-card-meta"><strong>Scan with iPhone Camera</strong><span>On desktop? Scan directly to open TempoVela in the iOS App Store.</span></span>
+          </button>
+          <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Open App Store</a>
+        </div>
       </div>
     </div>
   </section>
@@ -424,7 +435,17 @@
   <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
 </div>
 
-<script defer src="/tempovela.js?v=20270102-v2"></script>
+
+<div class="tv-qr-modal" id="tv-qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tv-qr-title">
+  <div class="tv-qr-dialog">
+    <button type="button" class="tv-qr-close" data-close-qr aria-label="Close">×</button>
+    <h3 id="tv-qr-title">Scan to Get TempoVela</h3>
+    <p>Point your iPhone camera here to jump straight to the iOS App Store.</p>
+    <img src="/assets/products/tempovela/qr-appstore.png" alt="TempoVela App Store high-resolution QR code" width="420" height="420" loading="lazy">
+    <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">Open App Store in Browser</a>
+  </div>
+</div>
+<script defer src="/tempovela.js?v=20270102-v3"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -503,3 +503,76 @@ button { font: inherit; }
   .tv-mobile-bar-meta strong { font-size: 13.5px; color: var(--tv-ink); }
   .tv-mobile-bar-meta span { font-size: 11px; color: var(--tv-muted); }
 }
+
+/* Desktop QR Scan-to-Download Cards & Enlarged Modal */
+.tv-qr-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px 6px 6px; border-radius: 14px;
+  border: 1px solid var(--tv-line-amber);
+  background: rgba(245, 158, 11, 0.07);
+  color: var(--tv-ink); cursor: pointer; text-align: left;
+  transition: all 0.16s;
+}
+.tv-qr-pill:hover { background: rgba(245, 158, 11, 0.14); border-color: var(--tv-amber); transform: translateY(-1px); }
+.tv-qr-pill img {
+  width: 44px; height: 44px; border-radius: 8px; background: #fff; padding: 2px; flex-shrink: 0;
+  image-rendering: pixelated;
+}
+.tv-qr-pill-meta { display: flex; flex-direction: column; line-height: 1.25; }
+.tv-qr-pill-meta strong { font-size: 12.5px; color: var(--tv-amber-hi); font-weight: 700; }
+.tv-qr-pill-meta span { font-size: 11px; color: var(--tv-muted); }
+
+.tv-qr-nav-btn {
+  appearance: none; background: transparent; border: 1px solid var(--tv-line-strong);
+  color: var(--tv-ink); font-family: var(--tv-mono); font-size: 12px; font-weight: 600;
+  padding: 7px 11px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+}
+.tv-qr-nav-btn:hover { border-color: var(--tv-amber); color: var(--tv-amber-hi); }
+
+.tv-final-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.tv-qr-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 16px 10px 10px; border-radius: 18px;
+  background: rgba(8, 8, 7, 0.72); border: 1px solid var(--tv-line-amber);
+  cursor: pointer; transition: border-color 0.16s, transform 0.16s;
+}
+.tv-qr-card:hover { border-color: var(--tv-amber-hi); transform: translateY(-1px); }
+.tv-qr-card img {
+  width: 96px; height: 96px; border-radius: 10px; background: #fff; padding: 4px;
+  image-rendering: pixelated; flex-shrink: 0;
+}
+.tv-qr-card-meta { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.tv-qr-card-meta strong { font-size: 14px; color: var(--tv-amber-hi); }
+.tv-qr-card-meta span { font-size: 12px; color: var(--tv-muted); max-width: 170px; line-height: 1.4; }
+
+.tv-qr-modal {
+  position: fixed; inset: 0; z-index: 120;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(4, 4, 3, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.tv-qr-modal[hidden] { display: none; }
+.tv-qr-dialog {
+  position: relative; width: min(360px, 100%);
+  background: linear-gradient(180deg, #1b1815 0%, #11100e 100%);
+  border: 1px solid var(--tv-line-amber); border-radius: 24px;
+  padding: 28px 24px 24px; text-align: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+}
+.tv-qr-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid var(--tv-line-strong); background: var(--tv-key);
+  color: var(--tv-ink); font-size: 18px; line-height: 1; cursor: pointer;
+}
+.tv-qr-close:hover { border-color: var(--tv-amber); color: var(--tv-amber-hi); }
+.tv-qr-dialog img {
+  width: 220px; height: 220px; margin: 14px auto 16px;
+  border-radius: 16px; background: #fff; padding: 10px;
+  image-rendering: pixelated; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+}
+.tv-qr-dialog h3 { margin: 0 0 6px; font-size: 19px; color: var(--tv-ink); }
+.tv-qr-dialog p { margin: 0 0 16px; font-size: 13px; color: var(--tv-muted); }
+
+@media (max-width: 640px) {
+  .tv-qr-nav-btn, .tv-qr-pill, .tv-qr-card { display: none; }
+}

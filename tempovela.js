@@ -213,3 +213,17 @@
     });
   });
 })();
+
+/* QR Code Enlarge Modal */
+(function () {
+  var modal = document.getElementById('tv-qr-modal');
+  if (!modal) return;
+  var openers = Array.prototype.slice.call(document.querySelectorAll('[data-open-qr]'));
+  var closeBtn = modal.querySelector('[data-close-qr]');
+  function openModal() { modal.hidden = false; }
+  function closeModal() { modal.hidden = true; }
+  openers.forEach(function (el) { el.addEventListener('click', openModal); });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+})();

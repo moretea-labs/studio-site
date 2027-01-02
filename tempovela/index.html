@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/tempovela/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tempovela.css?v=20270102-v2">
+<link rel="stylesheet" href="/tempovela.css?v=20270102-v3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TempoVela · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
@@ -53,6 +53,7 @@
     </nav>
     <div class="tv-header-actions">
       <a class="tv-lang" href="/en/tempovela/" lang="en">EN</a>
+      <button type="button" class="tv-qr-nav-btn" data-open-qr>扫码下载</button>
       <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
     </div>
   </div>
@@ -137,6 +138,10 @@
 
         <div class="tv-cta-row">
           <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">前往 App Store 下载</a>
+          <button type="button" class="tv-qr-pill" data-open-qr aria-label="放大 App Store 下载二维码">
+            <img src="/assets/products/tempovela/qr-appstore.png" alt="TempoVela App Store 下载二维码" width="420" height="420">
+            <span class="tv-qr-pill-meta"><strong>iPhone 扫码下载</strong><span>点击放大二维码</span></span>
+          </button>
           <a class="tv-btn-ghost" href="/tools/ad-free-metronome/">打开全屏网页节拍器 →</a>
         </div>
       </div>
@@ -399,7 +404,13 @@
           <h2>把真正安静的声学练琴台放上谱架。</h2>
           <p>前往 App Store 下载 TempoVela iOS 版——零广告、免登录、全离线，打开即练。</p>
         </div>
-        <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">前往 App Store 下载</a>
+        <div class="tv-final-actions">
+          <button type="button" class="tv-qr-card" data-open-qr aria-label="放大下载二维码">
+            <img src="/assets/products/tempovela/qr-appstore.png" alt="TempoVela App Store 扫码下载" width="420" height="420" loading="lazy">
+            <span class="tv-qr-card-meta"><strong>手机相机直接扫码</strong><span>电脑访问可直接用 iPhone 相机扫一扫直达 App Store</span></span>
+          </button>
+          <a class="tv-btn-primary" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store 链接</a>
+        </div>
       </div>
     </div>
   </section>
@@ -424,7 +435,17 @@
   <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">App Store</a>
 </div>
 
-<script defer src="/tempovela.js?v=20270102-v2"></script>
+
+<div class="tv-qr-modal" id="tv-qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tv-qr-title">
+  <div class="tv-qr-dialog">
+    <button type="button" class="tv-qr-close" data-close-qr aria-label="关闭">×</button>
+    <h3 id="tv-qr-title">iPhone 扫码下载 TempoVela</h3>
+    <p>用 iPhone 相机直接扫描，跳过电脑端空白商店页</p>
+    <img src="/assets/products/tempovela/qr-appstore.png" alt="TempoVela App Store 高清下载二维码" width="420" height="420" loading="lazy">
+    <a class="tv-btn-sm" href="https://apps.apple.com/app/id6831952477" target="_blank" rel="noopener">仍要在浏览器打开 App Store</a>
+  </div>
+</div>
+<script defer src="/tempovela.js?v=20270102-v3"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
