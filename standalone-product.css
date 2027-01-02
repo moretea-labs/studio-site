@@ -114,6 +114,24 @@ body.theme-tinymoments {
   --stage-muted: #61524B;
 }
 
+/* 6. ShinkokuSnap — Crisp Ledger Emerald & Tax Workbench */
+body.theme-shinkokusnap {
+  --bg: #F6FBF9;
+  --surface: #FFFFFF;
+  --surface-alt: #E6F4EF;
+  --ink: #0F231E;
+  --ink-muted: #425E57;
+  --accent: #0F766E;
+  --accent-hover: #0D5F59;
+  --accent-soft: #E6F4EF;
+  --accent-ink: #FFFFFF;
+  --border: rgba(15, 118, 110, 0.12);
+  --hero-bg: radial-gradient(980px 520px at 50% -100px, #DCF2EA 0%, #F6FBF9 66%);
+  --stage-bg: #0F231E;
+  --stage-ink: #F4FAF8;
+  --stage-muted: #A7C4BC;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
@@ -861,4 +879,26 @@ body.theme-tinymoments .p-hero-center h1 {
   font-family: "New York", "Iowan Old Style", Georgia, "Songti SC", serif;
   letter-spacing: -0.02em;
   font-weight: 700;
+}
+
+/* Wave 3 ShinkokuSnap Ledger Workbench Differentiation (2027-01-02) */
+body.theme-shinkokusnap .p-hero-band {
+  background:
+    linear-gradient(rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+    radial-gradient(840px 440px at 50% -80px, rgba(16, 185, 129, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #EDF8F4 0%, #F6FBF9 100%);
+  background-size: 100% 28px, 100% 100%, 100% 100%;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+}
+body.theme-shinkokusnap .p-hero-band .p-kicker {
+  font-family: var(--font-mono);
+  color: #0F766E;
+}
+body.theme-shinkokusnap .p-hero-center h1 {
+  letter-spacing: -0.025em;
+  color: #0F231E;
+}
+body.theme-shinkokusnap .p-hero-visual .p-showcase-media img {
+  border-radius: 18px;
+  box-shadow: 0 24px 56px -18px rgba(15, 35, 30, 0.20), 0 0 0 1px rgba(15, 118, 110, 0.12);
 }
