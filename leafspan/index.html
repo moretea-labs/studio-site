@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F3EE">
+<meta name="theme-color" content="#F6F3EC">
 <title>Leafspan — 本地优先 PDF 批注、Markdown 与导图工作台</title>
 <meta name="description" content="Leafspan 是专为 macOS、iPhone 与 iPad 打造的本地优先知识工作台：PDF 原文双向链接回跳、Typora 式所见即所得 Markdown 与自由导图白板。">
 <meta name="author" content="Moretea Lab">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/leafspan/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/leafspan/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/leafspan.css?v=20270102-editorial">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leafspan 书叶笔记 · Moretea Lab">
 <meta property="og:locale" content="zh_CN">
@@ -26,203 +26,416 @@
 <meta name="twitter:title" content="Leafspan — 原生本地优先 PDF 批注、所见即所得 Markdown 与导图工作台">
 <meta name="twitter:description" content="Leafspan 是专为 macOS、iPhone 与 iPad 打造的本地优先知识工作台：PDF 原文双向链接回跳、Typora 式所见即所得 Markdown 与自由导图白板。">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/og-leafspan-zh.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Leafspan", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, iOS, iPadOS", "url": "https://moretea-lab.tech/leafspan/", "description": "Leafspan 是专为 macOS、iPhone 与 iPad 打造的本地优先知识工作台：PDF 原文双向链接回跳、Typora 式所见即所得 Markdown 与自由导图白板。", "featureList": "PDF 原文双向链接回跳, 所见即所得 Markdown 编辑器, 自由导图白板, 纯本地 SwiftData 存储", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://apps.apple.com/app/id6831932674"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/"}, {"@type": "ListItem", "position": 2, "name": "Leafspan 书叶笔记", "item": "https://moretea-lab.tech/leafspan/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Leafspan 的笔记文件存在哪里？","acceptedAnswer":{"@type":"Answer","text":"所有 Markdown 笔记、PDF 批注和导图数据默认保存在你选择的本地文件夹中，直接以开放格式归你所有，可自由备份或配合其他编辑器使用。"}},{"@type":"Question","name":"需要注册云端账号才能使用吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Leafspan 采用本地优先设计，无需强制登录或迁移到私有云，离线环境下即可完整读写与整理知识库。"}},{"@type":"Question","name":"它适合哪些日常场景？","acceptedAnswer":{"@type":"Answer","text":"适合需要把 PDF 阅读批注、长文大纲、Markdown 写作与思维导图串成一条工作流的研究者、学生和长期知识管理者。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Leafspan","applicationCategory":"ProductivityApplication","operatingSystem":"macOS, iOS, iPadOS","url":"https://moretea-lab.tech/leafspan/","description":"Leafspan 是专为 macOS、iPhone 与 iPad 打造的本地优先知识工作台：PDF 原文双向链接回跳、Typora 式所见即所得 Markdown 与自由导图白板。","featureList":"PDF 原文双向链接回跳, 所见即所得 Markdown 编辑器, 自由导图白板, 文件夹本地优先存储","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/"},"downloadUrl":"https://apps.apple.com/app/id6831932674"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/"},{"@type":"ListItem","position":2,"name":"Leafspan 书叶笔记","item":"https://moretea-lab.tech/leafspan/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Leafspan 的笔记文件存在哪里？","acceptedAnswer":{"@type":"Answer","text":"所有 Markdown 笔记、PDF 批注和导图数据保存在你自己选择的文件夹中，你可以自由备份、放进 iCloud Drive 或配合其他编辑器一起使用。"}},{"@type":"Question","name":"需要注册云端账号才能使用吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。打开即可创建和整理笔记，离线环境下照常读写与检索整个知识库。"}},{"@type":"Question","name":"它适合哪些日常场景？","acceptedAnswer":{"@type":"Answer","text":"适合需要把 PDF 精读批注、Markdown 长文写作、思维导图梳理和手写草图连成一条工作流的研究者、学生与长期阅读者。"}}]}</script>
 </head>
-<body class="theme-leafspan">
-<a class="skip-link" href="#main">跳转到主要内容</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/" aria-label="Leafspan 书叶笔记">
-   <img class="p-brand-icon" src="/assets/products/leafspan/icon.webp" width="32" height="32" alt="Leafspan 书叶笔记 icon">
-   <span>Leafspan 书叶笔记</span>
-  </a>
-  <nav class="p-nav" aria-label="主导航">
-   <a class="hide-sm" href="https://moretea-lab.tech/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/en/leafspan/" lang="en">EN</a>
-   <a class="p-nav-cta" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store</a>
-  </nav>
- </div>
+<body class="ls-body">
+<a class="ls-skip" href="#main">跳转到主要内容</a>
+
+<header class="ls-header">
+  <div class="ls-wrap ls-header-inner">
+    <a class="ls-brand" href="/">
+      <img class="ls-brand-icon" src="/assets/products/leafspan/icon.webp" width="192" height="192" alt="Leafspan 应用图标">
+      <span>Leafspan 书叶笔记</span>
+      <span class="ls-brand-tag">macOS · iPad · iPhone</span>
+    </a>
+    <nav class="ls-nav" aria-label="页面导航">
+      <a class="ls-nav-link" href="#workbench">工作台预览</a>
+      <a class="ls-nav-link" href="#cite-demo">引文联动</a>
+      <a class="ls-nav-link" href="#features">核心能力</a>
+      <a class="ls-nav-link" href="#tools">免费工具</a>
+      <a class="ls-nav-link" href="#faq">常见问题</a>
+    </nav>
+    <div class="ls-header-actions">
+      <a class="ls-lang-pill" href="/en/leafspan/">EN</a>
+      <a class="ls-nav-cta" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store 下载</a>
+    </div>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">macOS · iPhone · iPad</p>
-    <h1 id="hero-title">PDF 与笔记，原生合一。</h1>
-    <p class="p-hero-sub">划重点自动生成页码双链，Typora 级所见即所得编辑，零账号纯本地。</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">前往 App Store 下载</a>
-     
+  <section class="ls-hero">
+    <div class="ls-wrap">
+      <div class="ls-hero-grid">
+        <div>
+          <p class="ls-kicker"><span class="ls-kicker-dot" aria-hidden="true"></span>原生 Apple 生态知识工作台</p>
+          <h1>读完一篇长 PDF，<br>每一条摘录都能<span class="ls-hero-highlight">一键跳回原文</span>。</h1>
+          <p class="ls-hero-lead">在 Mac、iPad 与 iPhone 上把 PDF 批注、所见即所得 Markdown、双向链接和思维导图放进你自己的文件夹。离线秒开，随时翻找几个月前的出处。</p>
+          <div class="ls-hero-actions">
+            <a class="ls-btn ls-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">前往 App Store 下载</a>
+            <a class="ls-btn ls-btn-ghost" href="#cite-demo">体验引文回跳演示</a>
+            <button class="ls-qr-pill" type="button" data-qr-open aria-label="放大 App Store 二维码">
+              <img class="ls-qr-thumb" src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store 下载二维码">
+              <span class="ls-qr-meta">
+                <strong>扫码直达 App Store</strong>
+                <span>点击放大二维码</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <aside class="ls-spec-ledger" aria-label="产品规格概览">
+          <div class="ls-spec-ledger-head">
+            <span>Leafspan Desk Spec</span>
+            <span>Native Swift</span>
+          </div>
+          <ul class="ls-spec-list">
+            <li><span class="ls-spec-label">存储方式</span><span class="ls-spec-val">自选文件夹 · 开放格式</span></li>
+            <li><span class="ls-spec-label">阅读引用</span><span class="ls-spec-val">PDF 精确页码回跳</span></li>
+            <li><span class="ls-spec-label">写作与梳理</span><span class="ls-spec-val">Markdown · 导图 · 白板</span></li>
+            <li><span class="ls-spec-label">支持设备</span><span class="ls-spec-val">macOS · iPadOS · iOS</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="ls-workbench" id="workbench">
+        <div class="ls-wb-chrome">
+          <div class="ls-wb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ls-wb-tabs" role="tablist" aria-label="切换 Leafspan 工作区视图">
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="true"
+              data-src="/assets/products/leafspan/mac-hero.webp" data-w="1600" data-h="1000"
+              data-alt="Leafspan Mac 主工作区与所见即所得 Markdown 编辑器"
+              data-title="所见即所得工作台"
+              data-desc="左侧目录树、中间即时渲染 Markdown、右侧大纲与链接面板，写长文时视线不用来回跳。">主工作台</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-pdf-cite.webp" data-w="1600" data-h="1023"
+              data-alt="Leafspan PDF 分屏阅读与页码双向引用"
+              data-title="PDF 精读与页码回跳"
+              data-desc="划词摘录自动带上文档名和页码锚点，日后点一下引文就回到那一页的高亮位置。">PDF 引文</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-backlinks.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan 双向链接与反向引用面板"
+              data-title="双链与反向引用"
+              data-desc="输入 [[ 即可关联任意笔记或 PDF 片段，右侧实时列出所有引用当前主题的上下文。">双向链接</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-mindmap.webp" data-w="1600" data-h="1023"
+              data-alt="Leafspan 可编辑思维导图视图"
+              data-title="结构化思维导图"
+              data-desc="把零散笔记和论文要点直接理成树状结构，拖拽分支调整论证顺序。">思维导图</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-whiteboard.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan 自由手写白板画布"
+              data-title="自由手写白板"
+              data-desc="在纯文本笔记旁边随时画架构草图、数学推导或流程关系，支持 Apple Pencil。">自由白板</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-search.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan 本地全文瞬时检索"
+              data-title="全库瞬时检索"
+              data-desc="跨 Markdown、PDF 文本和导图节点统一建索引，键入关键词立刻定位片段。">全文检索</button>
+          </div>
+        </div>
+        <div class="ls-wb-stage" data-wb-stage data-zoom-src="/assets/products/leafspan/mac-hero.webp" data-zoom-alt="Leafspan Mac 主工作区与所见即所得 Markdown 编辑器">
+          <img src="/assets/products/leafspan/mac-hero.webp" width="1600" height="1000" alt="Leafspan Mac 主工作区与所见即所得 Markdown 编辑器" data-wb-img fetchpriority="high">
+        </div>
+        <div class="ls-wb-caption-bar">
+          <p class="ls-wb-caption-text"><strong data-wb-title>所见即所得工作台</strong><span data-wb-desc>左侧目录树、中间即时渲染 Markdown、右侧大纲与链接面板，写长文时视线不用来回跳。</span></p>
+          <span class="ls-wb-zoom-hint">点击截图放大查看</span>
+        </div>
+      </div>
     </div>
-    
-   </div>
-   <div class="p-hero-visual"><div class="p-desktop-frame" data-zoom-src="/assets/products/leafspan/mac-hero.webp" data-zoom-alt="Leafspan Mac 主工作区"><img src="/assets/products/leafspan/mac-hero.webp" width="1600" height="1000" alt="Leafspan Mac 主工作区" fetchpriority="high"></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="点开看看真实界面">
-  <div class="p-switcher-head">
-   <h2>点开看看真实界面</h2>
-   <p>点击左侧场景切换真机画面，点击图片可放大。</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="点开看看真实界面">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/leafspan/mac-hero.webp" data-tab-alt="Leafspan Mac 主工作区" data-tab-desktop="1"><strong>Leafspan Mac 主工作区</strong><span>划重点自动生成页码双链，Typora 级所见即所得编辑，零账号纯本地。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/leafspan/mac-desktop.webp" data-tab-alt="Leafspan Mac PDF 阅读与双向链接笔记" data-tab-desktop="1"><strong>点一下，跳回 PDF 原文</strong><span>在 PDF 里做的每一条批注，都会自动带着页码和位置回链到笔记。</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/leafspan/iphone-hub.webp" data-tab-alt="Leafspan iPhone 知识中心" data-tab-desktop="0"><strong>随身记录与图谱整理</strong><span>iPhone 与 iPad 原生同步打开即写，长文、短记和导图都在同一套本地库。</span></button>
-   </div>
-   <div class="p-switcher-stage is-desktop" data-switcher-stage>
-    <img src="/assets/products/leafspan/mac-hero.webp" width="1600" height="1000" alt="Leafspan Mac 主工作区" data-switcher-img data-zoom-src="/assets/products/leafspan/mac-hero.webp" data-zoom-alt="Leafspan Mac 主工作区">
-    <span class="p-zoom-chip">点击放大 ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="ls-section ls-reveal" id="cite-demo">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Interactive Desk · 真实工作流体验</p>
+          <h2>点一条 PDF 摘录，看笔记与导图如何同步响应。</h2>
+        </div>
+        <p class="ls-section-sub">做文献综述或读技术规范时，最耗时间的往往是回头找“这句话到底出自哪一页”。点选左侧任意高亮段落试试。</p>
+      </div>
 
- <section class="p-showcases wrap" aria-label="产品界面展示">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>点一下，跳回 PDF 原文</h2><p>在 PDF 里做的每一条批注，都会自动带着页码和位置回链到笔记。</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/mac-desktop.webp" data-zoom-alt="Leafspan Mac PDF 阅读与双向链接笔记"><img src="/assets/products/leafspan/mac-desktop.webp" width="1600" height="1000" alt="Leafspan Mac PDF 阅读与双向链接笔记" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>随身记录与图谱整理</h2><p>iPhone 与 iPad 原生同步打开即写，长文、短记和导图都在同一套本地库。</p></div><div class="p-showcase-media" data-zoom-src="/assets/products/leafspan/iphone-hub.webp" data-zoom-alt="Leafspan iPhone 知识中心"><img src="/assets/products/leafspan/iphone-hub.webp" width="900" height="1954" alt="Leafspan iPhone 知识中心" loading="lazy" decoding="async"></div></article>
- </section>
+      <div class="ls-cite-desk">
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>1. PDF 原文高亮</span>
+            <span class="ls-pane-badge">local-first-notes.pdf</span>
+          </div>
+          <button class="ls-pdf-quote is-active" type="button" data-cite-id="p14" aria-pressed="true">
+            <span class="ls-pdf-page">Page 14 · 文件持久性</span>
+            <span class="ls-pdf-text">“笔记如果以标准 Markdown 存在用户文件夹里，十年后就算换掉阅读器，内容依然完整可读。”</span>
+          </button>
+          <button class="ls-pdf-quote" type="button" data-cite-id="p27" aria-pressed="false">
+            <span class="ls-pdf-page">Page 27 · 双向引文</span>
+            <span class="ls-pdf-text">“带页码坐标的引用把二次加工的观点和原始语境锁在一起，复查结论只需一次点击。”</span>
+          </button>
+          <button class="ls-pdf-quote" type="button" data-cite-id="p42" aria-pressed="false">
+            <span class="ls-pdf-page">Page 42 · 视觉组织</span>
+            <span class="ls-pdf-text">“当笔记超过二十条后，线性文档很难看清全貌，把节点投影到导图能立刻暴露论证缺口。”</span>
+          </button>
+        </div>
 
- <section class="p-bento-wrap wrap reveal" aria-label="更多特性">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>PDF 原文页码回跳</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Typora 所见即所得</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>自由导图白板</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>纯本地无需登录</strong></li></ul>
- </section>
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>2. Markdown 精读笔记</span>
+            <span class="ls-pane-badge">reading-synthesis.md</span>
+          </div>
+          <div class="ls-md-doc">
+            <p class="ls-md-h"># 长期知识库设计要点</p>
+            <div class="ls-md-line is-active" data-cite-target="p14">
+              优先把正文与附件放在自己掌控的文件夹里，避免被私有数据库锁死。<span class="ls-cite-chip">[[local-first-notes.pdf#p=14]]</span>
+            </div>
+            <div class="ls-md-line" data-cite-target="p27">
+              每条关键论据都附带原文页码链接，写论文或复盘时一秒核对上下文。<span class="ls-cite-chip">[[local-first-notes.pdf#p=27]]</span>
+            </div>
+            <div class="ls-md-line" data-cite-target="p42">
+              章节定稿前转入导图视图检查逻辑闭环，再补齐缺失实验。<span class="ls-cite-chip">[[local-first-notes.pdf#p=42]]</span>
+            </div>
+          </div>
+        </div>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>把阅读和思考，留在自己手里。</h2>
-   <p>支持 macOS、iPhone 与 iPad 通用安装。</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">前往 App Store 下载</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / 常见问题</p><h2>使用 Leafspan 前，常见疑问解答。</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>Leafspan 的笔记文件存在哪里？</summary><p>所有 Markdown 笔记、PDF 批注和导图数据默认保存在你选择的本地文件夹中，直接以开放格式归你所有，可自由备份或配合其他编辑器使用。</p></details>
-    <details><summary>需要注册云端账号才能使用吗？</summary><p>不需要。Leafspan 采用本地优先设计，无需强制登录或迁移到私有云，离线环境下即可完整读写与整理知识库。</p></details>
-    <details><summary>它适合哪些日常场景？</summary><p>适合需要把 PDF 阅读批注、长文大纲、Markdown 写作与思维导图串成一条工作流的研究者、学生和长期知识管理者。</p></details>
-   </div>
-  </div>
- </section>
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>3. 思维导图结构</span>
+            <span class="ls-pane-badge">outline.mindmap</span>
+          </div>
+          <div class="ls-map-tree">
+            <div class="ls-map-root">长期知识库工作流</div>
+            <div class="ls-map-branches">
+              <div class="ls-map-node is-active" data-cite-target="p14">
+                <strong>开放文件夹存储</strong>
+                <span>关联出处 · p.14</span>
+              </div>
+              <div class="ls-map-node" data-cite-target="p27">
+                <strong>可溯源 PDF 引文</strong>
+                <span>关联出处 · p.27</span>
+              </div>
+              <div class="ls-map-node" data-cite-target="p42">
+                <strong>导图与白板推演</strong>
+                <span>关联出处 · p.42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="features">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Core Craft · 为深度阅读与写作打磨</p>
+          <h2>从打开文献到写出成品，留在同一个工作区。</h2>
+        </div>
+        <p class="ls-section-sub">每个模块都直接面向同一份文件夹数据，减少在不同软件之间反复导出和复制粘贴。</p>
+      </div>
+
+      <div class="ls-spread-list">
+        <article class="ls-spread">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">01 / PDF ANNOTATION &amp; PAGE BACKLINKS</p>
+            <h3>一边精读 PDF，一边生成可回跳的摘录</h3>
+            <p>分屏打开文献和 Markdown 笔记，摘录自动记录精确页码。隔了几个月再翻笔记，点击引文直接滚动到原文对应段落。</p>
+            <ul class="ls-spread-points">
+              <li>原文高亮与笔记卡片双向关联</li>
+              <li>学术论文、技术手册、电子书都能快速溯源</li>
+              <li>全文检索同时覆盖 PDF 正文与你的批注</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-pdf-cite.webp" data-zoom-alt="Leafspan PDF 批注与原文页码回跳">
+            <img src="/assets/products/leafspan/en-pdf-cite.webp" width="1600" height="1023" alt="Leafspan PDF 批注与原文页码回跳" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="ls-spread is-reverse">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">02 / LIVE-PREVIEW MARKDOWN &amp; WIKI LINKS</p>
+            <h3>所见即所得 Markdown，双链自然生长</h3>
+            <p>保留纯文本 Markdown 的轻量和可迁移性，输入标题、代码块、表格和公式时即时排版呈现。用 [[双括号]] 把跨主题的思考串成网络。</p>
+            <ul class="ls-spread-points">
+              <li>类 Typora 的实时渲染编辑手感</li>
+              <li>右侧反向链接面板即时展示关联上下文</li>
+              <li>原生 Apple Silicon 性能，万字长文滚动顺滑</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-backlinks.webp" data-zoom-alt="Leafspan 双向链接与 Markdown 编辑器">
+            <img src="/assets/products/leafspan/en-backlinks.webp" width="1600" height="989" alt="Leafspan 双向链接与 Markdown 编辑器" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="ls-spread">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">03 / MIND MAPS &amp; FREEFORM WHITEBOARD</p>
+            <h3>大纲、思维导图与手写白板随时切换</h3>
+            <p>需要理清框架时展开思维导图，需要草绘架构或手写演算时切到无限白板。视觉草稿与文字正文并肩存放，复习时一目了然。</p>
+            <ul class="ls-spread-points">
+              <li>节点拖拽重组，快速整理读书框架与复习提纲</li>
+              <li>iPad 手写草图与 Mac 键盘精修无缝衔接</li>
+              <li>全部保存在同一个知识库目录中统一检索</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-mindmap.webp" data-zoom-alt="Leafspan 思维导图与结构化梳理">
+            <img src="/assets/products/leafspan/en-mindmap.webp" width="1600" height="1023" alt="Leafspan 思维导图与结构化梳理" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="devices">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Universal Apple Ecosystem · 全平台一致体验</p>
+          <h2>书桌前用 Mac 深度整理，出门用 iPhone 和 iPad 随时翻阅。</h2>
+        </div>
+        <p class="ls-section-sub">打开你选定的任意文件夹就能开始工作，无论放在本机硬盘还是你自己的 iCloud Drive 目录，数据始终由你掌控。</p>
+      </div>
+
+      <div class="ls-device-grid">
+        <article class="ls-device-card">
+          <div>
+            <h3>macOS 桌面主工作台</h3>
+            <p>多栏分屏、键盘快捷键、本地全文瞬时检索，适合长时间文献精读与长文创作。</p>
+          </div>
+          <div class="ls-device-shot" data-zoom-src="/assets/products/leafspan/mac-desktop.webp" data-zoom-alt="Leafspan macOS 桌面完整工作区">
+            <img src="/assets/products/leafspan/mac-desktop.webp" width="1600" height="989" alt="Leafspan macOS 桌面完整工作区" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="ls-device-card">
+          <div>
+            <h3>iPhone 与 iPad 随身知识中心</h3>
+            <p>通勤路上快速记灵感、翻看 PDF 批注，或在 iPad 上用 Apple Pencil 直接手写画图。</p>
+          </div>
+          <div class="ls-device-shot is-phone" data-zoom-src="/assets/products/leafspan/iphone-hub.webp" data-zoom-alt="Leafspan iPhone 知识中心">
+            <img src="/assets/products/leafspan/iphone-hub.webp" width="840" height="1826" alt="Leafspan iPhone 知识中心" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+
+      <div class="ls-principles">
+        <div class="ls-principle-card">
+          <strong>文件夹即知识库</strong>
+          <p>直接读写你指定的文件夹，所有 Markdown 与附件都保持开放可读。</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>免账号、纯离线</strong>
+          <p>装好就能写，无需注册第三方云账号，断网环境一样完整搜索与批注。</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>兼容你的同步习惯</strong>
+          <p>把文件夹放进 iCloud Drive 或任意网盘，自动标记云端同步状态。</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>本地索引秒级响应</strong>
+          <p>依托原生 Swift 架构，切换上千篇笔记与大体积 PDF 依然轻快跟手。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="tools">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Free Browser Utilities · 配套网页工具</p>
+          <h2>下载 App 前，先试试我们的免费在线整理工具。</h2>
+        </div>
+        <p class="ls-section-sub">全部在浏览器本地运行，不上传你的文本内容。</p>
+      </div>
+      <div class="ls-links-grid">
+        <a class="ls-resource-card" href="/tools/markdown-study-formatter/">
+          <span class="ls-resource-tag">Free Tool · PDF &amp; Markdown</span>
+          <strong>免费在线 PDF 引文与 Markdown 整理器</strong>
+          <span>把凌乱的 PDF 摘录一键整理为带页码锚点的干净 Markdown 学习笔记。</span>
+        </a>
+        <a class="ls-resource-card" href="/tools/markdown-to-mindmap/">
+          <span class="ls-resource-tag">Free Tool · Outline &amp; Mind Map</span>
+          <strong>免费在线 Markdown 转思维导图工具</strong>
+          <span>粘贴标题大纲即时生成清晰可预览的树状导图结构。</span>
+        </a>
+        <a class="ls-resource-card" href="/guides/local-first-markdown-pdf-notes-comparison/">
+          <span class="ls-resource-tag">Guide · 深度对比</span>
+          <strong>本地优先 Markdown 与 PDF 笔记方案对比</strong>
+          <span>了解开放文件夹工作流如何兼顾长期迁移自由与 PDF 文献精读体验。</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="faq">
+    <div class="ls-wrap ls-faq-grid">
+      <div>
+        <p class="ls-eyebrow">FAQ · 常见问题</p>
+        <h2>开始使用 Leafspan 前，你可能想确认的几件事。</h2>
+      </div>
+      <div class="ls-faq-list">
+        <details open>
+          <summary>Leafspan 的笔记文件存在哪里？</summary>
+          <p>所有 Markdown 笔记、PDF 批注和导图数据保存在你自己选择的文件夹中，你可以自由备份、放进 iCloud Drive 或配合其他编辑器一起使用。</p>
+        </details>
+        <details>
+          <summary>需要注册云端账号才能使用吗？</summary>
+          <p>不需要。打开即可创建和整理笔记，离线环境下照常读写与检索整个知识库。</p>
+        </details>
+        <details>
+          <summary>它适合哪些日常场景？</summary>
+          <p>适合需要把 PDF 精读批注、Markdown 长文写作、思维导图梳理和手写草图连成一条工作流的研究者、学生与长期阅读者。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-closing ls-reveal">
+    <div class="ls-wrap">
+      <div class="ls-closing-card">
+        <div>
+          <p class="ls-eyebrow">Leafspan 书叶笔记</p>
+          <h2>把阅读、摘录和思考，留在自己手里。</h2>
+          <p>支持 macOS、iPadOS 与 iOS 通用下载，打开你的文件夹即可开始搭建长期知识库。</p>
+          <div class="ls-hero-actions">
+            <a class="ls-btn ls-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">前往 App Store 下载</a>
+          </div>
+        </div>
+        <button class="ls-closing-qr" type="button" data-qr-open aria-label="点击放大 App Store 二维码">
+          <img src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store 下载二维码" loading="lazy" decoding="async">
+          <span>扫码前往 App Store</span>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/">Moretea Lab</a>
-   
-   <a href="/en/">EN</a>
+<footer class="ls-footer">
+  <div class="ls-wrap ls-footer-inner">
+    <span>© 2027 Moretea Lab</span>
+    <div class="ls-footer-links">
+      <a href="https://moretea-lab.tech/">Moretea Lab</a>
+      <a href="/leafspan/privacy/">隐私政策</a>
+      <a href="/leafspan/support/">支持与反馈</a>
+      <a href="/en/leafspan/">English</a>
+      <a href="/en/">EN Home</a>
+    </div>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="Leafspan 书叶笔记">
- <div class="p-mobile-dock-info"><strong>Leafspan 书叶笔记</strong><span>macOS · iPhone · iPad</span></div>
- <a class="p-mobile-dock-btn" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store ↗</a>
-    <a class="p-btn p-btn-secondary" href="/tools/markdown-study-formatter/">免费在线 PDF 引文与 Markdown 整理器</a>
-    <a class="p-btn p-btn-secondary" href="/tools/markdown-to-mindmap/">免费在线 Markdown 转思维导图工具</a>
+
+<aside class="ls-mobile-dock" aria-label="Leafspan 书叶笔记">
+  <div class="ls-mobile-dock-info">
+    <strong>Leafspan 书叶笔记</strong>
+    <span>macOS · iPad · iPhone</span>
+  </div>
+  <a class="ls-mobile-dock-btn" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store ↗</a>
 </aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="放大预览">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="关闭">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/leafspan/mac-hero.webp" width="1600" height="1000" alt="Leafspan Mac 主工作区" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
+
+<dialog class="ls-dialog" id="ls-lightbox" aria-label="放大预览截图">
+  <div class="ls-dialog-panel">
+    <button class="ls-dialog-close" type="button" data-dialog-close aria-label="关闭预览">×</button>
+    <img class="ls-dialog-img" src="/assets/products/leafspan/mac-hero.webp" width="1600" height="1000" alt="Leafspan Mac 工作区预览" data-lb-img>
+    <p class="ls-dialog-cap" data-lb-cap></p>
+  </div>
 </dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
+<dialog class="ls-dialog" id="ls-qr-dialog" aria-label="App Store 下载二维码">
+  <div class="ls-dialog-panel ls-qr-dialog-panel">
+    <button class="ls-dialog-close" type="button" data-dialog-close aria-label="关闭二维码">×</button>
+    <img src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store 下载二维码">
+    <h3>扫码下载 Leafspan</h3>
+    <p>使用 iPhone 或 iPad 相机扫描，直接打开 App Store 页面。</p>
+  </div>
+</dialog>
 
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/leafspan.js?v=20270102-editorial"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F3EE">
-<title>Leafspan — Local PDF Notes, Markdown &amp; Mind Maps</title>
-<meta name="description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF deep backlinks, Typora-style live-preview Markdown, and canvas mind maps.">
+<meta name="theme-color" content="#F6F3EC">
+<title>Leafspan — Local-First PDF Annotation, Markdown &amp; Mind Maps</title>
+<meta name="description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF page backlinks, live-preview Markdown, editable mind maps, and freeform whiteboards.">
 <meta name="author" content="Moretea Lab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://moretea-lab.tech/en/leafspan/">
@@ -13,230 +13,444 @@
 <link rel="alternate" hreflang="en" href="https://moretea-lab.tech/en/leafspan/">
 <link rel="alternate" hreflang="x-default" href="https://moretea-lab.tech/en/leafspan/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/standalone-product.css?v=20270102-wave2">
+<link rel="stylesheet" href="/leafspan.css?v=20270102-editorial">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leafspan · Moretea Lab">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Leafspan — Local PDF Notes, Live Markdown &amp; Mind Maps">
-<meta property="og:description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF deep backlinks, Typora-style live-preview Markdown, and canvas mind maps.">
+<meta property="og:title" content="Leafspan — Local-First PDF Annotation, Live Markdown &amp; Mind Maps">
+<meta property="og:description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF page backlinks, live-preview Markdown, editable mind maps, and freeform whiteboards.">
 <meta property="og:url" content="https://moretea-lab.tech/en/leafspan/">
 <meta property="og:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leafspan macOS workspace in English">
+<meta property="og:image:alt" content="Leafspan Mac knowledge studio interface">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Leafspan — Local PDF Notes, Live Markdown &amp; Mind Maps">
-<meta name="twitter:description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF deep backlinks, Typora-style live-preview Markdown, and canvas mind maps.">
+<meta name="twitter:title" content="Leafspan — Local-First PDF Annotation, Live Markdown &amp; Mind Maps">
+<meta name="twitter:description" content="Local-first knowledge studio for macOS, iPhone, and iPad with PDF page backlinks, live-preview Markdown, editable mind maps, and freeform whiteboards.">
 <meta name="twitter:image" content="https://moretea-lab.tech/assets/og-leafspan-en.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Leafspan", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, iOS, iPadOS", "url": "https://moretea-lab.tech/en/leafspan/", "description": "Local-first knowledge studio for macOS, iPhone, and iPad with PDF deep backlinks, Typora-style live-preview Markdown, and canvas mind maps.", "featureList": "PDF deep backlinks, Live-preview Markdown editor, Canvas mind maps, Local-first SwiftData storage", "publisher": {"@type": "Organization", "name": "Moretea Lab", "url": "https://moretea-lab.tech/"}, "downloadUrl": "https://apps.apple.com/app/id6831932674"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moretea Lab", "item": "https://moretea-lab.tech/en/"}, {"@type": "ListItem", "position": 2, "name": "Leafspan", "item": "https://moretea-lab.tech/en/leafspan/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are my Leafspan files stored?","acceptedAnswer":{"@type":"Answer","text":"Markdown notes, PDF annotations, and mind maps stay in folders you choose on your Mac in open, portable formats—easy to back up or edit alongside other tools."}},{"@type":"Question","name":"Do I need a cloud account to use Leafspan?","acceptedAnswer":{"@type":"Answer","text":"No. Leafspan is built local-first with full offline access and zero mandatory account sign-up or proprietary cloud lock-in."}},{"@type":"Question","name":"Who is Leafspan built for?","acceptedAnswer":{"@type":"Answer","text":"It suits researchers, students, and lifelong learners who move continuously between reading PDFs, outlining ideas, writing Markdown, and mapping concepts."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Leafspan","applicationCategory":"ProductivityApplication","operatingSystem":"macOS, iOS, iPadOS","url":"https://moretea-lab.tech/en/leafspan/","description":"Local-first knowledge studio for macOS, iPhone, and iPad with PDF page backlinks, live-preview Markdown, editable mind maps, and freeform whiteboards.","featureList":"PDF page backlinks, Live-preview Markdown editor, Editable mind maps, Freeform whiteboard, Folder-based local-first storage","publisher":{"@type":"Organization","name":"Moretea Lab","url":"https://moretea-lab.tech/en/"},"downloadUrl":"https://apps.apple.com/app/id6831932674"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moretea Lab","item":"https://moretea-lab.tech/en/"},{"@type":"ListItem","position":2,"name":"Leafspan","item":"https://moretea-lab.tech/en/leafspan/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are my Leafspan files stored?","acceptedAnswer":{"@type":"Answer","text":"Markdown notes, PDF annotations, and mind maps stay in folders you choose on your Mac or iCloud Drive in open, portable formats—easy to back up or edit alongside other tools."}},{"@type":"Question","name":"Do I need a cloud account to use Leafspan?","acceptedAnswer":{"@type":"Answer","text":"No. Leafspan runs local-first with full offline access and zero mandatory account sign-up."}},{"@type":"Question","name":"Who is Leafspan built for?","acceptedAnswer":{"@type":"Answer","text":"It suits researchers, students, and lifelong learners who move continuously between reading PDFs, outlining ideas, writing Markdown, and mapping concepts."}}]}</script>
 </head>
-<body class="theme-leafspan">
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="p-header">
- <div class="p-header-inner wrap">
-  <a class="p-brand" href="/en/" aria-label="Leafspan">
-   <img class="p-brand-icon" src="/assets/products/leafspan/icon.webp" width="32" height="32" alt="Leafspan icon">
-   <span>Leafspan</span>
-  </a>
-  <nav class="p-nav" aria-label="Primary navigation">
-   <a class="hide-sm" href="https://moretea-lab.tech/en/">Moretea Lab ↗</a>
-   <a class="p-lang" href="/leafspan/" lang="zh-CN">中文</a>
-   <a class="p-nav-cta" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store</a>
-  </nav>
- </div>
+<body class="ls-body">
+<a class="ls-skip" href="#main">Skip to content</a>
+
+<header class="ls-header">
+  <div class="ls-wrap ls-header-inner">
+    <a class="ls-brand" href="/en/">
+      <img class="ls-brand-icon" src="/assets/products/leafspan/icon.webp" width="192" height="192" alt="Leafspan app icon">
+      <span>Leafspan</span>
+      <span class="ls-brand-tag">macOS · iPad · iPhone</span>
+    </a>
+    <nav class="ls-nav" aria-label="Page navigation">
+      <a class="ls-nav-link" href="#workbench">Workbench</a>
+      <a class="ls-nav-link" href="#cite-demo">Live Citations</a>
+      <a class="ls-nav-link" href="#features">Features</a>
+      <a class="ls-nav-link" href="#tools">Tools &amp; Guides</a>
+      <a class="ls-nav-link" href="#faq">FAQ</a>
+    </nav>
+    <div class="ls-header-actions">
+      <a class="ls-lang-pill" href="/leafspan/">中文</a>
+      <a class="ls-nav-cta" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store</a>
+    </div>
+  </div>
 </header>
 
 <main id="main">
- <section class="p-hero-band" aria-labelledby="hero-title">
-  <div class="wrap">
-   <div class="p-hero-center">
-    <p class="p-kicker">macOS · iPhone · iPad</p>
-    <h1 id="hero-title">PDFs and notes, natively united.</h1>
-    <p class="p-hero-sub">Deep page backlinks, live-preview Markdown, and mind maps—100% local.</p>
-    <div class="p-cta-row">
-     <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">Download on the App Store</a>
-     
+  <section class="ls-hero">
+    <div class="ls-wrap">
+      <div class="ls-hero-grid">
+        <div>
+          <p class="ls-kicker"><span class="ls-kicker-dot" aria-hidden="true"></span>Native Knowledge Studio for Apple Devices</p>
+          <h1>Read a dense PDF once.<br>Jump back to <span class="ls-hero-highlight">the exact page</span> anytime.</h1>
+          <p class="ls-hero-lead">Bring PDF annotations, live-preview Markdown, wiki backlinks, mind maps, and handwritten sketches together inside your own folders on Mac, iPad, and iPhone.</p>
+          <div class="ls-hero-actions">
+            <a class="ls-btn ls-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">Download on the App Store</a>
+            <a class="ls-btn ls-btn-ghost" href="#cite-demo">Try the Live Citation Desk</a>
+            <button class="ls-qr-pill" type="button" data-qr-open aria-label="Enlarge App Store QR code">
+              <img class="ls-qr-thumb" src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store QR code">
+              <span class="ls-qr-meta">
+                <strong>Scan for App Store</strong>
+                <span>Click to enlarge QR</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <aside class="ls-spec-ledger" aria-label="Product specification overview">
+          <div class="ls-spec-ledger-head">
+            <span>Leafspan Desk Spec</span>
+            <span>Native Swift</span>
+          </div>
+          <ul class="ls-spec-list">
+            <li><span class="ls-spec-label">Storage</span><span class="ls-spec-val">Your own folders · Open files</span></li>
+            <li><span class="ls-spec-label">Citations</span><span class="ls-spec-val">Clickable PDF page anchors</span></li>
+            <li><span class="ls-spec-label">Modes</span><span class="ls-spec-val">Markdown · Mind Map · Canvas</span></li>
+            <li><span class="ls-spec-label">Platforms</span><span class="ls-spec-val">macOS · iPadOS · iOS</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="ls-workbench" id="workbench">
+        <div class="ls-wb-chrome">
+          <div class="ls-wb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ls-wb-tabs" role="tablist" aria-label="Switch Leafspan workspace views">
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="true"
+              data-src="/assets/products/leafspan/en-workspace.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan macOS live-preview Markdown workspace"
+              data-title="Live-Preview Workspace"
+              data-desc="Folder sidebar, Typora-style live Markdown canvas, and live outline in one native macOS window.">Workspace</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-pdf-cite.webp" data-w="1600" data-h="1023"
+              data-alt="Leafspan macOS PDF reading and page backlink citation"
+              data-title="PDF Reading &amp; Page Backlinks"
+              data-desc="Highlight any passage to drop a page-anchored quote into your notes and jump straight back months later.">PDF Cite</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-backlinks.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan macOS wiki links and backlinks panel"
+              data-title="Wiki Links &amp; Backlinks"
+              data-desc="Type [[ to link notes and literature excerpts, with every incoming reference surfaced beside your draft.">Backlinks</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-mindmap.webp" data-w="1600" data-h="1023"
+              data-alt="Leafspan macOS editable mind map"
+              data-title="Editable Mind Maps"
+              data-desc="Turn linear outlines and reading notes into structured trees you can rearrange visually.">Mind Maps</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-whiteboard.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan macOS handwritten whiteboard"
+              data-title="Freeform Whiteboard"
+              data-desc="Sketch diagrams, equations, and visual flows right beside your plain-text Markdown library.">Whiteboard</button>
+            <button class="ls-wb-tab" type="button" role="tab" aria-selected="false"
+              data-src="/assets/products/leafspan/en-search.webp" data-w="1600" data-h="989"
+              data-alt="Leafspan macOS instant full-text search"
+              data-title="Instant Full-Text Search"
+              data-desc="Search across Markdown files, PDF body text, and mind maps at Apple Silicon speed.">Search</button>
+          </div>
+        </div>
+        <div class="ls-wb-stage" data-wb-stage data-zoom-src="/assets/products/leafspan/en-workspace.webp" data-zoom-alt="Leafspan macOS live-preview Markdown workspace">
+          <img src="/assets/products/leafspan/en-workspace.webp" width="1600" height="989" alt="Leafspan macOS live-preview Markdown workspace" data-wb-img fetchpriority="high">
+        </div>
+        <div class="ls-wb-caption-bar">
+          <p class="ls-wb-caption-text"><strong data-wb-title>Live-Preview Workspace</strong><span data-wb-desc>Folder sidebar, Typora-style live Markdown canvas, and live outline in one native macOS window.</span></p>
+          <span class="ls-wb-zoom-hint">Click image to zoom</span>
+        </div>
+      </div>
     </div>
-    
-   </div>
-   <div class="p-hero-visual"><div class="p-desktop-frame" data-zoom-src="/assets/products/leafspan/en-workspace.webp" data-zoom-alt="Leafspan macOS main workspace"><img src="/assets/products/leafspan/en-workspace.webp" width="1600" height="989" alt="Leafspan macOS main workspace" fetchpriority="high"></div></div>
-  </div>
- </section>
+  </section>
 
- <section class="p-switcher-band wrap reveal" aria-label="Explore real screens">
-  <div class="p-switcher-head">
-   <h2>Explore real screens</h2>
-   <p>Switch views on the left or tap any screen to zoom.</p>
-  </div>
-  <div class="p-switcher-grid">
-   <div class="p-tab-list" role="tablist" aria-label="Explore real screens">
-    <button class="p-tab-btn" type="button" role="tab" aria-selected="true" data-tab-src="/assets/products/leafspan/en-workspace.webp" data-tab-alt="Leafspan macOS main workspace" data-tab-desktop="1"><strong>Leafspan macOS main workspace</strong><span>Deep page backlinks, live-preview Markdown, and mind maps—100% local.</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/leafspan/en-pdf-cite.webp" data-tab-alt="Leafspan macOS PDF study split and drag-to-cite" data-tab-desktop="1"><strong>Jump straight to the source page</strong><span>Every PDF highlight creates an instant backlink to its exact page and quote.</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/leafspan/en-backlinks.webp" data-tab-alt="Leafspan macOS wiki links and backlinks panel" data-tab-desktop="1"><strong>Wiki links and live backlinks</strong><span>Connect ideas with [[links]] and inspect every incoming reference in real time.</span></button><button class="p-tab-btn" type="button" role="tab" aria-selected="false" data-tab-src="/assets/products/leafspan/en-whiteboard.webp" data-tab-alt="Leafspan macOS handwritten whiteboard" data-tab-desktop="1"><strong>Freeform whiteboard sketching</strong><span>Map out concepts visually beside your plain-text Markdown vault.</span></button>
-   </div>
-   <div class="p-switcher-stage is-desktop" data-switcher-stage>
-    <img src="/assets/products/leafspan/en-workspace.webp" width="1600" height="989" alt="Leafspan macOS main workspace" data-switcher-img data-zoom-src="/assets/products/leafspan/en-workspace.webp" data-zoom-alt="Leafspan macOS main workspace">
-    <span class="p-zoom-chip">Tap to zoom ↗</span>
-   </div>
-  </div>
- </section>
+  <section class="ls-section ls-reveal" id="cite-demo">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Interactive Desk · Connected Reading Flow</p>
+          <h2>Click a PDF highlight to trace it through notes and mind maps.</h2>
+        </div>
+        <p class="ls-section-sub">How often do you find a quote in your notes and lose ten minutes hunting for the original page? Select any highlight on the left.</p>
+      </div>
 
- <section class="p-showcases wrap" aria-label="Product showcase">
-  <article class="p-showcase reveal"><div class="p-showcase-copy"><h2>Jump straight to the source page</h2><p>Every PDF highlight creates an instant backlink to its exact page and quote.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/en-pdf-cite.webp" data-zoom-alt="Leafspan macOS PDF study split and drag-to-cite"><img src="/assets/products/leafspan/en-pdf-cite.webp" width="1600" height="1023" alt="Leafspan macOS PDF study split and drag-to-cite" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>Wiki links and live backlinks</h2><p>Connect ideas with [[links]] and inspect every incoming reference in real time.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/en-backlinks.webp" data-zoom-alt="Leafspan macOS wiki links and backlinks panel"><img src="/assets/products/leafspan/en-backlinks.webp" width="1600" height="989" alt="Leafspan macOS wiki links and backlinks panel" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal"><div class="p-showcase-copy"><h2>Freeform whiteboard sketching</h2><p>Map out concepts visually beside your plain-text Markdown vault.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/en-whiteboard.webp" data-zoom-alt="Leafspan macOS handwritten whiteboard"><img src="/assets/products/leafspan/en-whiteboard.webp" width="1600" height="989" alt="Leafspan macOS handwritten whiteboard" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal is-flip"><div class="p-showcase-copy"><h2>Editable mind maps</h2><p>Turn notes and outlines into clean, structured mind maps without leaving the app.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/en-mindmap.webp" data-zoom-alt="Leafspan macOS editable mind map"><img src="/assets/products/leafspan/en-mindmap.webp" width="1600" height="1023" alt="Leafspan macOS editable mind map" loading="lazy" decoding="async"></div></article><article class="p-showcase reveal"><div class="p-showcase-copy"><h2>Instant full-text search</h2><p>Find any phrase across notes, PDFs, and mind maps on Apple Silicon speed.</p></div><div class="p-showcase-media is-desktop" data-zoom-src="/assets/products/leafspan/en-search.webp" data-zoom-alt="Leafspan macOS instant full-text search"><img src="/assets/products/leafspan/en-search.webp" width="1600" height="989" alt="Leafspan macOS instant full-text search" loading="lazy" decoding="async"></div></article>
- </section>
+      <div class="ls-cite-desk">
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>1. PDF Highlights</span>
+            <span class="ls-pane-badge">local-first-notes.pdf</span>
+          </div>
+          <button class="ls-pdf-quote is-active" type="button" data-cite-id="p14" aria-pressed="true">
+            <span class="ls-pdf-page">Page 14 · File Longevity</span>
+            <span class="ls-pdf-text">“Keeping notes as plain Markdown inside your own folders guarantees every word stays readable decades from now.”</span>
+          </button>
+          <button class="ls-pdf-quote" type="button" data-cite-id="p27" aria-pressed="false">
+            <span class="ls-pdf-page">Page 27 · Page Backlinks</span>
+            <span class="ls-pdf-text">“Page-anchored citations bind your own synthesis directly to the source paragraph for one-click verification.”</span>
+          </button>
+          <button class="ls-pdf-quote" type="button" data-cite-id="p42" aria-pressed="false">
+            <span class="ls-pdf-page">Page 42 · Visual Synthesis</span>
+            <span class="ls-pdf-text">“Once a topic grows past twenty notes, projecting key claims onto a mind map immediately exposes structural gaps.”</span>
+          </button>
+        </div>
 
- <section class="p-bento-wrap wrap reveal" aria-label="Highlights">
-  <ul class="p-bento"><li><i class="p-bento-dot" aria-hidden="true"></i><strong>PDF Page Backlinks</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Live-Preview Markdown</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Canvas Mind Maps</strong></li><li><i class="p-bento-dot" aria-hidden="true"></i><strong>Zero Accounts</strong></li></ul>
- </section>
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>2. Markdown Synthesis</span>
+            <span class="ls-pane-badge">reading-synthesis.md</span>
+          </div>
+          <div class="ls-md-doc">
+            <p class="ls-md-h"># Long-Term Knowledge Vault</p>
+            <div class="ls-md-line is-active" data-cite-target="p14">
+              Store plain Markdown and PDFs in standard folders you control.<span class="ls-cite-chip">[[local-first-notes.pdf#p=14]]</span>
+            </div>
+            <div class="ls-md-line" data-cite-target="p27">
+              Attach page-level citations to every key argument so fact-checking takes one click.<span class="ls-cite-chip">[[local-first-notes.pdf#p=27]]</span>
+            </div>
+            <div class="ls-md-line" data-cite-target="p42">
+              Switch to a mind map before drafting to check structure and missing evidence.<span class="ls-cite-chip">[[local-first-notes.pdf#p=42]]</span>
+            </div>
+          </div>
+        </div>
 
- <section class="p-stage-band reveal">
-  <div class="wrap">
-   <h2>Your library stays yours.</h2>
-   <p>Universal app for Mac, iPhone, and iPad.</p>
-   <div class="p-cta-row">
-    <a class="p-btn p-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">Download on the App Store</a>
-   </div>
-  </div>
- </section>
- <section class="sub-section wrap" id="faq">
-  <div class="sub-faq-grid">
-   <div><p class="sub-card-num">FAQ / COMMON QUESTIONS</p><h2>Common questions about Leafspan.</h2></div>
-   <div class="sub-faq-list">
-    <details open><summary>Where are my Leafspan files stored?</summary><p>Markdown notes, PDF annotations, and mind maps stay in folders you choose on your Mac in open, portable formats—easy to back up or edit alongside other tools.</p></details>
-    <details><summary>Do I need a cloud account to use Leafspan?</summary><p>No. Leafspan is built local-first with full offline access and zero mandatory account sign-up or proprietary cloud lock-in.</p></details>
-    <details><summary>Who is Leafspan built for?</summary><p>It suits researchers, students, and lifelong learners who move continuously between reading PDFs, outlining ideas, writing Markdown, and mapping concepts.</p></details>
-   </div>
-  </div>
- </section>
- <section class="seo-section wrap" aria-label="Related Guides">
-  <div class="seo-head">
-   <p class="seo-kicker">GUIDES &amp; MORE</p>
-   <h2>Comparisons &amp; Companion Tools</h2>
-  </div>
-  <div class="seo-related">
-   <a class="seo-related-card" href="/guides/local-first-markdown-pdf-notes-comparison/"><strong>Local-First Markdown &amp; PDF Notes Comparison</strong><span>See how open-folder storage, PDF annotation, and mind mapping compare across Mac knowledge apps.</span></a>
-   <a class="seo-related-card" href="/guides/obsidian-marginnote-alternative-mac-ipad-pdf/"><strong>Obsidian &amp; MarginNote 5 Alternative (2027)</strong><span>Compare Leafspan, Obsidian ($48-$96/yr Sync), MarginNote 5 ($51.99), and LiquidText for native PDF &amp; plain .md.</span></a>
-   <a class="seo-related-card" href="/guides/bear-alternative-plain-markdown-mac-ipad/"><strong>Bear Alternative With Plain Markdown &amp; PDF (2026)</strong><span>Compare Leafspan, Bear Pro ($3.99/mo), Obsidian, and Apple Notes on local .md ownership and PDF backlinks.</span></a>
-   <a class="seo-related-card" href="/en/forge/"><strong>Forge</strong><span>Local-first MCP runtime and native macOS workbench for multi-repo workflows.</span></a>
-  </div>
- </section>
+        <div class="ls-pane">
+          <div class="ls-pane-head">
+            <span>3. Mind Map Structure</span>
+            <span class="ls-pane-badge">outline.mindmap</span>
+          </div>
+          <div class="ls-map-tree">
+            <div class="ls-map-root">Research Workflow</div>
+            <div class="ls-map-branches">
+              <div class="ls-map-node is-active" data-cite-target="p14">
+                <strong>Open Folder Storage</strong>
+                <span>Source anchor · p.14</span>
+              </div>
+              <div class="ls-map-node" data-cite-target="p27">
+                <strong>Traceable PDF Citations</strong>
+                <span>Source anchor · p.27</span>
+              </div>
+              <div class="ls-map-node" data-cite-target="p42">
+                <strong>Visual Mind Map Review</strong>
+                <span>Source anchor · p.42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="features">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Core Craft · Built for Deep Study</p>
+          <h2>Move from first highlight to finished draft in one workspace.</h2>
+        </div>
+        <p class="ls-section-sub">Every view reads directly from your chosen folder so your research stays connected without export-import friction.</p>
+      </div>
+
+      <div class="ls-spread-list">
+        <article class="ls-spread">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">01 / PDF ANNOTATION &amp; PAGE BACKLINKS</p>
+            <h3>Annotate PDFs beside your notes with one-click page jumps</h3>
+            <p>Read papers, specs, or books in split view while extracting key passages into Markdown. Every citation carries its exact page coordinate back to the source.</p>
+            <ul class="ls-spread-points">
+              <li>Direct jump from any Markdown quote to the highlighted PDF page</li>
+              <li>Clean split-screen reading and note-taking layout on Mac and iPad</li>
+              <li>Unified full-text search across PDF text and personal annotations</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-pdf-cite.webp" data-zoom-alt="Leafspan macOS PDF reading and page backlink citation">
+            <img src="/assets/products/leafspan/en-pdf-cite.webp" width="1600" height="1023" alt="Leafspan macOS PDF reading and page backlink citation" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="ls-spread is-reverse">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">02 / LIVE-PREVIEW MARKDOWN &amp; WIKI LINKS</p>
+            <h3>Live-preview Markdown with effortless wiki backlinks</h3>
+            <p>Write in standard Markdown with immediate visual formatting for headings, code blocks, tables, and callouts. Connect concepts naturally with [[wiki links]].</p>
+            <ul class="ls-spread-points">
+              <li>Typora-inspired live formatting with zero syntax clutter</li>
+              <li>Backlinks inspector showing every referencing note in context</li>
+              <li>Native Apple Silicon responsiveness on long-form manuscripts</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-backlinks.webp" data-zoom-alt="Leafspan macOS wiki links and backlinks panel">
+            <img src="/assets/products/leafspan/en-backlinks.webp" width="1600" height="989" alt="Leafspan macOS wiki links and backlinks panel" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="ls-spread">
+          <div class="ls-spread-copy">
+            <p class="ls-spread-num">03 / MIND MAPS &amp; FREEFORM WHITEBOARD</p>
+            <h3>Structure ideas visually with mind maps and handwritten boards</h3>
+            <p>Switch to editable mind maps when organizing an argument, or open a freeform whiteboard for diagrams and Apple Pencil sketching right next to your notes.</p>
+            <ul class="ls-spread-points">
+              <li>Drag-and-drop mind map branches for study outlines and reviews</li>
+              <li>Freeform whiteboard canvas for equations, diagrams, and quick sketches</li>
+              <li>Stored alongside your Markdown vault for unified search</li>
+            </ul>
+          </div>
+          <div class="ls-spread-media" data-zoom-src="/assets/products/leafspan/en-whiteboard.webp" data-zoom-alt="Leafspan macOS handwritten whiteboard">
+            <img src="/assets/products/leafspan/en-whiteboard.webp" width="1600" height="989" alt="Leafspan macOS handwritten whiteboard" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="devices">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Universal Apple Ecosystem · Mac, iPad &amp; iPhone</p>
+          <h2>Synthesize at your Mac desk. Capture and review everywhere.</h2>
+        </div>
+        <p class="ls-section-sub">Point Leafspan at any folder you already use—on your drive or inside iCloud Drive—and keep full ownership of every file.</p>
+      </div>
+
+      <div class="ls-device-grid">
+        <article class="ls-device-card">
+          <div>
+            <h3>macOS Desktop Studio</h3>
+            <p>Full multi-pane workspace with keyboard-first navigation and instant full-text indexing across thousands of files.</p>
+          </div>
+          <div class="ls-device-shot" data-zoom-src="/assets/products/leafspan/mac-desktop.webp" data-zoom-alt="Leafspan macOS desktop workspace">
+            <img src="/assets/products/leafspan/mac-desktop.webp" width="1600" height="989" alt="Leafspan macOS desktop workspace" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="ls-device-card">
+          <div>
+            <h3>iPhone &amp; iPad Companion</h3>
+            <p>Capture quick reading thoughts on the go, review PDF backlinks, and sketch freely on iPad.</p>
+          </div>
+          <div class="ls-device-shot is-phone" data-zoom-src="/assets/products/leafspan/iphone-hub.webp" data-zoom-alt="Leafspan iPhone knowledge hub">
+            <img src="/assets/products/leafspan/iphone-hub.webp" width="840" height="1826" alt="Leafspan iPhone knowledge hub" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+
+      <div class="ls-principles">
+        <div class="ls-principle-card">
+          <strong>Your Folder, Your Files</strong>
+          <p>Work directly on standard folders with open Markdown files and portable attachments.</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>Zero Accounts Required</strong>
+          <p>Launch and write offline immediately with zero mandatory cloud sign-up.</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>Sync Your Way</strong>
+          <p>Use iCloud Drive or any folder sync tool you prefer, with clear cloud file status indicators.</p>
+        </div>
+        <div class="ls-principle-card">
+          <strong>Native Swift Speed</strong>
+          <p>Built natively for Apple Silicon and iOS for crisp typography and instant search.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="tools">
+    <div class="ls-wrap">
+      <div class="ls-section-head">
+        <div>
+          <p class="ls-eyebrow">Free Browser Tools &amp; Deep-Dive Guides</p>
+          <h2>Try our free browser utilities or compare local-first workflows.</h2>
+        </div>
+        <p class="ls-section-sub">Every web utility runs directly in your browser with zero server uploads.</p>
+      </div>
+      <div class="ls-links-grid">
+        <a class="ls-resource-card" href="/tools/markdown-study-formatter/">
+          <span class="ls-resource-tag">Free Tool · PDF &amp; Markdown</span>
+          <strong>Free Markdown &amp; PDF Quote Formatter</strong>
+          <span>Clean pasted PDF excerpts into structured, page-cited Markdown study notes.</span>
+        </a>
+        <a class="ls-resource-card" href="/tools/markdown-to-mindmap/">
+          <span class="ls-resource-tag">Free Tool · Outline &amp; Mind Map</span>
+          <strong>Free Markdown to Mind Map Converter</strong>
+          <span>Turn Markdown headings into an interactive visual tree in seconds.</span>
+        </a>
+        <a class="ls-resource-card" href="/guides/local-first-markdown-pdf-notes-comparison/">
+          <span class="ls-resource-tag">Comparison Guide</span>
+          <strong>Local-First Markdown &amp; PDF Notes Comparison</strong>
+          <span>See how open-folder workflows balance long-term portability with deep PDF study.</span>
+        </a>
+        <a class="ls-resource-card" href="/guides/obsidian-marginnote-alternative-mac-ipad-pdf/">
+          <span class="ls-resource-tag">Comparison Guide · 2027</span>
+          <strong>Obsidian &amp; MarginNote 5 Alternative (2027)</strong>
+          <span>Compare Leafspan against Obsidian and MarginNote for Mac and iPad PDF workflows.</span>
+        </a>
+        <a class="ls-resource-card" href="/guides/bear-alternative-plain-markdown-mac-ipad/">
+          <span class="ls-resource-tag">Comparison Guide</span>
+          <strong>Bear Alternative With Plain Markdown &amp; PDF</strong>
+          <span>Explore plain-folder Markdown writing paired with native PDF backlinks.</span>
+        </a>
+        <a class="ls-resource-card" href="/en/forge/">
+          <span class="ls-resource-tag">Moretea Lab · Developer Tool</span>
+          <strong>Forge</strong>
+          <span>Local-first MCP runtime and native macOS workbench for autonomous engineering.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-section ls-reveal" id="faq">
+    <div class="ls-wrap ls-faq-grid">
+      <div>
+        <p class="ls-eyebrow">FAQ · Common Questions</p>
+        <h2>Common questions about Leafspan.</h2>
+      </div>
+      <div class="ls-faq-list">
+        <details open>
+          <summary>Where are my Leafspan files stored?</summary>
+          <p>Markdown notes, PDF annotations, and mind maps stay in folders you choose on your Mac or iCloud Drive in open, portable formats—easy to back up or edit alongside other tools.</p>
+        </details>
+        <details>
+          <summary>Do I need a cloud account to use Leafspan?</summary>
+          <p>No. Leafspan runs local-first with full offline access and zero mandatory account sign-up.</p>
+        </details>
+        <details>
+          <summary>Who is Leafspan built for?</summary>
+          <p>It suits researchers, students, and lifelong learners who move continuously between reading PDFs, outlining ideas, writing Markdown, and mapping concepts.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-closing ls-reveal">
+    <div class="ls-wrap">
+      <div class="ls-closing-card">
+        <div>
+          <p class="ls-eyebrow">Leafspan</p>
+          <h2>Your library stays yours.</h2>
+          <p>Universal app for Mac, iPad, and iPhone. Point it at any folder and start building a lasting knowledge base.</p>
+          <div class="ls-hero-actions">
+            <a class="ls-btn ls-btn-primary" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">Download on the App Store</a>
+          </div>
+        </div>
+        <button class="ls-closing-qr" type="button" data-qr-open aria-label="Click to enlarge App Store QR code">
+          <img src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store QR code" loading="lazy" decoding="async">
+          <span>Scan for App Store</span>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="p-footer">
- <div class="p-footer-inner wrap">
-  <span>© 2026 Moretea Lab</span>
-  <div class="p-footer-links">
-   <a href="https://moretea-lab.tech/en/">Moretea Lab</a>
-   
-   <a href="/">中文</a>
+<footer class="ls-footer">
+  <div class="ls-wrap ls-footer-inner">
+    <span>© 2027 Moretea Lab</span>
+    <div class="ls-footer-links">
+      <a href="https://moretea-lab.tech/en/">Moretea Lab</a>
+      <a href="/leafspan/privacy/">Privacy</a>
+      <a href="/leafspan/support/">Support</a>
+      <a href="/leafspan/">中文</a>
+      <a href="/">中文首页</a>
+    </div>
   </div>
- </div>
 </footer>
-<aside class="p-mobile-dock" aria-label="Leafspan">
- <div class="p-mobile-dock-info"><strong>Leafspan</strong><span>macOS · iPhone · iPad</span></div>
- <a class="p-mobile-dock-btn" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store ↗</a>
-    <a class="p-btn p-btn-secondary" href="/tools/markdown-study-formatter/">Free Markdown &amp; PDF Quote Formatter</a>
-    <a class="p-btn p-btn-secondary" href="/tools/markdown-to-mindmap/">Free Markdown to Mind Map Converter</a>
+
+<aside class="ls-mobile-dock" aria-label="Leafspan">
+  <div class="ls-mobile-dock-info">
+    <strong>Leafspan</strong>
+    <span>macOS · iPad · iPhone</span>
+  </div>
+  <a class="ls-mobile-dock-btn" href="https://apps.apple.com/app/id6831932674" target="_blank" rel="noopener">App Store ↗</a>
 </aside>
-<dialog class="p-lightbox" id="p-lightbox" aria-label="Enlarged screenshot">
- <button class="p-lightbox-close" type="button" data-lb-close aria-label="Close">×</button>
- <div class="p-lightbox-inner">
-  <img src="/assets/products/leafspan/en-workspace.webp" width="1600" height="989" alt="Leafspan macOS main workspace" data-lb-img>
-  <p class="p-lightbox-cap" data-lb-cap></p>
- </div>
+
+<dialog class="ls-dialog" id="ls-lightbox" aria-label="Enlarged screenshot preview">
+  <div class="ls-dialog-panel">
+    <button class="ls-dialog-close" type="button" data-dialog-close aria-label="Close preview">×</button>
+    <img class="ls-dialog-img" src="/assets/products/leafspan/en-workspace.webp" width="1600" height="989" alt="Leafspan macOS workspace preview" data-lb-img>
+    <p class="ls-dialog-cap" data-lb-cap></p>
+  </div>
 </dialog>
-<script>
-(function () {
-  var hdr = document.querySelector('.p-header');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 12); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
 
-  var stage = document.querySelector('[data-switcher-stage]');
-  var stageImg = document.querySelector('[data-switcher-img]');
-  var tabBtns = document.querySelectorAll('.p-tab-btn');
-  if (stage && stageImg && tabBtns.length) {
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-selected') === 'true') return;
-        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-        var nextSrc = btn.getAttribute('data-tab-src');
-        var nextAlt = btn.getAttribute('data-tab-alt') || '';
-        var isDesktop = btn.getAttribute('data-tab-desktop') === '1';
-        stageImg.classList.add('is-switching');
-        setTimeout(function () {
-          stageImg.src = nextSrc;
-          stageImg.alt = nextAlt;
-          stageImg.setAttribute('data-zoom-src', nextSrc);
-          stageImg.setAttribute('data-zoom-alt', nextAlt);
-          stage.classList.toggle('is-desktop', isDesktop);
-          stageImg.classList.remove('is-switching');
-        }, 160);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        var arr = Array.prototype.slice.call(tabBtns);
-        var i = arr.indexOf(btn);
-        var next = -1;
-        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') next = (i + 1) % arr.length;
-        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') next = (i - 1 + arr.length) % arr.length;
-        if (next >= 0) { ev.preventDefault(); arr[next].focus(); arr[next].click(); }
-      });
-    });
-  }
+<dialog class="ls-dialog" id="ls-qr-dialog" aria-label="App Store QR code">
+  <div class="ls-dialog-panel ls-qr-dialog-panel">
+    <button class="ls-dialog-close" type="button" data-dialog-close aria-label="Close QR modal">×</button>
+    <img src="/assets/products/leafspan/qr-appstore.png" width="320" height="320" alt="Leafspan App Store QR code">
+    <h3>Scan to get Leafspan</h3>
+    <p>Point your iPhone or iPad camera to open the App Store listing directly.</p>
+  </div>
+</dialog>
 
-  var lb = document.getElementById('p-lightbox');
-  var lbImg = document.querySelector('[data-lb-img]');
-  var lbCap = document.querySelector('[data-lb-cap]');
-  if (lb && lbImg) {
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('[data-zoom-src]');
-      if (!trigger) return;
-      var src = trigger.getAttribute('data-zoom-src');
-      var alt = trigger.getAttribute('data-zoom-alt') || '';
-      if (!src) return;
-      lbImg.src = src;
-      lbImg.alt = alt;
-      if (lbCap) lbCap.textContent = alt;
-      if (lb.showModal) lb.showModal();
-    });
-    var closeBtn = document.querySelector('[data-lb-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) {
-      if (e.target === lb) lb.close();
-    });
-  }
-})();
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var val = btn.getAttribute('data-copy');
-    var done = btn.getAttribute('data-copied-label') || 'Copied';
-    var orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(function () {
-        btn.textContent = done;
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      });
-    }
-  });
-});
-</script>
+<script defer src="/leafspan.js?v=20270102-editorial"></script>
 <script defer src="/analytics.js?v=20270102"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
