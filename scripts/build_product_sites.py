@@ -192,6 +192,8 @@ def render_page(cfg: dict, lang: str) -> str:
 <meta property="og:description" content="{esc(c['description'])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(c['og_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(c['title'])}">
@@ -442,7 +444,7 @@ PRODUCTS = [
         "en": {
             "name": "Leafspan",
             "schema_name": "Leafspan",
-            "title": "Leafspan — Native PDF Backlinks, Live Markdown & Mind Maps for Apple Devices",
+            "title": "Leafspan — Local PDF Notes, Live Markdown & Mind Maps",
             "description": "Local-first knowledge studio for macOS, iPhone, and iPad with PDF deep backlinks, Typora-style live-preview Markdown, and canvas mind maps.",
             "feature_list": "PDF deep backlinks, Live-preview Markdown editor, Canvas mind maps, Local-first SwiftData storage",
             "og_image": "/assets/products/leafspan/en-workspace.webp",
@@ -583,7 +585,7 @@ PRODUCTS = [
         "en": {
             "name": "TempoVela",
             "schema_name": "TempoVela",
-            "title": "TempoVela — Precision Metronome, Studio Tuner & Folk Practice App",
+            "title": "TempoVela — Precision Metronome, Tuner & Score Follow",
             "description": "Zero-drift metronome, studio-grade guitar and guqin tuner, Xiao pitch trainer, and offline score vault for iPhone.",
             "feature_list": "Zero-drift metronome, Guitar & Guqin tuner, Folk pitch trainer, Offline score library",
             "og_image": "/assets/og-tempovela-en.png",
@@ -912,7 +914,7 @@ PRODUCTS = [
         "en": {
             "name": "Tiny Moments",
             "schema_name": "Tiny Moments",
-            "title": "Tiny Moments — Lunar & Solar Countdown App with Warm Paper Widgets",
+            "title": "Tiny Moments — Lunar & Solar Countdowns with Paper Widgets",
             "description": "Calm countdowns for birthdays and anniversaries with automatic lunar calendar conversion and warm paper iPhone widgets.",
             "feature_list": "Automatic lunar birthday conversion, Warm paper iOS widgets, Multi-stage reminders, Ad-free",
             "og_image": "/assets/og-tinymoments-en.png",
