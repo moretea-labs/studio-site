@@ -152,7 +152,7 @@ def check_tempovela(source, url, lang, store_url, social_asset):
     check(any(schema.get("@type") == "BreadcrumbList" for schema in parsed.schemas), "TempoVela breadcrumb schema: " + source)
     check(any(a.get("href") == store_url for a in parsed.links), "TempoVela regional App Store CTA: " + source)
     check("iOS" in html, "TempoVela compatibility: " + source)
-    check('class="p-showcases wrap"' in html and 'p-stage-band' in html and 'p-switcher-band' in html, "TempoVela visual-first sections: " + source)
+    check('/tempovela.css' in html and 'tv-console' in html and 'tv-rack' in html and 'tv-score-stage' in html, "TempoVela bespoke studio sections: " + source)
     check("/assets/products/tempovela/" in html, "TempoVela real screenshots: " + source)
     check("/assets/tempovela-courses.jpg" not in html, "TempoVela unfinished course screen not promoted: " + source)
     check("score-following" not in html and "谱面跟拍" not in html, "unfinished score-following not promoted: " + source)
